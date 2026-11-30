@@ -24,7 +24,7 @@ const SITE=(()=>{
     // Les DEUX tunnels sont maintenant dans OSM (propriétaire, 23/11 : tunnel=yes sur les tronçons 1353118257 et 1353118260 ; le second est en galerie 'roof', layer>0) : OSM.tunnels.
     // Réglage du second seulement : demi-largeur 2,3 m ESTIMÉE (le moteur n'en tire pas d'OSM, défaut 2,1). Il couvre s 872–900 dans OSM (l'ancien tracé à la main : 847–897).
     tunnels:[{},{w:2.3}],
-    stationPoly:OSM.polys.station,stationAt:[0,2.5,9],stationRoofCol:'#a24e38',
+    stationPoly:OSM.polys.station,stationAt:[0,2.5,9],
     fade:[[0,2.5,9],[7.3,-3.7,1.5],[49,-3,8],[-4,11.4,4]],   // toits qui s'effacent : gare, poste de conduite, garage, escalier
     plat:{load:7.9,exit:3,back:.1,front:1.6},   // exit : quai de débarquement côté nord jusqu'au mur (ESTIMÉ d'après le bâtiment OSM) ; couloir de descente au milieu
     // Entrée (propriétaire, issue #9) : file prolongée de 4,5 m dans la zone piétonne (45 % de ses 10 m de profondeur) et barrière d'entrée déplacée au bout,
@@ -59,10 +59,6 @@ const SITE=(()=>{
       shadows(ctx,dry){ // ombre portée de la statue
         ctx.lineCap='round';ctx.strokeStyle=`rgba(12,28,14,${.32*dry})`;ctx.lineWidth=4.2;ctx.beginPath();ctx.moveTo(-29,-.7);ctx.lineTo(-23.5,3.5);ctx.stroke();
         ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-24.6,2.7);ctx.lineTo(-25.6,6.5);ctx.stroke();ctx.lineCap='butt';
-      },
-      stationRoof(ctx){ // toit à deux pans : versant nord éclairé, versant sud à l'ombre, faîtage
-        ctx.fillStyle='rgba(255,255,255,.14)';ctx.fillRect(-20,-20,40,22.5);ctx.fillStyle='rgba(0,0,0,.16)';ctx.fillRect(-20,2.5,40,20);
-        ctx.strokeStyle='#e9d8c0';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(-9.2,2.4);ctx.lineTo(9.3,2.75);ctx.stroke();
       },
       underRoof(ctx,roofA,{lw}){ // charpente et colonnes visibles quand le toit s'efface
         ctx.globalAlpha=(1-roofA)*.3;ctx.strokeStyle='#5b4632';lw(.14,.6);ctx.beginPath();for(let x=-7.5;x<9;x+=1.8){ctx.moveTo(x,-3.1);ctx.lineTo(x+.15,8.1);}ctx.stroke();
