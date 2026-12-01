@@ -19,7 +19,7 @@ _27/11/2026, adoption du moteur 0.12.0 sur la branche `adopt-0.12.0` (pas encore
 **Reste à faire**
 - Fusionner `adopt-0.12.0` dans `main` (quand le propriétaire confirme l'étiquette 0.12.0).
 - **#17 (ouverte)** — réimport OSM du 27/11 : Zeus, OzIris, Hourra faits ; **Goudurix** sur la branche `goudurix-osm-2711` (gare décalée de 3,2 m ; zone d'attente à ajuster dans l'éditeur ; lecture de la gare et des quais dans OSM : qhess34/osmrides#68).
-- **#14 (ouverte)** — rails mobiles en groupes (0.12.0) : quand le propriétaire aura enregistré les positions dans l'éditeur, retirer de `SITE` `retract.d` (Hourra), `post` (Hourra, OzIris) et `laneGap` (OzIris). Garder les `d` des voies et le `laneGap` du Hourra.
+- **#14** — rails mobiles en groupes : positions enregistrées par le propriétaire le 01/12 ; `retract.d` (Hourra), `post` (Hourra, OzIris) et `laneGap` (OzIris) retirés de `SITE` (branche `site-rails-nettoyage`). Gardés : les `d` des voies et le `laneGap` du Hourra (lu dans OSM).
 - **#6 (ouverte)** — feuille de route « attraction créée depuis OSM et l'éditeur seulement ».
 - **Salles de contrôle** : éditeur seulement (`booth`, `boothLabel`, `beacon` encore dans `SITE` d'OzIris, à retirer quand elle aura la sienne).
 - **`dropAfter`** retiré de `SITE` des 4 attractions sur la branche `drop-after-deduit` (déduit du profil, première descente) : à fusionner quand le moteur qui porte ce calcul (osmrides 769cd8e) est étiqueté et adopté ; avant, `main` (moteur 0.12.0) retomberait sur l'ancienne déduction.
