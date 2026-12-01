@@ -12,7 +12,7 @@ const SITE=(()=>{
   const GM_=OSM.paths.garage,onGarage=x=>[x,GM_[0][1]+(x-GM_[0][0])*(GM_[GM_.length-1][1]-GM_[0][1])/(GM_[GM_.length-1][0]-GM_[0][0])]; // voie de maintenance réelle (OSM 938337765 + 938337766)
   return {
     id:'zeus',title:'Tonnerre 2 Zeus',kind:'wood',trackName:'Voie en bois',goal:400,
-    car:{len:1.5,n:14,w:1.4},                  // 14 wagons de 2 places côte à côte ; longueur de wagon estimée
+    car:{len:1.29,n:14,w:1.4},                  // 14 wagons de 2 places côte à côte ; longueur de wagon : 18,1 m de station OSM ÷ 14 wagons (ratio du 01/12, propriétaire), ESTIMÉE
     trains:[{name:'Train 1 « Éclair »',col:'#1c8a94',col2:'#f2c14e',wear:30},{name:'Train 2 « Foudre »',col:'#17727c',col2:'#d9dde2',wear:48}],
     stopBack:3,
     phys:{roll:.098,drag:.0006,vmin:3},
