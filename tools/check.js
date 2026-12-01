@@ -6,7 +6,7 @@ const path = require('path'), { execFileSync } = require('child_process'), fs = 
 const site = process.argv[2] || 'zeus', build = process.argv.includes('--build');
 const root = path.resolve(__dirname, '..');
 const MO = process.env.MOTEUR ? '&moteur=' + process.env.MOTEUR : '';  // moteur local : MOTEUR=../osmrides/engine/
-const GRAINE = +(process.env.GRAINE || 1) >>> 0; // aléa fixé (issue #73) pour l'étape bars : GRAINE=<entier> pour en changer ; le jeu normal garde Math.random
+const GRAINE = +(process.env.GRAINE || 1) >>> 0; // aléa fixé (issue #73) pour l'étape bars et la journée simulée (jumpQ, passQ...) : GRAINE=<entier> pour en changer ; le jeu normal garde Math.random
 const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => { s = n; }; Math.random = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }, GRAINE);
 (async () => {
   fs.mkdirSync('/tmp/t1', { recursive: true });
@@ -20,6 +20,7 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
   const errors = [];
   page.on('pageerror', e => errors.push(String(e.message || e)));
+  await seeded(page); // aléa fixé aussi pour la journée simulée (jumpQ, passQ...) : rejoué à GRAINE au début de la journée
   page.on('console', m => { if (m.type() === 'error' && !/(\.game|\/lieu)\.js$/.test((m.location() || {}).url || '')) // lieux/parc/asterix/<el>.game.js facultatif : absent = erreur de chargement attendue
   errors.push('console: ' + m.text()); });
   await page.addInitScript(() => { try { for (const k of Object.keys(localStorage)) if (k.startsWith('t2z.save.')) localStorage.removeItem(k); } catch (e) {} }); // départ propre : pas de partie sauvegardée
@@ -413,8 +414,8 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
     return (A.used ? 'auto(' + A.forks.join(',') + (A.dir ? '' : ', sens déduit') + ')' : 'manuel') + ' bars=' + BARS.length + ' (' + BARS.filter(b => b.from).length + ' converties)'; });
   man += ' | queue=' + qa;
   await page.evaluate(INSTALL); // contrôle offpath : visiteurs hors des chemins (tools/offpath.js)
-  const r = await page.evaluate(() => {
-    act('speed', 0); G.wx.next = 1e6; __opStroll();
+  const r = await page.evaluate(G_ => {
+    act('speed', 0); __graine(G_); G.wx.next = 1e6; __opStroll();
     if (!G.open) act('open');
     let it = 0, opened = null, gp = 0;
     let rp = 0, ev = null, evN = 0, zMax = 0, ovQ = 0, ovA = 0, passQ = 0, jumpQ = 0, directQ = 0; const passEx = []; const ovEx = []; const evBad = [];
@@ -462,7 +463,7 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
     }
     const s = G.stats || {};
     return { done: G.played - p0 >= 540 && !G.over && $('mBil').classList.contains('hidden'), wraps, it, gp, rp, time: G.time, riders: s.riders, disp: s.disp, money: Math.round(G.money), off: __op.bad, offN: __op.n, strollQ: __op.strollQ, offBy: __op.byKind, offEx: __op.ex.slice(0, 6), evN, evBad, zMax, ovQ, ovA, ovEx, passQ, passEx, jumpQ, directQ, zSeats: SEATS, zRes: BAREA ? BRES.length : 0 };
-  });
+  }, GRAINE);
   await page.evaluate(() => { cam.g = null; for (let i = 0; i < 4; i++) render(.05); });
   await page.screenshot({ path: `/tmp/t1/${site}.png` });
   await browser.close();
