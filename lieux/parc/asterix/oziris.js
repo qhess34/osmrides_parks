@@ -31,7 +31,7 @@ const SITE=(()=>{
     // Pont transbordeur à rail unique (single) : zone RB « Rail du pont » = zone de freinage du circuit (AUTO) en P, zone porteuse face à une voie.
     // ESTIMÉS : longueur du rail (un train + 0,6 m de chaque côté, pre/post ; OSM : pont ≈ 14 m), jeu rail/voies (laneGap 0,8 m),
     // vitesse du chariot (0,5 m/s, 4 s au moins), vitesse de manœuvre des trains (1,5 m/s), sens d'entrée (marche arrière, d'après la position des voies).
-    yard:{at:'brake',device:'traverser',single:true,railName:'Rail du pont',rev:true,side:-1,post:.6,laneGap:.8,move:{v:1.5,vc:.5,t:4},
+    yard:{at:'brake',device:'traverser',single:true,railName:'Rail du pont',rev:true,side:-1,move:{v:1.5,vc:.5,t:4},
       devName:'Pont transbordeur',devLabel:'le pont transbordeur',lanes:[lane(1,3.0),lane(2,7.0),lane(3,11.0)]},
     // zone Frein 2 (OSM « waiting » 1330192627, 15,7 m) : zone de freinage de stockage (Frein 2), AUTO par défaut ; pneus ESTIMÉS.
     // Tunnel OSM : 421460641 (tunnel=yes layer=-1) : couverture « sous l'eau » détectée par le plan d'eau OSM, ordre vertical par les niveaux OSM (profondeur dessinée : convention du moteur, ESTIMÉE).
