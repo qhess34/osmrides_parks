@@ -470,7 +470,8 @@ def inside(pt, P):
         j = i
     return c
 # zones piétonnes (highway=pedestrian + area=yes, area:highway=*, place=square, multipolygones highway=pedestrian) : surfaces praticables partout
-isped = lambda t: (t.get('highway') == 'pedestrian' and (t.get('area') == 'yes' or t.get('type') == 'multipolygon')) or 'area:highway' in t or t.get('place') == 'square'
+PED_AREA = ('footway', 'pedestrian', 'path', 'steps', 'living_street', 'cycleway')  # area:highway piéton ; service et autres : pas de zone piétonne
+isped = lambda t: (t.get('highway') == 'pedestrian' and (t.get('area') == 'yes' or t.get('type') == 'multipolygon')) or t.get('area:highway') in PED_AREA or t.get('place') == 'square'
 def lay(t):
     try: return float(t.get('layer', 0))
     except ValueError: return 0
@@ -493,6 +494,7 @@ def wnum(t):  # largeur OSM (width) en m, None si absente ou illisible
 # chemin couvert (sous un bâtiment, un auvent, en souterrain) : dessiné sous le toit, qui s'efface au zoom (moteur)
 iscov = lambda t: t.get('tunnel') in TUNV or t.get('covered') == 'yes' or t.get('indoor') in ('yes', 'corridor') or lay(t) < 0
 def add(t, p, closed, holes=None, src=None):
+    if 'area:highway' in t and not isped(t): return  # aire de service, parking… : ni zone piétonne ni autre objet
     kind = 'highway=pedestrian' if isped(t) else next((k + '=' + t[k] for k in KEYS if k in t), None)
     if kind == 'natural=bare_rock': kind = 'natural=rock'  # décision du propriétaire 19/11 : bare_rock est un rocher (relief, tunnels dessous), y compris en multipolygone avec trous
     if kind and kind != 'landuse=commercial' and any(inb(q) for q in p):
