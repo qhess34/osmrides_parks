@@ -18,7 +18,7 @@ const SITE=(()=>{
     phys:{roll:.098,drag:.0006,vmin:3},
     // Garage dans le prolongement de la gare (SITE.yard, voir docs/manoeuvres.md) : aiguillage = tronçon en S coulissant, une voie où les trains se rangent en file.
     // Voie de garage = voie de maintenance réelle (OSM) ; position et course du chariot (a, b, slide) déduites de la carte ; vitesse de manœuvre et durée de déplacement estimées.
-    yard:{at:'station',device:'switch',a:.8,b:6.4,slide:3.4,side:-1,len:8.6,lanes:[{name:'Garage',pts:[onGarage(21.5),onGarage(53.6)]}],move:{v:2.4,t:3}},
+    yard:{at:'station',device:'switch',a:1.1,b:9.1,slide:3.4,side:-1,lanes:[{name:'Garage',pts:[onGarage(17.6),onGarage(57.7)]}],move:{v:2.4,t:3}},
     // Premier tunnel (bas de la première descente) : polygone OSM man_made=tunnel 1353118256 (couvert le long de la voie par le moteur, issue #42) ; le polygone r18584330 recoupe la galerie à effets et la prolonge.
     // Second tunnel (propriétaire, 2026-11-16, repères 18-19 de docs/plans/zeus-trace-complete.png, RCDB : Tunnel, Tunnel) : galerie sombre à effets sur la diagonale qui revient de la boucle est vers le pied du lift.
     // Les DEUX tunnels sont maintenant dans OSM (propriétaire, 23/11 : tunnel=yes sur les tronçons 1353118257 et 1353118260 ; le second est en galerie 'roof', layer>0) : OSM.tunnels.
