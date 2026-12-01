@@ -88,27 +88,27 @@ const GAME = {
             ],
             "pos": [
               {
-                "name": "P",
-                "d": {
-                  "circuit": 0
-                }
-              },
-              {
-                "name": "1",
+                "name": "Voie 1",
                 "d": {
                   "circuit": 3
                 }
               },
               {
-                "name": "2",
+                "name": "Voie 2",
                 "d": {
                   "circuit": 7
                 }
               },
               {
-                "name": "3",
+                "name": "Voie 3",
                 "d": {
                   "circuit": 11
+                }
+              },
+              {
+                "name": "Circuit",
+                "d": {
+                  "circuit": 0
                 }
               }
             ]

@@ -91,5 +91,81 @@ const GAME = {
         ]
       ]
     }
-  ]
+  ],
+  "site": {
+    "yard": {
+      "rails": {
+        "groups": [
+          {
+            "rails": [
+              "garage"
+            ],
+            "pos": [
+              {
+                "name": "G",
+                "d": {
+                  "garage": 0
+                }
+              },
+              {
+                "name": "1",
+                "d": {
+                  "garage": 7.1
+                }
+              },
+              {
+                "name": "2",
+                "d": {
+                  "garage": 9.4
+                }
+              },
+              {
+                "name": "3",
+                "d": {
+                  "garage": 11.8
+                }
+              },
+              {
+                "name": "4",
+                "d": {
+                  "garage": 14.3
+                }
+              },
+              {
+                "name": "5",
+                "d": {
+                  "garage": 16.6
+                }
+              },
+              {
+                "name": "6",
+                "d": {
+                  "garage": 20.4
+                }
+              }
+            ]
+          },
+          {
+            "rails": [
+              "circuit"
+            ],
+            "pos": [
+              {
+                "name": "sur le circuit",
+                "d": {
+                  "circuit": 0
+                }
+              },
+              {
+                "name": "retiré",
+                "d": {
+                  "circuit": -3.2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
 };
