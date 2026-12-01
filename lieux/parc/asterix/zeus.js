@@ -12,9 +12,9 @@ const SITE=(()=>{
   const GM_=OSM.paths.garage,onGarage=x=>[x,GM_[0][1]+(x-GM_[0][0])*(GM_[GM_.length-1][1]-GM_[0][1])/(GM_[GM_.length-1][0]-GM_[0][0])]; // voie de maintenance réelle (OSM 938337765 + 938337766)
   return {
     id:'zeus',title:'Tonnerre 2 Zeus',kind:'wood',trackName:'Voie en bois',goal:400,
-    car:{len:1.29,n:14,w:1.4},                  // 14 wagons de 2 places côte à côte ; longueur de wagon : 18,1 m de station OSM ÷ 14 wagons (ratio du 01/12, propriétaire), ESTIMÉE
+    car:{len:1.25,n:14,w:1.4},                  // 14 wagons de 2 places côte à côte ; longueur de wagon : station OSM de 18,1 m : 14 wagons de 1,25 m, soit 17,5 m (01/12, propriétaire), ESTIMÉE
     trains:[{name:'Train 1 « Éclair »',col:'#1c8a94',col2:'#f2c14e',wear:30},{name:'Train 2 « Foudre »',col:'#17727c',col2:'#d9dde2',wear:48}],
-    stopBack:3,
+    stopBack:.5,
     phys:{roll:.098,drag:.0006,vmin:3},
     // Garage dans le prolongement de la gare (SITE.yard, voir docs/manoeuvres.md) : aiguillage = tronçon en S coulissant, une voie où les trains se rangent en file.
     // Voie de garage = voie de maintenance réelle (OSM) ; position et course du chariot (a, b, slide) déduites de la carte ; vitesse de manœuvre et durée de déplacement estimées.
@@ -26,7 +26,7 @@ const SITE=(()=>{
     tunnels:[{},{w:2.3}],
     stationPoly:OSM.polys.station,stationAt:[0,2.5,9],
     fade:[[0,2.5,9],[7.3,-3.7,1.5],[49,-3,8],[-4,11.4,4]],   // toits qui s'effacent : gare, poste de conduite, garage, escalier
-    plat:{load:7.9,exit:3,back:.1,front:1.6},   // exit : quai de débarquement côté nord jusqu'au mur (ESTIMÉ d'après le bâtiment OSM) ; couloir de descente au milieu
+    plat:{load:7.2,exit:3,back:.1,front:.4},   // exit : quai de débarquement côté nord jusqu'au mur (ESTIMÉ d'après le bâtiment OSM) ; couloir de descente au milieu
     // Entrée (propriétaire, issue #9) : file prolongée de 4,5 m dans la zone piétonne (45 % de ses 10 m de profondeur) et barrière d'entrée déplacée au bout,
     // devant la statue : AJUSTEMENT du jeu (le début du chemin de file OSM, et l'ancien nœud « Entrée T2Z », sont sous la statue, en (-28 ; -1,2)), voir engine/queue.js gateAtMouth.
     // File déduite des chemins de file OSM (issue #37) : chemin 93696870 + haut de l'escalier, raccourci ouest 937019288 (oneway), raccourci est 937019287 ; parts = repli.

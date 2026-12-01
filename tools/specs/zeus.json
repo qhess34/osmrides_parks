@@ -13,7 +13,7 @@
  "skip": [
   "stairs"
  ],
- "note_osm": "Tonnerre 2 Zeus, réimport COMPLET du 2026-11-20 (issue #33, fin du mode base) : circuit de 17 tronçons OSM (gare 421677659 station, tronçon mobile de l aiguillage 1353118267 moving, lift 130273996 lift_hill, frein final 1353118265 brake_run), gare 148160405, garage 938337765 + 938337766, tronçon en S 1353118266, escalier couvert 1353118268, file 93696870 et raccourci est 937019287. Profil ESTIMÉ repris de l ancien import aux mêmes endroits (tracé identique à 0,3 m près) ; montée du lift recalée sur le début OSM du lift (s 35,2 au lieu de 30). st1 forcé à 24 m (ESTIMÉ, comme avant) : le tronçon OSM de la gare fait 18,1 m, moins que le train (14 wagons de 1,5 m ESTIMÉS). Escaliers OSM non exportés (skip).",
+ "note_osm": "Tonnerre 2 Zeus, réimport COMPLET du 2026-11-20 (issue #33, fin du mode base) : circuit de 17 tronçons OSM (gare 421677659 station, tronçon mobile de l aiguillage 1353118267 moving, lift 130273996 lift_hill, frein final 1353118265 brake_run), gare 148160405, garage 938337765 + 938337766, tronçon en S 1353118266, escalier couvert 1353118268, file 93696870 et raccourci est 937019287. Profil ESTIMÉ repris de l ancien import aux mêmes endroits (tracé identique à 0,3 m près) ; montée du lift recalée sur le début OSM du lift (s 35,2 au lieu de 30). st1 = fin du tronçon OSM de la gare (18,1 m), plus forcé à 24 m (01/12, propriétaire : le quai ne sort pas de la gare ; wagons de 1,25 m). Escaliers OSM non exportés (skip).",
  "paths": {
   "queue": 93696870,
   "short": 937019287,
@@ -952,9 +952,7 @@
   26,
   1050
  ],
- "tags": {
-  "st1": 24
- },
+ "tags": {},
  "polys": {
   "station": 148160405
  },
