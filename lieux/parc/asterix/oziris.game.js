@@ -116,5 +116,57 @@ const GAME = {
         ]
       }
     }
+  },
+  "labels": {
+    "c1": {
+      "t": "File d'attente",
+      "x": -30,
+      "z": 57
+    },
+    "c2": {
+      "t": "Entrée",
+      "x": 38,
+      "z": 36
+    },
+    "c3": {
+      "t": "Tunnel sous l'eau",
+      "x": 28,
+      "z": 3
+    },
+    "c4": {
+      "t": "Galerie couverte",
+      "x": 36,
+      "z": 49
+    },
+    "c5": {
+      "t": "Boutique",
+      "x": 6,
+      "z": -12
+    },
+    "c6": {
+      "t": "Dive loop",
+      "x": -8,
+      "z": 92
+    },
+    "c7": {
+      "t": "Looping vertical",
+      "x": 36,
+      "z": 22
+    },
+    "c8": {
+      "t": "Immelmann",
+      "x": 66,
+      "z": 57
+    },
+    "c9": {
+      "t": "Roulis zéro-G",
+      "x": 2,
+      "z": -70
+    },
+    "c10": {
+      "t": "Roulis zéro-G",
+      "x": 8,
+      "z": 63
+    }
   }
 };

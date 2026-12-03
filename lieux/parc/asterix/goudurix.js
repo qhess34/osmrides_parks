@@ -70,14 +70,8 @@ const SITE=(()=>{
     cams:{gare:{label:'Gare',x:3,z:0,s:17},file:{label:'File',x:0,z:40,s:7},lift:{label:'Lift',x:6,z:78,s:6.5},descente:{label:'Grande descente',x:29,z:96,s:8},
       butterfly:{label:'Butterfly',x:38,z:70,s:11},loop:{label:'Loop',x:54,z:62,s:6.5},batwing:{label:'Batwing',x:55,z:28,s:11},corkscrew:{label:'Double Corkscrew',x:19,z:92,s:9},
       frein:{label:'Frein 2',x:-6,z:30,s:8},garage:{label:'Garage',x:-14,z:10,s:11}},
-    labels:()=>[['Gare',6,-4],['Lift — 36 m',12,78],['Grande descente',38,100],['Virage à 180°',14,128],['Butterfly',27,70],['Loop',66,62],['Batwing',60,22],['Double Corkscrew',3,92],
-      ['Poste aiguillage',-12.5,-7.4],['Frein 2',-32,35],['Garage',-32,12],['Entrée',27,22],["File d'attente",-14,36],['Sortie',9,15]],
     // Le premier frein du parcours (B1) RALENTIT nettement le train (propriétaire) : vitesse ramenée à 8 m/s (≈ 29 km/h, ESTIMÉ) en passage normal ; arrêt seulement si le canton suivant est occupé.
     zones:{B1:{trim:{v:8}}},
-    helpGarage:'<b>Garage</b> : une voie de maintenance, en amont de la gare (≈ 45 m avant l\'arrêt du train). L\'aiguillage est un rail rotatif : il tourne sur lui-même autour du tube de rail, pour présenter le circuit (P) ou la voie (1). '
-      +'Pour garer un train : train vide à quai, portillons fermés, aiguillage sur 1 (attendre la fin de la rotation), puis Dispatch de la voie : le train recule de la gare jusqu\'au fond de la voie (il s\'arrête avant le butoir). Remettez l\'aiguillage sur P. '
-      +'Pour le sortir : gare libre (au besoin, Frein 2 en MANU et serré pour retenir l\'autre train), aiguillage sur 1, puis Dispatch : il avance jusqu\'en gare ; aiguillage sur P. '
-      +'L\'aiguillage ne tourne pas si un train est dessus ou tout près, et un train avec passagers ne quitte jamais le circuit. Dispatch choisit seul le sens : entrée si un train vide attend à quai et que la voie a de la place, sinon sortie du train de tête.',
     draw:(()=>{
       // POSTE DE L'AIGUILLAGE (photo du propriétaire, docs/sources/goudurix-aiguillage-rotation.png) : plate-forme métallique rouille avec garde-corps, escalier galvanisé,
       // passerelle grillagée grise inclinée le long du tronçon mobile, opérateur debout avec un boîtier de commande. Position ESTIMÉE (la photo n'est pas géoréférencée) :

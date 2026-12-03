@@ -171,5 +171,22 @@ const GAME = {
         "garage": "right"
       }
     }
+  },
+  "labels": {
+    "c1": {
+      "t": "File d'attente",
+      "x": 40,
+      "z": 8
+    },
+    "c2": {
+      "t": "Rocher",
+      "x": 45,
+      "z": 35
+    },
+    "c3": {
+      "t": "Entrée",
+      "x": 67,
+      "z": 23
+    }
   }
 };
