@@ -165,6 +165,10 @@ const GAME = {
             ]
           }
         ]
+      },
+      "catwalks": {
+        "circuit": "right",
+        "garage": "right"
       }
     }
   }
