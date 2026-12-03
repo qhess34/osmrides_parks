@@ -170,6 +170,18 @@ const GAME = {
         "circuit": "right",
         "garage": "right"
       }
+    },
+    "view": {
+      "x": 40,
+      "z": -28,
+      "w": 190,
+      "h": 150,
+      "bounds": [
+        -130,
+        200,
+        -150,
+        110
+      ]
     }
   }
 };

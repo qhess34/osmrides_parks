@@ -64,12 +64,10 @@ const SITE=(()=>{
     // allée d'accès PROM : dans la zone piétonne OSM (dessinée comme une surface, praticable partout), plus dessinée comme chemin
     paths:[OSM.paths.exit,XD],
     board:{via:[[1.4,-.9]],walk:2.9},   // entrée OSM entrance=main (1,0 ; -1,3) en haut de l'escalier ; couloir d'attente à 2,9 m de la voie (ESTIMÉ ; lot 6 : portillons rapprochés du bord)
-    // Sortie OSM (2026-11-17) : entrance=exit (-1,5 ; 5,0) au bord du quai sud-ouest, chemin 1580416041, escalier 1580086196 qui descend, puis le chemin de sortie 1032354545
-    exit:{door:XD[0],path:XD.concat(OSM.paths.exit.slice(1)),
-      tails:[[[25.8,38.3],[27.7,40.2],[42.8,43.4],[50.5,45.3],[52.9,52.8]],[[25.8,38.3],[24,40.4],[13.8,41.6],[5,46],[-1.4,49.1]]]},   // vers la zone piétonne OSM
+    // Sortie OSM (2026-11-17) : entrance=exit (-1,5 ; 5,0) au bord du quai sud-ouest, chemin 1580416041, escalier 1580086196 qui descend, puis le chemin de sortie 1032354545 ; la suite suit les chemins OSM (moteur : chemins.js) : le chemin de sortie finit en (25,8 ; 38,3) au bord de la zone piétonne r8427077, sans chemin OSM qui la prolonge
+    exit:{door:XD[0],path:XD.concat(OSM.paths.exit.slice(1))},
     catwalks:{side:{Lift:1}},  // passerelle-escalier du lift À DROITE du sens de marche : information du propriétaire (2026-11-16), pas une estimation ; freins : côté choisi par le moteur
     jobsites:{liftFix:[24,-6],chainRev:[24,-6],trackRev:[40,22],brakeFix:[-31,-38],brakeRev:[-31,-38],trainRev:[-30,-9],rearm:[1.5,-1.5]},
-    view:{x:40,z:-28,w:190,h:150,bounds:[-130,200,-150,110]},
     cams:{gare:{label:'Gare',x:1.5,z:1,s:19},file:{label:'File',x:38,z:14,s:8},lift:{label:'Lift',x:38,z:-40,s:7},
       frein:{label:'Frein 4',x:-26,z:-30,s:12},garage:{label:'Garage',x:-31,z:-18,s:11},
       rocher:{label:'Rocher',x:42,z:25,s:10},passerelle:{label:'Passerelle',x:35.5,z:-4.4,s:12}},
