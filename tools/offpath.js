@@ -22,7 +22,7 @@ const SRC = () => {
   for (const Lp of (typeof LANDS !== 'undefined' ? LANDS : [])) areas.push({ p: Lp, q: 1 });
   if (typeof BAREA !== 'undefined' && BAREA) areas.push({ p: BAREA, q: 1 }); // zone d'attente éditée (GAME.boardAreas, engine/garage.js) : sol du quai, praticable // paliers rectangulaires au sommet des escaliers en applique (engine/render.js)
   for (const a of SITE.approach) add(a.pts, HW.app);
-  add(SITE.exit.path, HW.exit, 1); for (const t of SITE.exit.tails) add(t, HW.exit);
+  add(SITE.exit.path, HW.exit, 1); for (const t of SITE.exit.tails || []) add(t, HW.exit); // moteur 0.17 : plus de tails (la suite suit les chemins OSM)
   add(SITE.board.via, HW.exit, 1); for (const w of (typeof WALKS !== "undefined" ? WALKS : [])) add(w, 1.1, 1);
   { const A = SITE.approach.map(a => a.pts); for (const p of A) add([p[p.length - 1], SITE.queue.entry0], HW.app); }
   const SP = SITE.plat || {}, P = Object.assign({ load: 7.9, exit: 0, back: .1, front: 1.6 }, SP), poly = SITE.stationPoly || [];

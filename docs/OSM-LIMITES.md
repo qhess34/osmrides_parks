@@ -100,8 +100,8 @@ Abréviations : Z = Tonnerre 2 Zeus, H = Trace du Hourra, O = OzIris, G = Goudur
 | `entry0`, `link` (point d'arrivée, raccord vers la file) | `SITE.queue` (coordonnées écrites) | 1 | Raccord = chemin OSM entre la zone piétonne et la barrière d'entrée ; à dessiner dans OSM s'il manque (G : `w1580408092`, cité dans `lieux/parc/asterix/goudurix.js`). | lot 5 |
 | Accès promeneurs (`approach`, Z `PROM_W` / `PROM_N` en coordonnées) | `SITE` | 1 | Ce sont des allées réelles du parc : leurs chemins OSM peuvent être nommés dans la spec au lieu de coordonnées. Largeur de foule (`w`) : cat. 4. | lot 5 |
 | Sortie (`exit.path`) | OSM (chemins de sortie) | 1 | Déjà OSM pour H, O, G ; Z : chemin écrit à la main par la boutique (coordonnées). À dessiner dans OSM si absent. | lot 5 |
-| Fins de sortie (`exit.tails`), raccords ESTIMÉS de G vers l'allée est et le pont de bois | `SITE` | 1 | S'il existe un vrai chemin, le dessiner dans OSM ; sinon le raccord est un artifice de jeu (cat. 4). | lot 5 |
-| `noStroll`, `paths` de décor | `SITE` | 4 | Règles de déplacement des visiteurs. | lot 5 |
+| Fins de sortie (`exit.tails`), raccords ESTIMÉS de G vers l'allée est et le pont de bois | `SITE` | 1 | **Retiré** (branche `site-visiteurs-vue`, moteur 0.17) : les visiteurs suivent les chemins OSM après `exit.path` ; raccord non cartographié de 12 m au plus fait par le moteur (ESTIMÉ) : G (5,7 m vers l'allée 57742736), H (7,4 m vers 1220633157), Z : prom. 1101581904 prolonge `exit.path` ; H : aucun chemin OSM après la zone piétonne r8427077. | lot 5 |
+| `noStroll`, `paths` de décor | `SITE` | 4 | Règles de déplacement des visiteurs. `noStroll` **retiré** (moteur 0.17) : promenade permise par défaut, interdite par `access=private|no|permissive` dans OSM (le point de Zeus (-27,5 ; -1,5), début de la file, n'avait plus d'effet). | lot 5 |
 
 ### Divers
 
