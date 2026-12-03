@@ -113,5 +113,32 @@ const GAME = {
     },
     "rail": "wood",
     "gate": "#2570e9"
+  },
+  "labels": {
+    "c1": {
+      "t": "Tunnel",
+      "x": 0.35,
+      "z": 107.25
+    },
+    "c2": {
+      "t": "Tunnel à effets",
+      "x": 72,
+      "z": 52
+    },
+    "c3": {
+      "t": "File d'attente",
+      "x": -34,
+      "z": 20
+    },
+    "c4": {
+      "t": "Entrée",
+      "x": -23.6,
+      "z": -3.6
+    },
+    "c5": {
+      "t": "Aiguillage",
+      "x": 17,
+      "z": -9.5
+    }
   }
 };

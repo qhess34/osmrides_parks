@@ -67,5 +67,57 @@ const GAME = {
   ],
   "board": {
     "depth": 0.86
+  },
+  "labels": {
+    "c1": {
+      "t": "Grande descente",
+      "x": 38,
+      "z": 100
+    },
+    "c2": {
+      "t": "Virage à 180°",
+      "x": 14,
+      "z": 128
+    },
+    "c3": {
+      "t": "Butterfly",
+      "x": 27,
+      "z": 70
+    },
+    "c4": {
+      "t": "Loop",
+      "x": 66,
+      "z": 62
+    },
+    "c5": {
+      "t": "Batwing",
+      "x": 60,
+      "z": 22
+    },
+    "c6": {
+      "t": "Double Corkscrew",
+      "x": 3,
+      "z": 92
+    },
+    "c7": {
+      "t": "Poste aiguillage",
+      "x": -12.5,
+      "z": -7.4
+    },
+    "c8": {
+      "t": "Entrée",
+      "x": 27,
+      "z": 22
+    },
+    "c9": {
+      "t": "File d'attente",
+      "x": -14,
+      "z": 36
+    },
+    "c10": {
+      "t": "Sortie",
+      "x": 9,
+      "z": 15
+    }
   }
 };

@@ -23,7 +23,7 @@ Clés distinctes de `SITE` : 47 (A 6, B 6, C 14, D 21 ; E signalé sur 12 d'entr
 | `tunnels` | zeus | s 847-897 | `tunnel=yes` ou `covered=yes` + `layer` (tunnel 2 absent d'OSM) ; hors OSM : `tunnels_extra` | oui |
 | `yard` géométrie | zeus (a, b, slide, len) ; goudurix (a 45,4 ; b 51,6 ; slide ; len) ; oziris (`d` = 3, 7, 11, `len` 13,3) | cotes à la main | voies de maintenance dessinées (`roller_coaster:track=maintenance`/entretien) comme Hourra | oui |
 | pont de bois `BRIDGE` | goudurix | 3 points en dur dans `goudurix.js` | way OSM 161214279 (`bridge=yes`, `layer=1`) : à lire via `paths` | non |
-| `labels` | 4 | libellés + coordonnées, « Lift — 40 m » en dur | `name` des nœuds / ways (`OSM.pois` déjà exporté), `height` du lift | non (« 30 m », « 40 m » en dur) |
+| `labels` | 4 | branche `site-etiquettes` : noms OSM = étiquettes masquées par défaut, `GAME.labels` (éditeur) ; reprises : étiquettes sans nom OSM équivalent | `name` des objets OSM | oui (moteur après 0.16.0) |
 | `draw` (garde-corps quais Zeus, statue) | zeus (floor, landmarks, shadows) ; goudurix, oziris (floor) | coordonnées canvas | `barrier=handrail`/`fence` (déjà lus pour les files), `tourism=artwork` pour la statue | oui |
 | `view.bounds` | 4 | copie de `bbox` | calculable depuis la spec | non |
 | profil des hauteurs (spec `profile`, `level`, `flat`) | 4 (180, 22, 31, 38 points) | hauteurs inventées | `ele` / `height` sur les nœuds de voie (lu par `make_site.py` : `ele_ground`, `ele_keep`) ; issue #5 | **oui** |
@@ -39,8 +39,8 @@ Clés distinctes de `SITE` : 47 (A 6, B 6, C 14, D 21 ; E signalé sur 12 d'entr
 | `catwalks.side`, `catwalks:false` | zeus, hourra, oziris, goudurix | Lift à droite | « Décor » | non (propriétaire) |
 | `jobsites` (7 postes de chantier) | 4 | coordonnées | « Postes de maintenance » (clic carte) | oui |
 | `cams`, `view` | 4 | caméras nommées | « Caméras » (cadrage courant) | non |
-| `text` (orage, bravo), `helpGarage`, `strike` | 4 (`strike.spot` zeus) | textes, zones | « Textes et météo » | non |
-| `noStroll`, `hideNames`, `stairsOut`, `board.walk`, `board.via` | zeus ; zeus ; oziris ; 4 | | « File et quai » (`board.walk` : issue lot 6 ESTIMÉ) | oui (`walk`) |
+| `text` (orage, bravo), `strike` | 4 (`strike.spot` zeus) | textes, zones | « Textes et météo » | non |
+| `noStroll`, `stairsOut`, `board.walk`, `board.via` | zeus ; zeus ; oziris ; 4 | | « File et quai » (`board.walk` : issue lot 6 ESTIMÉ) | oui (`walk`) |
 | `car.len`, `car.w` (hors liste éditeur : `w`, `inline`, `pitch`) | 4 | 1,5 à 2,55 m | « Attraction » : ajouter `w`, `inline`, `pitch` à la liste blanche | oui |
 | spec `phys`, `keep`, `png_scale` | 4 | frottements | hors éditeur (outil) ; `phys` déjà B | non |
 
