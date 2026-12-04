@@ -12,9 +12,9 @@
 
 ## État courant
 
-_27/11/2026, adoption du moteur 0.12.0 sur la branche `adopt-0.12.0` (pas encore sur `main`)._
+_04/12/2026, adoption du moteur 0.17.0 sur la branche `adopt-0.17.0` (pas encore sur `main`)._
 
-**Sur `main`** : moteur **0.11.0**. **Sur `adopt-0.12.0`** : `const MOTEUR='0.12.0'` (étiquette sur le commit 1447c04 d'osmrides), réimport d'OzIris refait avec l'outil JS (`tools/import-osm.js` d'osmrides : tags de toit, niveaux), `stationRoofCol` retiré de `SITE` d'OzIris (toit gris lu dans OSM). Déjà retirés avant : `fade` de la halle, tunnel à toit d'OzIris, libellés « Frein final » de Hourra. Tests avec le moteur de l'étiquette : `check`, `save`, `mobile` PASS sur OzIris et Hourra ; Zeus : `check` PASS ou échec aléatoire sur les évacuations (qhess34/osmrides#73) ; Goudurix : `jumpQ=1` (données de `main`, zone d'attente à ajuster dans l'éditeur).
+**Sur `main`** : moteur 0.16.0. **Sur `adopt-0.17.0`** : `const MOTEUR='0.17.0'` (étiquette sur 87221b9 d'osmrides) ; fusionnées : `zeus-sans-garde-corps`, `goudurix-sans-poste` (poste de l'aiguillage retiré, son étiquette « Poste aiguillage » aussi), `site-visiteurs-vue` (`noStroll`, `exit.tails`, `SITE.view` retirés ; cadrage dans `GAME.site.view`), `site-etiquettes` (`labels` dans `GAME`, `helpGarage` / `hideNames` retirés), `zeus-statue-svg` ; statue de Zeus dans `GAME.decors` (`img/decors/zeus-statue.svg`), dessin en dur et ombre retirés de `zeus.js` (la charpente `underRoof` reste : décision en attente). `tools/make_site.py` aligné sur `editor/import-osm.js` (`KEYS`, `f.t` : `width`, `surface`, `height`, `access`…, nœuds `attraction`, aires `area:highway=<v>`, `demolished:building` seul écarté) : `feats` identiques sur Zeus (extrait du 03/12) ; `OSM.levels`, `othersLv`, `yardLv` restent propres à l'outil JS. Tests (moteur 0.17.0 de jsDelivr) : `check`, `save`, `mobile` PASS sur Zeus, Hourra, OzIris, Goudurix. **Pas encore fait** : réimport OSM des quatre attractions (voies de garage, `highway` par type, `attraction`, `access`) ; `othersLv` de Zeus / Hourra toujours en attente.
 
 **Reste à faire**
 - Fusionner `adopt-0.12.0` dans `main` (quand le propriétaire confirme l'étiquette 0.12.0).
