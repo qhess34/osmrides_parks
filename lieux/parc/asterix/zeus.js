@@ -46,12 +46,5 @@ const SITE=(()=>{
     jobsites:{liftFix:[37.8,39],chainRev:[37.8,39],trackRev:[-2,106.5],brakeFix:[-26,33],brakeRev:[-26,33],trainRev:[46,-4.6],rearm:[4,2.6]},
     cams:{gare:{label:'Gare',x:5,z:2,s:19},file:{label:'File',x:-20,z:19,s:14},lift:{label:'Lift',x:35,z:40,s:8.5},descente:{label:'Descente',x:8,z:98,s:9},tunnel2:{label:'Tunnel à effets',x:66,z:56,s:7},croisement:{label:'Croisement',x:52,z:70,s:9},zeus:{label:'Zeus',x:-29,z:-1,s:19}},
     // Moteurs (pneus) par zone : gare, Frein 1, voie de garage = freins + moteurs (défaut du moteur, ESTIMÉ, à confirmer par le propriétaire) ; SITE.zones pour changer.
-    draw:{
-      underRoof(ctx,roofA,{lw}){ // charpente et colonnes visibles quand le toit s'efface
-        ctx.globalAlpha=(1-roofA)*.3;ctx.strokeStyle='#5b4632';lw(.14,.6);ctx.beginPath();for(let x=-7.5;x<9;x+=1.8){ctx.moveTo(x,-3.1);ctx.lineTo(x+.15,8.1);}ctx.stroke();
-        ctx.globalAlpha=1-roofA;ctx.fillStyle='#f2eee4';for(let x=-8.7;x<=9.2;x+=2.98)for(const z of [-3.05+x*.012,8+x*.016]){ctx.beginPath();ctx.arc(x,z,.3,0,7);ctx.fill();}
-        ctx.globalAlpha=1;
-      }
-    }
   };
 })();
