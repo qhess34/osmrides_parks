@@ -71,15 +71,7 @@ const SITE=(()=>{
     cams:{gare:{label:'Gare',x:1.5,z:1,s:19},file:{label:'File',x:38,z:14,s:8},lift:{label:'Lift',x:38,z:-40,s:7},
       frein:{label:'Frein 4',x:-26,z:-30,s:12},garage:{label:'Garage',x:-31,z:-18,s:11},
       rocher:{label:'Rocher',x:42,z:25,s:10},passerelle:{label:'Passerelle',x:35.5,z:-4.4,s:12}},
-    labels:()=>[['Gare',-6,-8],['Lift — 31 m',44,-50],['Frein 4',-36,-42],['Garage',-31,-4],['Pont transbordeur',-38,-33],["File d'attente",40,8],['Rocher',45,35],['Entrée',67,23]],
     // Commande par zones : freins de bloc B1…B3 = freins + roues de propulsion en marche avant seule (drive:'fwd', bouton AV sans AR, propriétaire 2026-11-17) ;
     // Frein 4, rail mobile du parcours, rail du chariot, voies = freins + moteurs (défauts du moteur, disposition ESTIMÉE). Exemple pour changer : zones:{B:{drive:false}, RA:{drive:false}}.
-    helpGarage:'<b>Garage</b> : six voies droites, un train par voie, desservies par un pont transbordeur droit sur le Frein 4, commandées par zones. Deux éléments mobiles : '
-      +'le rail mobile du parcours (rail du circuit, zone de freinage), sur le circuit (C) ou retiré vers l\'est (E), et le chariot, qui porte le rail du chariot (rail de garage) et emporte le train : en ligne avec le circuit (G) ou face à une voie (1 à 6). '
-      +'Pour garer un train : envoyez-le vide (Gare AV), Frein 4 en MANU et serré (il s\'arrête avant le pont), rail parcours sur E, chariot sur G, relâchez le Frein 4 puis Frein 4 AV : il roule sur le rail du chariot et s\'y arrête ; '
-      +'chariot sur une voie libre (il emporte le train), Dispatch de cette voie : le train y entre (chaque voie n\'a qu\'un bouton, Dispatch, qui choisit le sens) ; chariot ramené sur la voie 1, rail parcours sur C, TOUT AUTO. '
-      +'Pour sortir un train : chariot sur la voie du train, Dispatch de la voie (il recule sur le rail du chariot), rail parcours sur E, chariot sur G avec le dernier canton libre, Rail du chariot AV : il va au Frein 5 puis entre en gare ; chariot sur une voie, puis rail parcours sur C. '
-      +'Le chariot ne vient en ligne que si le rail mobile du parcours est retiré ; il ne revient que si le chariot n\'est pas en ligne. Ni l\'un ni l\'autre ne bouge si un train y roule ou n\'y est qu\'à moitié, ni avec des passagers. '
-      +'Aucun rail du circuit en ligne : les trains attendent avant le pont. Gare occupée : un train attend sur le Frein 5, un sur le rail mobile du parcours, un au Frein 4. Au plus cinq trains sur le parcours.'
-  };
+};
 })();

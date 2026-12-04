@@ -45,10 +45,7 @@ const SITE=(()=>{
     catwalks:false,                        // passerelles de service et escaliers du lift et des freins (issue #7) : aucun sur Zeus (demande du propriétaire)
     jobsites:{liftFix:[37.8,39],chainRev:[37.8,39],trackRev:[-2,106.5],brakeFix:[-26,33],brakeRev:[-26,33],trainRev:[46,-4.6],rearm:[4,2.6]},
     cams:{gare:{label:'Gare',x:5,z:2,s:19},file:{label:'File',x:-20,z:19,s:14},lift:{label:'Lift',x:35,z:40,s:8.5},descente:{label:'Descente',x:8,z:98,s:9},tunnel2:{label:'Tunnel à effets',x:66,z:56,s:7},croisement:{label:'Croisement',x:52,z:70,s:9},zeus:{label:'Zeus',x:-29,z:-1,s:19}},
-    labels:o=>[['Gare',-4,-6.5],['Lift — 30 m',43,36],['Tunnel',o.tunnel[0]-2,o.tunnel[1]+8],['Tunnel à effets',72,52],['Freins',-33,30],["File d'attente",-34,20],['Zeus',-37,-5],['Entrée',-23.6,-3.6],['Garage',49,-12.5],['Aiguillage',17,-9.5]],
-    hideNames:['Zeus'],
     // Moteurs (pneus) par zone : gare, Frein 1, voie de garage = freins + moteurs (défaut du moteur, ESTIMÉ, à confirmer par le propriétaire) ; SITE.zones pour changer.
-    helpGarage:'<b>Garage</b> : manœuvre manuelle, commandée par zones au pupitre. Pour garer un train : train vide à quai, portillons fermés, aiguillage sur 1 (attendre qu\'il soit en place), puis Dispatch de la voie : le train avance jusqu\'au fond du garage et s\'arrête avant le butoir. Remettez l\'aiguillage sur P. Pour le sortir : gare libre (au besoin, Frein 1 en MANU et serré pour retenir l\'autre train), aiguillage sur 1, puis Dispatch : il recule jusqu\'en gare ; aiguillage sur P. Dispatch choisit seul le sens (entrée si un train vide attend à quai et que la voie a de la place, sinon sortie) ; il refuse, avec la raison au journal, si l\'aiguillage n\'est pas sur la voie. L\'aiguillage ne bouge pas si un train est dessus ou tout près, et un train avec passagers ne quitte jamais le circuit.',
     draw:{
       shadows(ctx,dry){ // ombre portée de la statue
         ctx.lineCap='round';ctx.strokeStyle=`rgba(12,28,14,${.32*dry})`;ctx.lineWidth=4.2;ctx.beginPath();ctx.moveTo(-29,-.7);ctx.lineTo(-23.5,3.5);ctx.stroke();
