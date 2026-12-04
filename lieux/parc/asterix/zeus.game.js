@@ -114,6 +114,18 @@ const GAME = {
     "rail": "wood",
     "gate": "#2570e9"
   },
+  "decors": [
+    {
+      "id": "zeus",
+      "src": "img/decors/zeus-statue.svg",
+      "x": -29,
+      "z": -0.7,
+      "w": 10.45,
+      "h": 3.43,
+      "angle": 57.3,
+      "haut": 10
+    }
+  ],
   "labels": {
     "c1": {
       "t": "Tunnel",
