@@ -38,7 +38,7 @@ Le fichier de spécification (JSON) décrit :
                 roller_coaster:element -> OSM.elements (s moteur, pour l'éditeur)
 OpenStreetMap donne rarement les hauteurs : sans « ele », le profil est une estimation, vérifiée ici aux croisements.
 """
-import sys, json, math, collections, xml.etree.ElementTree as ET
+import sys, json, re, math, collections, xml.etree.ElementTree as ET
 
 osm, spec_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
 png = sys.argv[4] if len(sys.argv) > 4 else None
@@ -460,7 +460,10 @@ if BASE is None:
                 deco.append({'p': [list(xy(x_, 1)) for x_ in RCW[m]], 'id': 'w' + m, 'v': ver(WAY[m])}); DECO.add(m)
     if deco: print('voies décoratives (hors circuit, immobiles) :', sorted(DECO))
 drop |= DECO
-KEYS = ('building', 'highway', 'natural', 'landuse', 'leisure', 'water', 'waterway', 'barrier', 'amenity', 'tourism', 'man_made', 'railway')
+# moteur 0.17 : plus rien d'écarté d'OSM sauf demolished:building ; l'ordre de KEYS (le premier présent donne le kind) est celui de editor/import-osm.js d'osmrides
+KEYS = ('building', 'building:part', 'playground', 'highway', 'natural', 'landuse', 'leisure', 'water', 'waterway', 'barrier', 'amenity', 'tourism', 'man_made', 'railway', 'attraction', 'power', 'bridge:support', 'place', 'boundary', 'wall', 'level')
+# tags transportés dans f.t (rendu par type, engine/noyau/types-osm.js ; ref/decor.md « Tags OSM transportés »), dans cet ordre
+TKEYS = ('height', 'min_height', 'building:levels', 'roof:shape', 'roof:orientation', 'roof:height', 'roof:angle', 'roof:colour', 'roof:direction', 'roof:levels', 'roof:material', 'layer', 'level', 'material', 'tunnel:material', 'floor:material', 'surface', 'access', 'width')
 feats = []; others = []; others_src = []
 def area(p): return sum(p[i][0] * p[(i + 1) % len(p)][1] - p[(i + 1) % len(p)][0] * p[i][1] for i in range(len(p))) / 2
 def inside(pt, P):
@@ -494,10 +497,10 @@ def wnum(t):  # largeur OSM (width) en m, None si absente ou illisible
 # chemin couvert (sous un bâtiment, un auvent, en souterrain) : dessiné sous le toit, qui s'efface au zoom (moteur)
 iscov = lambda t: t.get('tunnel') in TUNV or t.get('covered') == 'yes' or t.get('indoor') in ('yes', 'corridor') or lay(t) < 0
 def add(t, p, closed, holes=None, src=None):
-    if 'area:highway' in t and not isped(t): return  # aire de service, parking… : ni zone piétonne ni autre objet
-    kind = 'highway=pedestrian' if isped(t) else next((k + '=' + t[k] for k in KEYS if k in t), None)
+    if 'demolished:building' in t: return  # bâtiment démoli (cadastre) : seul objet écarté exprès (propriétaire 3/12)
+    kind = 'highway=pedestrian' if isped(t) else ('area:highway=' + t['area:highway'] if closed else None) if 'area:highway' in t else next((k + '=' + t[k] for k in KEYS if k in t), None)  # area:highway non piéton (service…) : aire au sol, non praticable (importée depuis le moteur 0.17)
     if kind == 'natural=bare_rock': kind = 'natural=rock'  # décision du propriétaire 19/11 : bare_rock est un rocher (relief, tunnels dessous), y compris en multipolygone avec trous
-    if kind and kind != 'landuse=commercial' and any(inb(q) for q in p):
+    if kind and any(inb(q) for q in p):
         f = {'k': kind, 'n': t.get('name'), 'c': 1 if closed else 0, 'p': p}
         if src: f['id'], f['v'] = src
         if kind.startswith('highway=') and not closed and iscov(t): f['cv'] = 1
@@ -507,6 +510,9 @@ def add(t, p, closed, holes=None, src=None):
         if closed and holes:  # anneaux intérieurs (multipolygone) : lac dans une place, îlot…, orientés à l'opposé de l'anneau extérieur (remplissage « nonzero » du canevas)
             h = [q if area(q) * area(p) < 0 else q[::-1] for q in holes if len(q) > 3 and inside(q[0], p)]
             if h: f['h'] = h
+        if kind.startswith('building') or kind.startswith('area:highway=') or re.match(r'^man_made=(tunnel|excavation|structure)$', kind) or 'layer' in t or 'level' in t or 'access' in t or kind.startswith('highway=') or kind.startswith('attraction='):
+            g = {k: t[k] for k in TKEYS if k in t}  # tags transportés : width, surface, height, layer, level, access…
+            if g: f['t'] = g
         feats.append(f)
 for wid, w in WAY.items():
     t = tags(w); n_ = nds(w)
@@ -594,6 +600,13 @@ for wid, w in WAY.items():
         p = [list(xy(i, 1)) for i in n_]
         if any(inb(q) for q in p): widths.append([wnum(t), p, *WSRC(wid)])
 print('chemins à largeur OSM : %d' % len(widths))
+# nœuds attraction=* (rendu par type) : un objet à un seul point, à la suite des autres (même ordre que editor/import-osm.js)
+for i, t in NTAG.items():
+    if t.get('attraction') and inb(xy(i)):
+        f = {'k': 'attraction=' + t['attraction'], 'n': t.get('name'), 'c': 0, 'p': [list(xy(i, 1))], 'id': NSRC(i)[0], 'v': NSRC(i)[1]}
+        g = {k: t[k] for k in TKEYS if k in t}
+        if g: f['t'] = g
+        feats.append(f)
 res = {'cps': cps, **({'widths': widths} if widths else {}), **({'stairs': steps} if steps else {}), **({'doors': doors} if doors else {}), **({'barriers': barriers} if barriers else {}), **({'tunnels': tunnels} if tunnels else {}), **({'inversions': inversions} if inversions else {}), 'feats': feats, 'others': others,
        'paths': {k: chain_pts(v) for k, v in spec.get('paths', {}).items()},
        'polys': {k: [list(xy(i, 1)) for i in nds(WAY[str(v)])] for k, v in spec.get('polys', {}).items()},
