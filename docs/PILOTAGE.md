@@ -12,9 +12,9 @@
 
 ## État courant
 
-_04/12/2026, adoption du moteur 0.17.0 sur la branche `adopt-0.17.0` (pas encore sur `main`)._
+_04/12/2026, adoption du moteur 0.18.1 sur la branche `adopt-0.18.1` (pas encore sur `main`)._
 
-**Sur `main`** : moteur 0.16.0. **Sur `adopt-0.17.0`** : `const MOTEUR='0.17.0'` (étiquette sur 87221b9 d'osmrides) ; fusionnées : `zeus-sans-garde-corps`, `goudurix-sans-poste` (poste de l'aiguillage retiré, son étiquette « Poste aiguillage » aussi), `site-visiteurs-vue` (`noStroll`, `exit.tails`, `SITE.view` retirés ; cadrage dans `GAME.site.view`), `site-etiquettes` (`labels` dans `GAME`, `helpGarage` / `hideNames` retirés), `zeus-statue-svg` ; statue de Zeus dans `GAME.decors` (`img/decors/zeus-statue.svg`), dessin en dur, ombre et charpente sous toit (`underRoof`) retirés de `zeus.js` (propriétaire 04/12 : pas besoin de voir la charpente sous les toits ; les chevalets sous la voie sont déjà gérés par le moteur). `tools/make_site.py` aligné sur `editor/import-osm.js` (`KEYS`, `f.t` : `width`, `surface`, `height`, `access`…, nœuds `attraction`, aires `area:highway=<v>`, `demolished:building` seul écarté) : `feats` identiques sur Zeus (extrait du 03/12) ; `OSM.levels`, `othersLv`, `yardLv` restent propres à l'outil JS. Tests (moteur 0.17.0 de jsDelivr) : `check`, `save`, `mobile` PASS sur Zeus, Hourra, OzIris, Goudurix. **Pas encore fait** : réimport OSM des quatre attractions (voies de garage, `highway` par type, `attraction`, `access`) ; `othersLv` de Zeus / Hourra toujours en attente.
+**Sur `main`** : moteur de `main` inchangé. **Sur `adopt-0.18.1`** : `const MOTEUR='0.18.1'` (étiquette sur d246e86 d'osmrides) ; `tools/make_site.py` transporte `building:material`, `building:colour`, `colour` et le `surface` / `layer` / `level` des escaliers (`feats` et `stairs` identiques à l'outil JS sur l'extrait du parc) ; réimport OSM de Goudurix : aucun écart (le toit de gare `white;red` en toile et le bâtiment en bois w1585388393 y étaient déjà). Tests d'adoption : voir le message de la branche ou le rapport du Chef.
 
 **Reste à faire**
 - Fusionner `adopt-0.12.0` dans `main` (quand le propriétaire confirme l'étiquette 0.12.0).
