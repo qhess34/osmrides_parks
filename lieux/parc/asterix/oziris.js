@@ -67,10 +67,5 @@ const SITE=(()=>{
       dive:{label:'Dive loop',x:-14,z:68,s:8},looping:{label:'Looping',x:24,z:38,s:9},imm:{label:'Immelmann',x:46,z:45,s:8},
       galerie:{label:'Galerie',x:34,z:43,s:12},tunnel:{label:'Tunnel',x:18.5,z:2.5,s:15},zg1:{label:'Zéro-G 1',x:30,z:-66,s:8},zg2:{label:'Zéro-G 2',x:-20,z:34,s:8},frein:{label:'Frein 1',x:-26,z:-20,s:11},garage:{label:'Garage',x:-27,z:-27,s:13}},
     // Commande par zones : Frein 1, rail du pont, attente avant gare, voies = freins + moteurs (défauts du moteur, ESTIMÉ, à confirmer).
-    draw:{
-      floor(ctx,s,{lw}){ // escalier de sortie OSM 1580105929 (vers l'allée est)
-        if(s>5){ctx.save();ctx.translate(1.6,-5.2);ctx.rotate(Math.atan2(2.7,5.3));ctx.fillStyle='#a8a296';ctx.fillRect(-3,-.7,6,1.4);
-          ctx.strokeStyle='rgba(60,56,50,.6)';lw(.06,.5);ctx.beginPath();for(let x=-2.9;x<3;x+=.35){ctx.moveTo(x,-.65);ctx.lineTo(x,.65);}ctx.stroke();ctx.restore();}
-      }}
   };
 })();
