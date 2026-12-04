@@ -59,12 +59,10 @@ const SITE=(()=>{
     paths:[PROM,QL,XO],
     // Entrée de la gare (OSM entrance=main, (-7.4, 4.3)) puis couloir d'attente côté est
     board:{via:[QIN[QIN.length-1]],walk:4.45},   // entrée OSM de la gare (entrance=main, (-16,7 ; -12,0), changeset 192118796 du 2026-11-18), au bout de la file ; couloir d'attente à 4,45 m de la voie (ESTIMÉ ; lot 6 : portillons rapprochés du bord)
-    // Sortie (OSM 2026-11-16) : porte entrance=exit (-7,5 ; -9,5) du quai est, passerelle 1580105927 (layer 2), escalier 1580105929 qui descend, allée 1580105928 vers l'est.
-    exit:{door:XO[0],path:XO,
-      tails:[[PROM[6],[10.6,-4.3],PROM[5],PROM[4],PROM[3],PROM[2]],[PROM[6],PROM[7],PROM[8]]]},   // [10,6 ; -4,3] : raccord, pas dans OSM
+    // Sortie (OSM 2026-11-16) : porte entrance=exit (-7,5 ; -9,5) du quai est, passerelle 1580105927 (layer 2), escalier 1580105929 qui descend, allée 1580105928 vers l'est ; la suite suit les chemins OSM (moteur : chemins.js), le raccord [10,6 ; -4,3] n'est plus écrit (pas dans OSM).
+    exit:{door:XO[0],path:XO},
     catwalks:{side:{Lift:1}},  // coaster inversé : plancher galvanisé pleine largeur sous la voie (issue #20, moteur) ; side = côté des tours d'escalier (lift à droite : information du propriétaire, 2026-11-16)
     jobsites:{liftFix:[-45,40],chainRev:[-45,40],trackRev:[20,40],brakeFix:[-30,-8],brakeRev:[-30,-8],trainRev:[-36,-26],rearm:[-4,-8]},
-    view:{x:-12,z:5,w:230,h:200,bounds:[-120,120,-110,110]},
     cams:{gare:{label:'Gare',x:-8,z:-9,s:17},file:{label:'File',x:-15,z:45,s:7},lift:{label:'Lift',x:-42,z:30,s:7},
       dive:{label:'Dive loop',x:-14,z:68,s:8},looping:{label:'Looping',x:24,z:38,s:9},imm:{label:'Immelmann',x:46,z:45,s:8},
       galerie:{label:'Galerie',x:34,z:43,s:12},tunnel:{label:'Tunnel',x:18.5,z:2.5,s:15},zg1:{label:'Zéro-G 1',x:30,z:-66,s:8},zg2:{label:'Zéro-G 2',x:-20,z:34,s:8},frein:{label:'Frein 1',x:-26,z:-20,s:11},garage:{label:'Garage',x:-27,z:-27,s:13}},

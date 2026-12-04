@@ -56,12 +56,10 @@ const SITE=(()=>{
     paths:[PROM,PROM2,QL,EAST,XO],
     // Entrée du quai ouest (OSM entrance=main, mur ouest de la gare) ; couloir d'attente à 2,8 m de la voie, entre les deux places de chaque portillon (ESTIMÉ ; lot 6 : portillons rapprochés du bord du quai)
     board:{via:[[-3.8,-0.4]],walk:2.8},
-    // Sortie (OSM 2026-11-16) : porte entrance=exit (3,5 ; 5,5) du mur est, chemin 1580112210, escalier 1580112211, chemin 1580112209 ; raccord ESTIMÉ vers l'allée est et le pont de bois.
-    exit:{door:XO[0],path:XO,
-      tails:[[XO[XO.length-1],EAST[0]].concat(QL.slice().reverse(),BRIDGE),[XO[XO.length-1],EAST[0]].concat(EAST.slice(1))]},
+    // Sortie (OSM 2026-11-16) : porte entrance=exit (3,5 ; 5,5) du mur est, chemin 1580112210, escalier 1580112211, chemin 1580112209 ; la suite suit les chemins OSM (moteur : chemins.js) : le chemin de sortie finit en (10,9 ; 10,8), à 5,7 m du début de l'allée 57742736 (16,5 ; 11,6) : raccord non cartographié, le moteur le fait (12 m au plus, ESTIMÉ).
+    exit:{door:XO[0],path:XO},
     catwalks:{side:{Lift:1}},  // passerelle-escalier du lift À DROITE du sens de marche : information du propriétaire (2026-11-16), pas une estimation ; freins : côté choisi par le moteur
     jobsites:{liftFix:[8,70],chainRev:[8,70],trackRev:[42,60],brakeFix:[-10,30],brakeRev:[-10,30],trainRev:[-10,12],rearm:[5,-3]},
-    view:{x:25,z:52,w:200,h:190,bounds:[-90,120,-60,170]},
     // Figures (affiche du plan des figures, docs/sources/goudurix-plan-figures-affiche.png, recalée sur le tracé OSM par la forme ; positions ESTIMÉES) : après la grande descente,
     // Butterfly (2 inversions, S de (29..48 ; 62..78), s ≈ 206–272), Batwing (2, ∞ au bord du lac, s ≈ 312–382), Loop (1, ligne droite à l'est après le Batwing, entre les repères 9 et 10 du plan, s ≈ 400–450 : placement du propriétaire), Double Corkscrew (2, S de l'extrémité sud-ouest, s ≈ 540–590).
     // Inversions dessinées (propriétaire, 2026-11-15 ; tools/specs/goudurix.json « inversions », générique) : Loop agrandi ×4 le long de la voie (boucle ESTIMÉE insérée entre s 388 et 455 au sol :
