@@ -22,7 +22,7 @@ Le fichier de spécification (JSON) décrit :
   inversions    … {type:'loop', osm:true, s0, s1, h} : looping dessiné dans OSM (aller, retour au sommet, aller), hauteur seule estimée
   (décor)       zones piétonnes (aires et multipolygones, anneaux assemblés, trous) -> feats highway=pedestrian fermés ; chemins à l'intérieur : f.in=1 ;
                 chemins couverts (tunnel, covered, indoor, layer<0) : f.cv=1 ; entrées / sorties (nœuds entrance=*) -> OSM.doors=[[x,z,type,nom]]
-                passerelles (highway + bridge=*) : f.br=layer (f.w = width OSM) ; chemins à width OSM -> OSM.widths=[[w, pts]…] ; escaliers highway=steps -> OSM.stairs=[{p, up(1|-1|0, incline), cv, lv, w}] ; niveau souterrain (layer / level < 0) : f.lv, lv
+                passerelles (highway + bridge=*) : f.br=layer (f.w = width OSM) ; chemins à width OSM -> OSM.widths=[[w, pts]…] ; escaliers highway=steps -> OSM.stairs=[{p, up(1|-1|0, incline), cv, lv, w, t:{surface, layer, level}}] ; niveau souterrain (layer / level < 0) : f.lv, lv
                 (w = width OSM de l'escalier, sinon du chemin raccordé à une extrémité ; absent : largeur décidée par le moteur) ; rochers natural=rock|stone|bare_rock (bare_rock devient natural=rock) : feats (moteur)
   queue_paths   [clé de paths, …] chemins de file (SITE.queue.ways) dont surface / colour sont lus -> OSM.attrs (issue #46, voir plus bas)
   phys          {roll, drag} frottements utilisés pour le contrôle de vitesse affiché
@@ -463,7 +463,7 @@ drop |= DECO
 # moteur 0.17 : plus rien d'écarté d'OSM sauf demolished:building ; l'ordre de KEYS (le premier présent donne le kind) est celui de editor/import-osm.js d'osmrides
 KEYS = ('building', 'building:part', 'playground', 'highway', 'natural', 'landuse', 'leisure', 'water', 'waterway', 'barrier', 'amenity', 'tourism', 'man_made', 'railway', 'attraction', 'power', 'bridge:support', 'place', 'boundary', 'wall', 'level')
 # tags transportés dans f.t (rendu par type, engine/noyau/types-osm.js ; ref/decor.md « Tags OSM transportés »), dans cet ordre
-TKEYS = ('height', 'min_height', 'building:levels', 'roof:shape', 'roof:orientation', 'roof:height', 'roof:angle', 'roof:colour', 'roof:direction', 'roof:levels', 'roof:material', 'layer', 'level', 'material', 'tunnel:material', 'floor:material', 'surface', 'access', 'width')
+TKEYS = ('height', 'min_height', 'building:levels', 'roof:shape', 'roof:orientation', 'roof:height', 'roof:angle', 'roof:colour', 'roof:direction', 'roof:levels', 'roof:material', 'building:material', 'building:colour', 'colour', 'layer', 'level', 'material', 'tunnel:material', 'floor:material', 'surface', 'access', 'width')
 feats = []; others = []; others_src = []
 def area(p): return sum(p[i][0] * p[(i + 1) % len(p)][1] - p[(i + 1) % len(p)][0] * p[i][1] for i in range(len(p))) / 2
 def inside(pt, P):
@@ -590,7 +590,7 @@ for wid, w in WAY.items():
     if not any(inb(q) for q in p): continue
     inc = t.get('incline', ''); up = 1 if inc in ('up', 'yes') or inc.endswith('%') and not inc.startswith('-') else -1 if inc in ('down',) or inc.startswith('-') else 0
     wd = wnum(t) or min([wnum(tags(o)) for i in (n_[0], n_[-1]) for o in NODE_WAYS[i] if o is not w and wnum(tags(o))] or [0]) or None  # largeur : escalier, sinon chemin raccordé
-    steps.append({'p': p, 'up': up, **({'cv': 1} if iscov(t) else {}), **({'lv': lvl(t)} if lvl(t) < 0 else {}), **({'w': wd} if wd else {}), 'id': 'w' + wid, 'v': ver(w)})
+    steps.append({'p': p, 'up': up, **({'cv': 1} if iscov(t) else {}), **({'lv': lvl(t)} if lvl(t) < 0 else {}), **({'w': wd} if wd else {}), **({'t': {k: t[k] for k in ('surface', 'layer', 'level') if t.get(k)}} if any(t.get(k) for k in ('surface', 'layer', 'level')) else {}), 'id': 'w' + wid, 'v': ver(w)})
 print('escaliers : %d ; passerelles : %d ; rochers : %d' % (len(steps), sum(1 for f in feats if f.get('br')), sum(1 for f in feats if f['k'] in ('natural=rock', 'natural=stone') and f['c'])))
 # chemins à largeur OSM (highway non fermé avec width=*) : [w, [[x,z]…]] — le moteur dessine la file à cette largeur là où elle les suit (engine/render.js QWP)
 widths = []
