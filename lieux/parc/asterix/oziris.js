@@ -66,18 +66,7 @@ const SITE=(()=>{
     cams:{gare:{label:'Gare',x:-8,z:-9,s:17},file:{label:'File',x:-15,z:45,s:7},lift:{label:'Lift',x:-42,z:30,s:7},
       dive:{label:'Dive loop',x:-14,z:68,s:8},looping:{label:'Looping',x:24,z:38,s:9},imm:{label:'Immelmann',x:46,z:45,s:8},
       galerie:{label:'Galerie',x:34,z:43,s:12},tunnel:{label:'Tunnel',x:18.5,z:2.5,s:15},zg1:{label:'Zéro-G 1',x:30,z:-66,s:8},zg2:{label:'Zéro-G 2',x:-20,z:34,s:8},frein:{label:'Frein 1',x:-26,z:-20,s:11},garage:{label:'Garage',x:-27,z:-27,s:13}},
-    labels:()=>[['Gare',-22,-18],['Lift — 40 m',-58,40],['Frein 1',-44,-12],['Garage',-45,-30],['Pont transbordeur',-20,-46],
-      ["File d'attente",-30,57],['Entrée',38,36],['Tunnel sous l\'eau',28,3],['Galerie couverte',36,49],['Boutique',6,-12],
-      // Inversions : plan des figures fourni par le propriétaire (affiche, stylisée) rapproché du tracé OSM par la forme ; emplacements ± 10 m, hauteurs ESTIMÉES.
-      ['Dive loop',-8,92],['Looping vertical',36,22],['Immelmann',66,57],['Roulis zéro-G',2,-70],['Roulis zéro-G',8,63]],
     // Commande par zones : Frein 1, rail du pont, attente avant gare, voies = freins + moteurs (défauts du moteur, ESTIMÉ, à confirmer).
-    helpGarage:'<b>Garage</b> : trois voies de maintenance parallèles au Frein 1, en amont du pont transbordeur, un train par voie. '
-      +'Le pont porte un seul rail, le rail du pont : c\'est la fin du Frein 1, qui vient chercher les trains au garage. En P il est en ligne avec le circuit ; '
-      +'face à une voie (1 à 3), le circuit est interrompu et les trains attendent avant le pont. Les voies étant en arrière du pont, le train y entre en marche arrière et en ressort en marche avant. '
-      +'Pour garer un train : envoyez-le vide (Gare AV), Rail du pont en MANU et freins serrés (il s\'y arrête), pont sur une voie libre (il emporte le train), '
-      +'relâchez les freins puis Dispatch de cette voie : il recule dans la voie ; pont sur P, TOUT AUTO. '
-      +'Pour sortir un train : pont face à sa voie, Dispatch de la voie (il avance sur le rail du pont), pont sur P avec le dernier canton libre : il repart vers la gare. '
-      +'Le pont ne bouge pas si un train y roule, n\'y est qu\'à moitié, ou avec des passagers. Dispatch choisit seul le sens : entrée si un train est sur le pont face à une voie libre, sinon sortie.',
     draw:{
       floor(ctx,s,{lw}){ // escalier de sortie OSM 1580105929 (vers l'allée est)
         if(s>5){ctx.save();ctx.translate(1.6,-5.2);ctx.rotate(Math.atan2(2.7,5.3));ctx.fillStyle='#a8a296';ctx.fillRect(-3,-.7,6,1.4);
