@@ -47,24 +47,11 @@ const SITE=(()=>{
     cams:{gare:{label:'Gare',x:5,z:2,s:19},file:{label:'File',x:-20,z:19,s:14},lift:{label:'Lift',x:35,z:40,s:8.5},descente:{label:'Descente',x:8,z:98,s:9},tunnel2:{label:'Tunnel à effets',x:66,z:56,s:7},croisement:{label:'Croisement',x:52,z:70,s:9},zeus:{label:'Zeus',x:-29,z:-1,s:19}},
     // Moteurs (pneus) par zone : gare, Frein 1, voie de garage = freins + moteurs (défaut du moteur, ESTIMÉ, à confirmer par le propriétaire) ; SITE.zones pour changer.
     draw:{
-      shadows(ctx,dry){ // ombre portée de la statue
-        ctx.lineCap='round';ctx.strokeStyle=`rgba(12,28,14,${.32*dry})`;ctx.lineWidth=4.2;ctx.beginPath();ctx.moveTo(-29,-.7);ctx.lineTo(-23.5,3.5);ctx.stroke();
-        ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-24.6,2.7);ctx.lineTo(-25.6,6.5);ctx.stroke();ctx.lineCap='butt';
-      },
       underRoof(ctx,roofA,{lw}){ // charpente et colonnes visibles quand le toit s'efface
         ctx.globalAlpha=(1-roofA)*.3;ctx.strokeStyle='#5b4632';lw(.14,.6);ctx.beginPath();for(let x=-7.5;x<9;x+=1.8){ctx.moveTo(x,-3.1);ctx.lineTo(x+.15,8.1);}ctx.stroke();
         ctx.globalAlpha=1-roofA;ctx.fillStyle='#f2eee4';for(let x=-8.7;x<=9.2;x+=2.98)for(const z of [-3.05+x*.012,8+x*.016]){ctx.beginPath();ctx.arc(x,z,.3,0,7);ctx.fill();}
         ctx.globalAlpha=1;
-      },
-      landmarks(ctx){ // statue de Zeus, à cheval sur l'entrée de la file (représentation stylisée, en pierre)
-        ctx.save();ctx.translate(-29,-.7);ctx.rotate(1);ctx.scale(.78,.78);
-        ctx.fillStyle='#8f897d';ctx.fillRect(-4.3,-1.5,2.8,3.6);ctx.fillRect(1.5,-1.5,2.8,3.6);
-        ctx.fillStyle='#b9b2a2';ctx.beginPath();ctx.ellipse(0,0,3.1,2,0,0,7);ctx.fill();ctx.fillStyle='rgba(0,0,0,.14)';ctx.beginPath();ctx.ellipse(.35,.3,2.7,1.6,0,0,7);ctx.fill();
-        ctx.fillStyle='#c9c2b2';ctx.beginPath();ctx.ellipse(-.1,-.1,2.6,1.5,0,0,7);ctx.fill();
-        ctx.strokeStyle='#c9c2b2';ctx.lineCap='round';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-2.3,0);ctx.lineTo(-4.5,-.6);ctx.moveTo(2.3,0);ctx.lineTo(3.5,1.2);ctx.stroke();ctx.lineCap='butt';
-        ctx.fillStyle='#d6cfbf';ctx.beginPath();ctx.arc(0,-.1,1.3,0,7);ctx.fill();ctx.fillStyle='rgba(0,0,0,.12)';ctx.beginPath();ctx.arc(.25,.15,1.05,0,7);ctx.fill();
-        ctx.fillStyle='#a8925a';ctx.beginPath();[[-6.6,-1.6],[-4.9,-1.2],[-5.3,-.6],[-3.6,.2],[-5.6,.2],[-5.1,-.4]].forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.fill();
-        ctx.restore();
-      }}
+      }
+    }
   };
 })();
