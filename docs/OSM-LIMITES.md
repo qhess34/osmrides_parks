@@ -81,7 +81,6 @@ Abréviations : Z = Tonnerre 2 Zeus, H = Trace du Hourra, O = OzIris, G = Goudur
 | Entrée et sortie du quai, `board.via` | OSM `entrance=main` / `exit` + `board.via` (copie du point) | 1 | Déjà dans OSM pour les 4 (vérifié) ; `board.via` peut être lu sur le nœud `entrance=main`. Seule Z garde des points écrits à la main. | lot 5 : à déduire |
 | Couloir d'attente (`board.walk`), zone d'attente (`GAME.boardAreas`), profondeur des travées (`GAME.board.depth`) | `SITE`, `GAME` | 4 | Organisation des visiteurs sur le quai, non cartographiable. | restent dans l'éditeur |
 | Poste de conduite / salle de contrôle | `GAME.controlRooms`, repli `SITE.booth` | 1 (Z) / 3 / 4 | **Z : bâtiment OSM `w148159968` « Salle de contôle » (faute de frappe à corriger : « contrôle »), `height=5`**, vérifié, à 1,5 m de la salle de l'éditeur. Pour H, O, G : rien trouvé par nom. Un local dans la gare n'a pas de tag standard (`indoor=room` + `name` est générique, cat. 3). Pupitre (taille, orientation) : cat. 4. Décision du 17/11 : la salle relève du jeu. | reste dans l'éditeur |
-| Poste de l'aiguillage de G (plate-forme, escalier) | `SITE.draw` (ESTIMÉ, d'après photo) | 2 / 4 | Si visible : `man_made=*` n'a pas de valeur adaptée ; l'escalier en `highway=steps` + `access=private`. Dessin : jeu. | aucun |
 | Statue de Zeus | `SITE.draw.landmarks` | 1 + 4 | Position : un nœud `tourism=artwork` + `artwork_type=statue` (à vérifier sur place s'il existe). Dessin : jeu. | aucun |
 
 ### File, sortie, abords
