@@ -21,14 +21,14 @@ const LIEUX = [
       },
       {
         "id": "hourra",
-        "nom": "La Trace du Hourra",
+        "nom": "Trace du Hourra",
         "rel": 22231220,
         "resume": "Bobsleigh, 780 m",
         "img": "img/accueil/hourra.jpg"
       },
       {
         "id": "oziris",
-        "nom": "OzIris",
+        "nom": "Oziris",
         "rel": 22231216,
         "resume": "Coaster inversé, 1 000 m",
         "img": "img/accueil/oziris.jpg"
