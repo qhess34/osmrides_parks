@@ -44,7 +44,7 @@ const SITE=(()=>{
     // Le train y entre en marche avant et en ressort en arrière.
     // Emplacement du rail mobile : tronçon OSM « moving » 1580086185 (« waiting » avant le 20/11) (15,4 m, entre la courbe qui suit le Frein 4 et le Frein 5). ESTIMÉS : course du rail A (3,2 m), vitesse du chariot et du rail A
     // (0,6 m/s, 4 s au moins par déplacement), vitesse de manœuvre des trains (1,8 m/s), sens d'entrée dans les voies, chariot au repos face à la voie 1.
-    yard:{at:'brake',device:'traverser',side:1,gap:GAP,laneGap:LGAP,move:{v:1.8,vc:.6,t:4},
+    yard:{at:'B4',device:'traverser',side:1,gap:GAP,laneGap:LGAP,move:{v:1.8,vc:.6,t:4},
       devName:'Chariot',devLabel:'le chariot',retract:{name:'Rail mobile du parcours',short:'Rail parcours',rest:1},
       lanes:LN.map((P,k)=>lane(k+1,P))},
     // Frein 5 (propriétaire, 2026-11-15) : zone de freinage de stockage entre le rail mobile du parcours et l'entrée de la gare, un train de long,
