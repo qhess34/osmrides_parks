@@ -325,10 +325,10 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
     const u6 = (c, m = 4000) => p6.evaluate(([c, m]) => { const f = new Function('return ' + c); act('speed', 0); G.wx.next = 1e6; for (let i = 0; i < m; i++) { if (f()) break; step(.025); if (i % 5 === 0) for (const k of G.walkers) if (k.ev) __opPt(k.x, k.z, k.kind, 'trainEvac'); } ui(); return f(); }, [c, m]);
     const es = [], ek = (n, v) => es.push(n + (v ? '' : ':FAIL'));
     const E = await p6.evaluate(() => { G.wear.chain = 0; G.wear.brake = 0; G.wear.track = 0; __op.bad = 0; const t = trains.find(o => o.st === 'station'); if (!t) return -1;
-      t.phase = 'board'; G.resOpen = false; t.seats = t.seats.map((_, i) => i < Math.min(4, SEATS) ? { ci: 2, w: 60, on: true } : null); return t.i; });
+      act('speed', 0); t.phase = 'board'; t.idle = 0; t.depReq = false; G.resOpen = false; t.seats = t.seats.map((_, i) => i < Math.min(4, SEATS) ? { ci: 2, w: 60, on: true } : null); return t.i; });
     if (E >= 0) {
       const T = `trains[${E}]`, n0 = await p6.evaluate(T => count(eval(T)), T);
-      await u6('false', 2); const dis = await p6.evaluate(() => G.queue.length || $('bEvac').disabled); await p6.evaluate(() => act('evac')); await u6('false', 300);
+      await u6('false', 2); const dis = await p6.evaluate(() => G.queue.length || $('bEvac').disabled); await p6.evaluate(() => act('evac')); await u6('false', 100); // < 4 s d'attente : en auto, un train chargé, portillons fermés et sécurités verrouillées part seul après 4 s entrée fermée (exploitation.js, voulu) ; minuterie remise à 0 ci-dessus, sinon le temps de jeu écoulé au chargement (scripts du moteur en ligne) le faisait partir dans la fenêtre
       ek('lockedStay', dis && await p6.evaluate(([T, n0]) => count(eval(T)) === n0 && !eval(T).evq && eval(T).st === 'station' && !G.walkers.some(k => k.ev), [T, n0]));
       await p6.click('#bRes'); await u6(`${T}.rc.every(v=>v>.98)`, 400);
       const m0 = await p6.evaluate(() => [G.stats.riders, Math.round(G.money)]);
