@@ -514,10 +514,14 @@ def add(t, p, closed, holes=None, src=None):
             g = {k: t[k] for k in TKEYS if k in t}  # tags transportés : width, surface, height, layer, level, access…
             if g: f['t'] = g
         feats.append(f)
+PETIT = 8  # emprise (m) sous laquelle un way est importé à 0,01 m au lieu de 0,1 m (colonnes, poteaux, petits bâtiments) : seuil ESTIMÉ, comme editor/import-osm.js d'osmrides (PETIT, xyF)
+def xyF(ids):
+    q = [list(xy(i, 2)) for i in ids]
+    return q if max(max(a[0] for a in q) - min(a[0] for a in q), max(a[1] for a in q) - min(a[1] for a in q)) < PETIT else [list(xy(i, 1)) for i in ids]
 for wid, w in WAY.items():
     t = tags(w); n_ = nds(w)
     if not t or not n_: continue
-    p = [list(xy(i, 1)) for i in n_]
+    p = xyF(n_)
     if t.get('roller_coaster'):
         if BASE is None and wid not in track and wid not in drop and any(inb(q) for q in p): others.append(p); others_src.append(WSRC(wid))  # drop_ways / paths : tronçons exportés à part (ex. voie de garage), pas dessinés comme voie voisine
         continue
