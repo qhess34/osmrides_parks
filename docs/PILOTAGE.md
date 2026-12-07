@@ -12,9 +12,9 @@
 
 ## État courant
 
-_07/12/2026, adoption du moteur 0.18.2 sur la branche `adopt-0.18.2` (pas encore sur `main` ; `adopt-0.18.1` est contenue dans `main`)._
+_07/12/2026, adoption du moteur 0.18.3 sur la branche `adopt-0.18.3` (pas encore sur `main`)._
 
-**Sur `adopt-0.18.2`** : `const MOTEUR='0.18.2'` (étiquette sur 92d11fa d'osmrides) ; `compose.yaml` = modèle d'osmrides (`tools/specs` et `img/decors` en écriture : la branche `compose-editeur` devient inutile) ; `tools/make_site.py` importe à 0,01 m les ways d'emprise < 8 m (`PETIT`, ESTIMÉ ; `feats` identiques à l'outil JS sur l'extrait du parc) ; Zeus réimporté (Bâtiments seuls : 107 bâtiments et `building:part` à 0,01 m, écart ≤ 0,07 m, rien d'ajouté ni de retiré) ; `yard.at` = `'B4'` (Hourra), `'B1'` (OzIris) ; catalogue `lieux/index.js` en **données seules** (`rel`, `resume`, `img` ; noms du menu gardés, les `name` OSM diffèrent pour OzIris « Oziris » et le Hourra « Trace du Hourra ») ; `lieu.js` porte `rel` 8023496 (parc) ; écran de choix par `choix.js` (modèle d'osmrides, à la racine, publié par le workflow) ; `lieuDir` dans `plan.html`, migration des anciennes clés de sauvegarde dans `index.html`, clé formée par le moteur. Tests d'adoption (07/12, moteur publié 0.18.2) : `check`, `save`, `mobile` PASS sur les 4 attractions ; écran de choix (4 vignettes identiques), `plan.html` sans erreur de page ; `save.js` trouve la vignette par son lien.
+**Sur `adopt-0.18.3`** : `const MOTEUR='0.18.3'` (`jeu.html`, `README.md`), `compose.yaml` aligné sur le modèle de la 0.18.3. Rien d'obligatoire à l'adoption ; `catwalks:false` de Zeus gardé (les `catwalks` d'un jeu en bois sont ignorés, les autres attractions sont en acier). Tests avec le moteur publié : `save` et `mobile` PASS sur les quatre attractions, `check` PASS sur Zeus et Goudurix ; `check` Hourra et OzIris échouent par intermittence à l'étape des évacuations (`#bRes` désactivé : le train quitte la gare tout seul), PASS avec le moteur 0.18.2.
 
 **Reste à faire**
 - Fusionner `adopt-0.12.0` dans `main` (quand le propriétaire confirme l'étiquette 0.12.0).
