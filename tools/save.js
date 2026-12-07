@@ -73,7 +73,7 @@ const keySize = (page) => page.evaluate(() => Object.keys(localStorage).filter(k
     await page.evaluate(() => { act('speed', 0); ui(); });
     const A = await page.evaluate(snap);
     await page.goto(INDEX);
-    const prog = await page.evaluate(s => document.querySelector(`a.card[data-el=${s}] .prog`).textContent, site);
+    const prog = await page.evaluate(s => document.querySelector(`a.card[href*="&el=${s}&"] .prog`).textContent, site);
     ok(site + ' index progress', /Partie en cours/.test(prog), prog);
     sizes[site] = await keySize(page);
     page = await load(ctx, URL(site, 'career'), errors, false);
