@@ -1,17 +1,45 @@
-'use strict';
-/* Catalogue du jeu : type -> lieu -> éléments (docs/hierarchie.md). Chargé par index.html, plan.html et jeu.html.
-   Ajouter un lieu = un dossier lieux/<type>/<lieu>/ et une entrée ici. Les fichiers d'un élément : lieux/<type>/<lieu>/<el>.data.js | .js | .game.js. */
-const TYPES=[{id:'parc',nom:"Parcs d'attractions"}];
-const LIEUX=[{type:'parc',id:'asterix',nom:'Parc Astérix',elements:[
-  {id:'zeus',nom:'Tonnerre 2 Zeus'},{id:'hourra',nom:'La Trace du Hourra'},{id:'oziris',nom:'OzIris'},{id:'goudurix',nom:'Goudurix'}]}];
-const lieuDir=(t,l)=>'lieux/'+t+'/'+l+'/';
-const cleSauvegarde=(t,l,el,mode)=>'t2z.save.'+t+'.'+l+'.'+el+'.'+mode; // les clés t2z.* gardent l'ancien nom du jeu (sauvegardes des joueurs)
-/* Migration unique : anciennes clés t2z.save.<el>.<mode> (avant les lieux) -> t2z.save.parc.asterix.<el>.<mode>, puis ancienne clé effacée.
-   Pas d'autre compatibilité : les anciens liens ?site= ne sont plus lus. */
-(function(){try{
-  for(const e of LIEUX[0].elements)for(const m of ['career','sandbox']){
-    const o='t2z.save.'+e.id+'.'+m,n=cleSauvegarde('parc','asterix',e.id,m),v=localStorage.getItem(o);
-    if(v===null)continue;
-    if(localStorage.getItem(n)===null)localStorage.setItem(n,v);
-    localStorage.removeItem(o);}
-}catch(e){}})();
+// Catalogue du jeu (docs/hierarchie.md), DONNÉES seules, écrit par l'éditeur OSMrides (écran « Jeu ») : types de lieux, lieux, et pour chaque lieu le registre de ses attractions
+// dans l'ordre du menu (nom = `name` de la relation OSM type=site `rel`). Lu par l'écran de choix, plan.html, jeu.html et l'éditeur. Aucun code ici.
+const TYPES = [
+  {
+    "id": "parc",
+    "nom": "Parcs d'attractions"
+  }
+];
+const LIEUX = [
+  {
+    "type": "parc",
+    "id": "asterix",
+    "nom": "Parc Astérix",
+    "elements": [
+      {
+        "id": "zeus",
+        "nom": "Tonnerre 2 Zeus",
+        "rel": 6267961,
+        "resume": "Montagnes russes en bois, 1 100 m",
+        "img": "img/accueil/zeus.jpg"
+      },
+      {
+        "id": "hourra",
+        "nom": "La Trace du Hourra",
+        "rel": 22231220,
+        "resume": "Bobsleigh, 780 m",
+        "img": "img/accueil/hourra.jpg"
+      },
+      {
+        "id": "oziris",
+        "nom": "OzIris",
+        "rel": 22231216,
+        "resume": "Coaster inversé, 1 000 m",
+        "img": "img/accueil/oziris.jpg"
+      },
+      {
+        "id": "goudurix",
+        "nom": "Goudurix",
+        "rel": 22231193,
+        "resume": "Acier à rails tubulaires, 950 m",
+        "img": "img/accueil/goudurix.jpg"
+      }
+    ]
+  }
+];

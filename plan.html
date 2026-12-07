@@ -59,6 +59,7 @@ header{padding-top:max(8px,env(safe-area-inset-top));padding-left:max(14px,env(s
 /* Plan du lieu : ?type=parc&lieu=asterix (défaut : le seul lieu), données lieux/<type>/<lieu>/plan.data.js */
 const PQ=n=>{const m=new RegExp('[?&]'+n+'=([a-z0-9-]+)').exec(location.search);return m?m[1]:'';};
 const PT=PQ('type')||'parc',PL=PQ('lieu')||'asterix';
+const lieuDir=(t,l)=>'lieux/'+t+'/'+l+'/'; // dossier d'un lieu (script du jeu : le catalogue lieux/index.js ne contient que des données)
 document.write('<script src="'+lieuDir(PT,PL)+'plan.data.js"><\/script>');
 </script>
 <script>
