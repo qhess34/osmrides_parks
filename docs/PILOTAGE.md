@@ -12,9 +12,9 @@
 
 ## État courant
 
-_07/12/2026, adoption du moteur 0.18.3 sur la branche `adopt-0.18.3` (pas encore sur `main`)._
+_08/12/2026, adoption du moteur 0.19.0 sur `main`._
 
-**Sur `adopt-0.18.3`** : `const MOTEUR='0.18.3'` (`jeu.html`, `README.md`), `compose.yaml` aligné sur le modèle de la 0.18.3. Rien d'obligatoire à l'adoption ; `catwalks:false` de Zeus gardé (les `catwalks` d'un jeu en bois sont ignorés, les autres attractions sont en acier). Tests avec le moteur publié : `save` et `mobile` PASS sur les quatre attractions, `check` PASS sur Zeus et Goudurix ; `check` Hourra et OzIris échouent par intermittence à l'étape des évacuations (`#bRes` désactivé : le train quitte la gare tout seul), PASS avec le moteur 0.18.2.
+`const MOTEUR='0.19.0'` (`jeu.html`, `README.md`), `compose.yaml` identique au modèle de la 0.19.0. Rien d'obligatoire à l'adoption (`swing_gate:hinge` importé, non lu). Tests avec le moteur publié : `check`, `save`, `mobile` PASS sur Zeus, Hourra, OzIris et Goudurix (0 erreur de page) ; chargement sans erreur de `index.html`, `plan.html` et `jeu.html?type=parc&lieu=asterix&el=zeus`.
 
 **Reste à faire**
 - Fusionner `adopt-0.12.0` dans `main` (quand le propriétaire confirme l'étiquette 0.12.0).
