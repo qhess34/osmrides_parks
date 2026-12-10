@@ -12,9 +12,9 @@
 
 ## État courant
 
-_08/12/2026, adoption du moteur 0.19.0 sur `main`._
+_10/12/2026, adoption du moteur 0.19.1 sur `main`._
 
-`const MOTEUR='0.19.0'` (`jeu.html`, `README.md`), `compose.yaml` identique au modèle de la 0.19.0. Rien d'obligatoire à l'adoption (`swing_gate:hinge` importé, non lu). Tests avec le moteur publié : `check`, `save`, `mobile` PASS sur Zeus, Hourra, OzIris et Goudurix (0 erreur de page) ; chargement sans erreur de `index.html`, `plan.html` et `jeu.html?type=parc&lieu=asterix&el=zeus`.
+`const MOTEUR='0.19.1'` (`jeu.html`, `README.md`), `compose.yaml` identique au modèle. Rien d'obligatoire à l'adoption ; aucune clé `car.rows` dans les 4 attractions (wagons, lapbars et harnais inchangés). Tests avec le moteur publié : `check`, `save`, `mobile` PASS sur Zeus, Hourra, OzIris et Goudurix (0 erreur de page ; `mobile zeus` a échoué une fois sans cause relevée, puis 3 PASS de suite) ; chargement sans erreur de `index.html`, `plan.html` et `jeu.html?type=parc&lieu=asterix&el=zeus`.
 
 **Reste à faire**
 - Fusionner `adopt-0.12.0` dans `main` (quand le propriétaire confirme l'étiquette 0.12.0).
