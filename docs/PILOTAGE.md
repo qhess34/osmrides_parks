@@ -12,9 +12,9 @@
 
 ## État courant
 
-_10/12/2026, adoption du moteur 0.19.1 sur `main`._
+_14/12/2026, adoption du moteur 0.20.0 sur `main`._
 
-`const MOTEUR='0.19.1'` (`jeu.html`, `README.md`), `compose.yaml` identique au modèle. Rien d'obligatoire à l'adoption ; aucune clé `car.rows` dans les 4 attractions (wagons, lapbars et harnais inchangés). Tests avec le moteur publié : `check`, `save`, `mobile` PASS sur Zeus, Hourra, OzIris et Goudurix (0 erreur de page ; `mobile zeus` a échoué une fois sans cause relevée, puis 3 PASS de suite) ; chargement sans erreur de `index.html`, `plan.html` et `jeu.html?type=parc&lieu=asterix&el=zeus`.
+`const MOTEUR='0.20.0'` (`jeu.html`, `README.md`), `compose.yaml` identique au modèle. Rien d'obligatoire à l'adoption. Tests avec le moteur publié : `check`, `save`, `mobile` PASS sur Zeus, Hourra, OzIris et Goudurix (0 erreur de page), avec deux échecs sans lien avec le moteur, relancés : `mobile oziris` (délai de chargement de 30 s dépassé une fois ; relance PASS) et `save goudurix` « fresh start » (seuil `G.played < 1` franchi selon la durée du chargement ; valeurs proches de 1 aussi avec 0.19.1, test sensible au temps). Chargement sans erreur de `index.html`, `plan.html` et `jeu.html?type=parc&lieu=asterix&el=zeus`. Rendu de Zeus à l'arrêt identique entre 0.19.1 et 0.20.0 (aléa fixé, écart moyen 0,002 sur 255, égal au bruit entre deux captures du même moteur).
 
 **Reste à faire**
 - Fusionner `adopt-0.12.0` dans `main` (quand le propriétaire confirme l'étiquette 0.12.0).
