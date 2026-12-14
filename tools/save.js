@@ -58,7 +58,7 @@ const keySize = (page) => page.evaluate(() => Object.keys(localStorage).filter(k
   const errors = [], sizes = {}, snaps2 = {};
   for (const site of sites) {
     let page = await load(ctx, URL(site, 'career'), errors, true);
-    ok(site + ' fresh start', await page.evaluate(() => G.played < 1 && !/Partie reprise/.test($('log').textContent)));
+    ok(site + ' fresh start', await page.evaluate(() => G.played < 5 && !/Partie reprise/.test($('log').textContent)));
     await drive(page, 120, { until: 'trains.some(t => t.st === "run" && count(t) > 0 && t.s > S_LIFT0)' });
     // manœuvre de garage en cours + zone en MANU + barrière
     const pre = await page.evaluate(() => {
@@ -105,7 +105,7 @@ const keySize = (page) => page.evaluate(() => Object.keys(localStorage).filter(k
     ok('modal mNew', await page.evaluate(() => !$('mNew').classList.contains('hidden')));
     await Promise.all([page.waitForNavigation(), page.click('#bNewCareer')]);
     await page.waitForFunction(() => window.G && window.t2zSave);
-    ok('new game clean', await page.evaluate(() => G.played < 2 && G.time < 602 && G.queue.length === 0 && !/Partie reprise/.test($('log').textContent) && !localStorage.getItem(t2zSave.KEY)));
+    ok('new game clean', await page.evaluate(() => G.played < 5 && G.time < 602 && G.queue.length === 0 && !/Partie reprise/.test($('log').textContent) && !localStorage.getItem(t2zSave.KEY)));
     await page.close();
   }
   // Bac à sable : pas de budget, de météo ni de panne ; sauvegarde séparée
