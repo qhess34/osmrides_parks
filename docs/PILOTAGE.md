@@ -12,9 +12,9 @@
 
 ## État courant
 
-_14/12/2026, adoption du moteur 0.20.0 sur `main`._
+_17/12/2026, adoption du moteur 0.21.1 sur `main`._
 
-`const MOTEUR='0.20.0'` (`jeu.html`, `README.md`), `compose.yaml` identique au modèle. Rien d'obligatoire à l'adoption. Tests avec le moteur publié : `check`, `save`, `mobile` PASS sur Zeus, Hourra, OzIris et Goudurix (0 erreur de page), avec deux échecs sans lien avec le moteur, relancés : `mobile oziris` (délai de chargement de 30 s dépassé une fois ; relance PASS) et `save goudurix` « fresh start » (seuil `G.played < 1` franchi selon la durée du chargement ; valeurs proches de 1 aussi avec 0.19.1, test sensible au temps). Chargement sans erreur de `index.html`, `plan.html` et `jeu.html?type=parc&lieu=asterix&el=zeus`. Rendu de Zeus à l'arrêt identique entre 0.19.1 et 0.20.0 (aléa fixé, écart moyen 0,002 sur 255, égal au bruit entre deux captures du même moteur).
+`const MOTEUR='0.21.1'` (`jeu.html`, `README.md`), `compose.yaml` inchangé. Rien d'obligatoire à l'adoption. Tests avec le moteur local 0.21.1 (osmrides 5a48d6a) : `check` PASS sur Zeus, Hourra, OzIris et Goudurix, `save` PASS sur Zeus, OzIris et Goudurix, `mobile` PASS sur les quatre (Hourra et OzIris ont échoué au premier passage, PASS à la relance sans changement). 0 erreur de page. `index.html`, `plan.html` et `jeu.html?type=parc&lieu=asterix&el=zeus` chargent sans erreur, et la page publiée charge `moteur.js` depuis jsDelivr `@0.21.1` (identique au moteur local). `GAME.labels` des quatre attractions est désormais ignoré par le moteur, et `SITE.jobsites` (OzIris, Hourra, Goudurix) reste lu faute de postes dans `lieu.js`. Non testé : vrai Docker, téléphone.
 
 **Reste à faire**
 - Fusionner `adopt-0.12.0` dans `main` (quand le propriétaire confirme l'étiquette 0.12.0).
