@@ -1,6 +1,6 @@
 # OzIris — notes
 
-Coaster inversé Bolliger & Mabillard, Parc Astérix (zone Égypte), ouvert le 7 avril 2012. Configuration : `lieux/parc/asterix/oziris.js` ; spec : `tools/specs/oziris.json` ; données : `lieux/parc/asterix/oziris.data.js`.
+Coaster inversé Bolliger & Mabillard, Parc Astérix (zone Égypte), ouvert le 7 avril 2012. Configuration : `lieux/parc/asterix/oziris.js` ; spec : `lieux/parc/asterix/oziris.fiche.json` ; données : `lieux/parc/asterix/oziris.data.js`.
 
 ## Caractéristiques (sources)
 
@@ -39,7 +39,7 @@ Sources : https://en.wikipedia.org/wiki/OzIris · https://coasterbuzz.com/Roller
 
 ## Tunnel (propriétaire : « sous l'eau », 2026-11-15)
 
-OSM way 421460641 (`tunnel=yes`, `layer=-1`, `covered=yes`, 13 m au sol, de (15,7 ; 8,4) à (21,1 ; −3,2)) : section du circuit qui passe **sous le bassin** (le propriétaire confirme : sous l'eau). Exporté en `OSM.tunnels=[[491,503.8]]` (s du moteur) par `tools/make_site.py` ; `SITE.tunnels:[{under:'water'}]`. Rendu : dalle d'eau (TEX.water) sur la voie et les trains, deux portails en béton aux deux bouts, toits retirés = vue translucide du tunnel. **Profondeur ESTIMÉE** : fond à ≈ −3 m (rails sous le niveau de l'eau) ; pentes d'accès ≈ 20 %, vitesse maxi inchangée (92 km/h), croisements ≥ 3,4 m conservés. Le `man_made=tunnel` 1353118256 est à (505 ; 427), c'est-à-dire hors OzIris : ignoré.
+OSM way 421460641 (`tunnel=yes`, `layer=-1`, `covered=yes`, 13 m au sol, de (15,7 ; 8,4) à (21,1 ; −3,2)) : section du circuit qui passe **sous le bassin** (le propriétaire confirme : sous l'eau). Exporté en `OSM.tunnels=[[491,503.8]]` (s du moteur) par l'import OSM ; `SITE.tunnels:[{under:'water'}]`. Rendu : dalle d'eau (TEX.water) sur la voie et les trains, deux portails en béton aux deux bouts, toits retirés = vue translucide du tunnel. **Profondeur ESTIMÉE** : fond à ≈ −3 m (rails sous le niveau de l'eau) ; pentes d'accès ≈ 20 %, vitesse maxi inchangée (92 km/h), croisements ≥ 3,4 m conservés. Le `man_made=tunnel` 1353118256 est à (505 ; 427), c'est-à-dire hors OzIris : ignoré.
 
 ## Inversions — affiche du propriétaire (2026-11-15)
 
@@ -75,7 +75,7 @@ Voir `docs/plans/QUESTIONS.md` (section OzIris) et [[`docs/JOURNAL.md`](https://
 
 ## Mise à jour OpenStreetMap du propriétaire (2026-11-16)
 
-- **Repères lus dans OSM** (`tools/specs/oziris.json`, `osm_brakes`) : gare 937048122 (`station`, 21,2 m : le train s'arrête 3 m plus loin qu'avant), lift 541161843 (s 30 → 100 m), zones `waiting` : **frein final** 1580105919 (s 768–791), **rail du pont transbordeur** 541161847 (s 798–812, repères `tr0`/`tr1`), **zone d'attente avant gare** 1330192627 (s 842–858) → nouvelle zone de freinage `Pre` (« Attente avant gare »). **Aucun frein de bloc en parcours** : l'ancien B1 (estimé) est retiré (question prioritaire 3). Rail unique du pont (propriétaire) : cohérent avec OSM (un seul tronçon `waiting` sur le pont).
+- **Repères lus dans OSM** (`lieux/parc/asterix/oziris.fiche.json`, `osm_brakes`) : gare 937048122 (`station`, 21,2 m : le train s'arrête 3 m plus loin qu'avant), lift 541161843 (s 30 → 100 m), zones `waiting` : **frein final** 1580105919 (s 768–791), **rail du pont transbordeur** 541161847 (s 798–812, repères `tr0`/`tr1`), **zone d'attente avant gare** 1330192627 (s 842–858) → nouvelle zone de freinage `Pre` (« Attente avant gare »). **Aucun frein de bloc en parcours** : l'ancien B1 (estimé) est retiré (question prioritaire 3). Rail unique du pont (propriétaire) : cohérent avec OSM (un seul tronçon `waiting` sur le pont).
 - **Deuxième tunnel** : 1580105918 (`tunnel=yes`, `layer=2`, s moteur 337–350, sortie du looping vertical) : dessiné en **galerie couverte** (toit de béton, portails) puisque `layer` > 0 (question prioritaire 2). Le tunnel sous l'eau (421460641) est inchangé.
 - **Embarquement à l'ouest** (réponse à la question 24 par OSM) : `entrance=main` (-12,6 ; -9,0) à l'ouest de la voie, `entrance=exit` (-7,5 ; -9,5) à l'est. `loadSide` passe à 1 ; poste de conduite déplacé côté ouest (ESTIMÉ).
 - **File** : fin de 1073325805 refaite (zigzag ouest), chemin 1580105930, **passage sous la gare** (1580105922, `tunnel=yes`, `layer=-1`), escaliers et passerelles 1580105924…1580105934 jusqu'à l'entrée ; dessinés quand le toit s'efface.

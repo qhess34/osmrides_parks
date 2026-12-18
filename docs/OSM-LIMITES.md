@@ -1,6 +1,6 @@
 # Ce qu'OSM peut porter, et ce qui reste au jeu (issue #30)
 
-Décision du propriétaire : **OSM reste la référence**. Avant les lots 4 (corrections locales d'objets OSM) et 5 (files dans l'éditeur), ce document recense tout ce qui est aujourd'hui écrit à la main ou estimé **hors d'OSM** (`lieux/parc/asterix/<el>.js`, `tools/specs/<el>.json`, `lieux/parc/asterix/<el>.game.js`) et dit où cela devrait vivre.
+Décision du propriétaire : **OSM reste la référence**. Avant les lots 4 (corrections locales d'objets OSM) et 5 (files dans l'éditeur), ce document recense tout ce qui est aujourd'hui écrit à la main ou estimé **hors d'OSM** (`lieux/parc/asterix/<el>.js`, `lieux/parc/asterix/<el>.fiche.json`, `lieux/parc/asterix/<el>.game.js`) et dit où cela devrait vivre.
 
 Analyse seule, aucun changement de code. Relevé du 19/11/2026.
 
@@ -13,7 +13,7 @@ Analyse seule, aucun changement de code. Relevé du 19/11/2026.
 
 ## Mise à jour du 20/11/2026 (réponses du propriétaire, issue #33)
 
-Appliqué dans `tools/make_site.py` et le moteur ; les 4 attractions sont réimportées depuis l'extrait du 20/11.
+Appliqué dans l'import OSM et le moteur ; les 4 attractions sont réimportées depuis l'extrait du 20/11.
 
 | Point | Décision | Effet |
 |---|---|---|
@@ -49,7 +49,7 @@ Abréviations : Z = Tonnerre 2 Zeus, H = Trace du Hourra, O = OzIris, G = Goudur
 |---|---|---|---|---|
 | Rôle des tronçons (gare, lift) | OSM `roller_coaster:track` | 1 | Déjà lu. **Erreur à corriger** : lift G `w541092982` a `layer=*`, valeur invalide (il faut un entier). | aucun |
 | Freins de bloc, frein final | OSM `waiting` + liste `osm_brakes` de la spec | 1 + 2 | Tous les freins des 4 attractions sont tagués `waiting` (vérifié). Le wiki réserve `waiting` à une section **sans** vrai freinage et prévoit [`roller_coaster:track=brake_run`](https://wiki.openstreetmap.org/wiki/Key:roller_coaster:track) pour les freins. Proposé : `brake_run` sur les freins de bloc et le frein final, `waiting` seulement pour l'attente avant gare. La spec garde le nom des zones (B1, Fin) tant qu'OSM ne distingue pas bloc / final. | lot 7 : relire les tags |
-| Valeurs `block_brake`, `storage`, `transfer` lues par `make_site.py` | importeur | 3 | Absentes du wiki (vérifié par recherche). Ne pas les ajouter dans OSM ; garder la liste `osm_brakes` de la spec. | aucun |
+| Valeurs `block_brake`, `storage`, `transfer` lues par l'import OSM | importeur | 3 | Absentes du wiki (vérifié par recherche). Ne pas les ajouter dans OSM ; garder la liste `osm_brakes` de la spec. | aucun |
 | Profil en hauteur, dévers | spec `profile`, `keep`, `flat` (ESTIMÉS) | 4 (2 pour une hauteur mesurée) | Aucune mesure terrain : ne pas mettre d'estimation dans OSM. Seule une hauteur connue va dans OSM : [`height=*`](https://wiki.openstreetmap.org/wiki/Key:height) sur l'attraction (hauteur maximale, source publique) ou sur un support. | lot 8 (éditeur de profil) |
 | Inversions (type, position) | spec `inversions` | 1 + 3 + 4 | G porte déjà `roller_coaster:element=loop / corkscrew / butterfly / batwing` (vérifié, 9 tronçons) ; ce tag **n'apparaît pas** dans la documentation trouvée (cat. 3, en usage local). La géométrie de la figure (rayon, hauteur, boucle insérée) reste dans la spec (cat. 4). Pour Z / H / O, un `name=*` sur le tronçon de la figure suffit à la nommer. | aucun |
 | Tunnel 1 de Z (bas de la première descente) | polygone `man_made=tunnel` `w1353118256` + import ancien (mode `base`) | 1 | Le tronçon de voie dessous n'a **pas** `tunnel=yes` (vérifié). Correction OSM : couper la voie au droit du tunnel, [`tunnel=yes`](https://wiki.openstreetmap.org/wiki/Key:tunnel) + `layer=-1`. | aucun |

@@ -20,7 +20,7 @@ def zone(i):
     if i < sidx('st1'): return 'gare'
     if i < sidx('lift0'): return 'avant lift'
     if i < sidx('lift1'): return 'lift'
-    for t in tag:  # freins de bloc (bzN → blkN, sinon ≈ 9 m avant l'arrêt), frein final, rail de transfert, frein avant gare (repères OSM, tools/make_site.py)
+    for t in tag:  # freins de bloc (bzN → blkN, sinon ≈ 9 m avant l'arrêt), frein final, rail de transfert, frein avant gare (repères OSM, import OSM)
         if t.startswith('blk') and t[3:].isdigit() and (tag.get('bz' + t[3:], tag[t] - 3) <= i <= tag[t]): return 'frein'
     if i >= sidx('brk'): return 'frein'
     return 'parcours'

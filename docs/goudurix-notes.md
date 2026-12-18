@@ -1,6 +1,6 @@
 # Goudurix — notes
 
-Montagnes russes en acier Vekoma (modèle MK-1200, rails tubulaires), Parc Astérix, ouvertes en 1989. Configuration : `lieux/parc/asterix/goudurix.js` ; spec : `tools/specs/goudurix.json` ; données : `lieux/parc/asterix/goudurix.data.js` (généré). Photo aérienne du propriétaire : `docs/sources/goudurix-vue-aerienne.jpg` (voie tubulaire jaune, supports rouges, tracé au-dessus d'un plan d'eau).
+Montagnes russes en acier Vekoma (modèle MK-1200, rails tubulaires), Parc Astérix, ouvertes en 1989. Configuration : `lieux/parc/asterix/goudurix.js` ; spec : `lieux/parc/asterix/goudurix.fiche.json` ; données : `lieux/parc/asterix/goudurix.data.js` (généré). Photo aérienne du propriétaire : `docs/sources/goudurix-vue-aerienne.jpg` (voie tubulaire jaune, supports rouges, tracé au-dessus d'un plan d'eau).
 
 ## Caractéristiques (sources)
 
@@ -28,7 +28,7 @@ Sources : https://en.wikipedia.org/wiki/Goudurix · https://rcdb.com/753.htm · 
 - Gare : bâtiment 148159470 (6,8 m × 19 m, ne couvre que la voie).
 - Garage : voie de maintenance 1221386549 (`roller_coaster:track=maintenance`, 45 m, butoir au sud en (−16,7 ; 39,8), nœud `railway=switch` en (−15,2 ; −4,5)) : elle se raccorde au **retour**, à ≈ 30 m avant la gare (fin de la diagonale ouest, début de la courbe nord).
 - File : OSM ne cartographie aucune file. On prend le chemin 1102233771 (« Gouduriiiix Promenade », 80 m, de l'entrée sud (23,8 ; 87,7) au côté est de la gare) ; arrivée par les chemins 132709980 / 132709988 depuis le nord-ouest ; liaison 161214274.
-- Plan d'eau : multipolygone 7273043 (le lac sous le tracé ; la place piétonne en a un trou, d'où la gestion des anneaux intérieurs dans `tools/make_site.py`).
+- Plan d'eau : multipolygone 7273043 (le lac sous le tracé ; la place piétonne en a un trou, d'où la gestion des anneaux intérieurs dans l'import OSM).
 
 ## Ce qui est estimé
 
@@ -79,7 +79,7 @@ Le poste dessiné (plate-forme, escalier, passerelle, opérateur, boîtier ; 202
 ## Inversions dessinées et Loop agrandi (propriétaire, 2026-11-15)
 
 - « Les corkscrew sont des vrilles (deux inversions) » : le Double Corkscrew (s 538–592 au sol) est fait de deux vrilles successives : la voie tourne deux fois de 360° autour de son axe (dévers 0 → 720° dans `OSM.cps`), avec un déport hélicoïdal de 3 m (la voie tourne autour de la ligne de cœur ; **ESTIMÉ**). Vue du dessus : tracé légèrement en hélice, rails qui se resserrent et changent de côté, poutre centrale qui passe au-dessus, train tête en bas au milieu de chaque vrille. Profil de base abaissé (6 → 10 m), la vrille ajoutant jusqu'à 6 m.
-- « Le looping est trop petit, tu peux l'agrandir ×4 en longueur » : OSM ne dessine pas la boucle (une ligne droite avec un petit crochet à z ≈ 62). Entre s 388 et 455 au sol (corde de 52 m sur la ligne droite est), la voie est remplacée par une boucle **ESTIMÉE** de 200 m le long de la voie (×4 par rapport aux 50 m de l'ancien tronçon 400–450), haute de 21 m (sommet ≈ 26 m), vue de dessus une ellipse allongée de ≈ 67 × 7,5 m (x 48–56, z 28–95) dont la voie se superpose (sortie sous la montée, écart 3,7 m) ; train inversé au sommet. Le linéaire ajouté (≈ 148 m) n'existe pas dans OSM : il est généré par `tools/make_site.py` (`inversions` de `tools/specs/goudurix.json`).
+- « Le looping est trop petit, tu peux l'agrandir ×4 en longueur » : OSM ne dessine pas la boucle (une ligne droite avec un petit crochet à z ≈ 62). Entre s 388 et 455 au sol (corde de 52 m sur la ligne droite est), la voie est remplacée par une boucle **ESTIMÉE** de 200 m le long de la voie (×4 par rapport aux 50 m de l'ancien tronçon 400–450), haute de 21 m (sommet ≈ 26 m), vue de dessus une ellipse allongée de ≈ 67 × 7,5 m (x 48–56, z 28–95) dont la voie se superpose (sortie sous la montée, écart 3,7 m) ; train inversé au sommet. Le linéaire ajouté (≈ 148 m) n'existe pas dans OSM : il est généré par l'import OSM (`inversions` de `lieux/parc/asterix/goudurix.fiche.json`).
 - Résultat de la génération : longueur 3D 989 m (annoncé 950 m : l'écart restant tient aux autres figures, simplifiées), vitesse maxi 90 km/h, croisements ≥ 3,3 m. Étiquette et caméra « Loop » recentrées (52 ; 62), étiquette « Butterfly » déplacée sur le S (27 ; 70).
 - Règle de départ (commune) : l'aiguillage étant en amont de la gare et le frein de bloc B1 avant lui, un train peut partir aiguillage sur la voie de garage ; il est retenu à B1 jusqu'au retour de l'aiguillage sur P.
 

@@ -1,6 +1,6 @@
 # Reste à traiter côté OSM / éditeur (audit du 2026-11-23)
 
-Audit en lecture seule de `lieux/parc/asterix/{zeus,hourra,oziris,goudurix}.js`, `*.game.js`, `tools/specs/*.json`, `tools/make_site.py`, et de l'éditeur (`osmrides/editor/schema.js`, `docs/ref/editeur.md`).
+Audit en lecture seule de `lieux/parc/asterix/{zeus,hourra,oziris,goudurix}.js`, `*.game.js`, `lieux/parc/asterix/*.fiche.json`, l'import OSM, et de l'éditeur (`osmrides/editor/schema.js`, `docs/ref/editeur.md`).
 Catégories : A déjà lu dans OSM ; B déjà réglable dans l'éditeur ; C écrit à la main, équivalent OSM possible ; D écrit à la main, propre au jeu ; E estimé (en plus de C/D).
 Clés distinctes de `SITE` : 47 (A 6, B 6, C 14, D 21 ; E signalé sur 12 d'entre elles). Les 4 `*.game.js` n'ont **aucun** `GAME.site` : les clés B sont encore toutes dans `SITE` (réglables, mais pas encore saisies dans l'éditeur).
 
@@ -26,7 +26,7 @@ Clés distinctes de `SITE` : 47 (A 6, B 6, C 14, D 21 ; E signalé sur 12 d'entr
 | `labels` | 4 | branche `site-etiquettes` : noms OSM = étiquettes masquées par défaut, `GAME.labels` (éditeur) ; reprises : étiquettes sans nom OSM équivalent | `name` des objets OSM | oui (moteur après 0.16.0) |
 | `draw` (garde-corps quais Zeus, statue) | zeus (floor, landmarks, shadows) ; goudurix, oziris (floor) | coordonnées canvas | `barrier=handrail`/`fence` (déjà lus pour les files), `tourism=artwork` pour la statue | oui |
 | `view.bounds` | 4 | copie de `bbox` | calculable depuis la spec | non |
-| profil des hauteurs (spec `profile`, `level`, `flat`) | 4 (180, 22, 31, 38 points) | hauteurs inventées | `ele` / `height` sur les nœuds de voie (lu par `make_site.py` : `ele_ground`, `ele_keep`) ; issue #5 | **oui** |
+| profil des hauteurs (spec `profile`, `level`, `flat`) | 4 (180, 22, 31, 38 points) | hauteurs inventées | `ele` / `height` sur les nœuds de voie (lu par l'import OSM : `ele_ground`, `ele_keep`) ; issue #5 | **oui** |
 
 ## Table D : écrit à la main, propre au jeu (à mettre dans l'éditeur)
 | Clé | Attractions | Valeur actuelle | Onglet éditeur proposé | Estimé |
@@ -55,6 +55,6 @@ Clés distinctes de `SITE` : 47 (A 6, B 6, C 14, D 21 ; E signalé sur 12 d'entr
 1. **Parcs, OSM (saisie par le propriétaire, sans code)** : poser `roof:colour` (gares), `colour` (voies, trough), `surface` (Goudurix), `name` / `height` du lift ; corriger les tags cassés (hourra 1582324002…006) ; `ele` sur quelques nœuds de lift et sommets. Valeur : les réglages B/E deviennent lus dans OSM. Dépend de rien.
 2. **Parcs, spec** : déclarer `PROM_W/N`, `BRIDGE`, voies de maintenance Oziris / Goudurix en `paths` ; calculer `stationAt`, `fade`, `view.bounds` ; retirer `stationRoofCol`, `track.*` de `SITE` une fois lus (priorité GAME > OSM > SITE déjà en place pour toit et voie). Après le lot 1.
 3. **Moteur / éditeur [→ issue inter-equipe osmrides]** : élargir la liste blanche `GAME.site` (`goal`, `lap`, `stopBack`, `holdBack`, `dropAfter`, `loadSide`, `maxRun`, `text`, `plat`, `car.w/inline/pitch`, `zones`) avec bornes, onglet « Exploitation » ; sans équivalent OSM, donc sans bouton OSM.
-4. **Moteur / éditeur [→ issue inter-equipe osmrides]** : onglets « Garage » (vitesses, durées, course du rail), « Postes de maintenance » (`jobsites`, clic carte) et « Caméras » ; lecture de `roller_coaster:*` et `OSM.stations` déjà prévue côté `make_site.py`.
+4. **Moteur / éditeur [→ issue inter-equipe osmrides]** : onglets « Garage » (vitesses, durées, course du rail), « Postes de maintenance » (`jobsites`, clic carte) et « Caméras » ; lecture de `roller_coaster:*` et `OSM.stations` déjà prévue côté l'import OSM.
 5. **Parcs, saisie dans l'éditeur** : une fois le lot 3 livré, déplacer les valeurs D de `SITE` vers `GAME.site` (4 attractions), garder `SITE` pour le décor et `draw`.
 6. **Parcs, estimés** : confirmer avec le propriétaire les E à fort impact (profils et hauteurs, quais Goudurix, tunnel 2 Zeus, vitesses de garage) ; remplacer `draw` Zeus par `barrier=handrail` et `tourism=artwork` si dessinés dans OSM (dernier lot, faible valeur).

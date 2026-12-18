@@ -4,7 +4,7 @@
 Usage : python3 tools/make_park.py extrait.osm lieux/parc/asterix/plan.data.js
 
 Extrait : https://api.openstreetmap.org/api/0.6/map?bbox=2.560,49.130,2.582,49.142 (non versionné).
-Projection identique à make_site.py : mètres, x vers l'est, z vers le sud, origine = origine de la Trace du Hourra
+Projection identique à l'import OSM (editor/import-osm.js d'osmrides) : mètres, x vers l'est, z vers le sud, origine = origine de la Trace du Hourra
 (lat 49.13554, lon 2.56816). Aucun fichier de spécification n'existe pour Zeus : son emplacement est le centroïde
 de ses tronçons roller_coaster=track (relation « site » Tonnerre 2 Zeus), exprimé dans cette même origine.
 Coordonnées arrondies à 0,1 m, lignes simplifiées (Douglas-Peucker, 0,5 m).
@@ -133,9 +133,9 @@ for r in root.iter('relation'):
     if t.get('type') == 'site' and 'Zeus' in t.get('name', ''):
         zeus_ways |= {m.get('ref') for m in r.findall('member') if m.get('type') == 'way'}
 import glob, os
-SPEC_WAYS = {os.path.basename(f)[:-5]: {str(i) for i in json.load(open(f)).get('track_ways', [])} for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'specs', '*.json'))}  # tronçons des circuits : tools/specs/<site>.json
-oziris_ways = {'937048122', '541161843', '937048120', '541161845', '541161844', '421460641', '541161850', '1102773847', '541161849', '1101623925', '541161848', '541161847', '937048121', '1330192627'}  # tools/specs/oziris.json
-goudurix_ways = {'937067647', '541092977', '541092979', '541092993', '541092992', '541092990', '541092991', '541092989', '541092988', '541092987', '1181620312', '541092986', '1181620311', '541092985', '1181620310', '1181620309', '541092984', '541092983', '541092982', '937067646'}  # tools/specs/goudurix.json
+SPEC_WAYS = {os.path.basename(f)[:-len('.fiche.json')]: {str(i) for i in json.load(open(f)).get('track_ways', [])} for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lieux', '*', '*', '*.fiche.json'))}  # tronçons des circuits : fiches d'import lieux/<type>/<lieu>/<el>.fiche.json
+oziris_ways = {'937048122', '541161843', '937048120', '541161845', '541161844', '421460641', '541161850', '1102773847', '541161849', '1101623925', '541161848', '541161847', '937048121', '1330192627'}  # lieux/parc/asterix/oziris.fiche.json
+goudurix_ways = {'937067647', '541092977', '541092979', '541092993', '541092992', '541092990', '541092991', '541092989', '541092988', '541092987', '1181620312', '541092986', '1181620311', '541092985', '1181620310', '1181620309', '541092984', '541092983', '541092982', '937067646'}  # lieux/parc/asterix/goudurix.fiche.json
 hourra_ways = {'1231613335', '937061488', '1182632576', '541427605', '1182632575', '541427599', '1182419818', '541427592'}
 oziris_ways = SPEC_WAYS.get('oziris', oziris_ways); goudurix_ways = SPEC_WAYS.get('goudurix', goudurix_ways); hourra_ways = SPEC_WAYS.get('hourra', hourra_ways)
 

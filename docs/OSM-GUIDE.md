@@ -3,7 +3,7 @@
 À quoi sert ce guide : préparer OpenStreetMap (OSM) **avant** d'importer une attraction, pour que le jeu lise les données au lieu de les estimer.
 Il dit quels objets et quels tags le jeu lit déjà, et lesquels il pourrait lire si on les ajoutait.
 
-- **Lu** : déjà utilisé par `tools/make_site.py`, `tools/make_park.py` ou le moteur.
+- **Lu** : déjà utilisé par l'import OSM (`editor/import-osm.js` d'osmrides), `tools/make_park.py` ou le moteur.
 - **Prévu** : pas encore lu, mais le jeu le lira dès qu'il apparaît (à brancher au besoin).
 - **Utile** : pas lu aujourd'hui, mais il remplacerait une estimation.
 
@@ -27,7 +27,7 @@ Après une session d'édition, il suffit de dire « OSM mis à jour » : le jeu 
 | Emprise d'un tunnel | `man_made=tunnel` (polygone) | Lu | Situe seulement le tunnel : voie la plus basse dans le polygone couverte le long de son tracé (galerie, eau ou rocher détectés), jamais le polygone rempli (issue #42). |
 | Niveau | `layer=*` | Lu | Ordre des croisements (quelle voie passe dessus). |
 | Looping, vrilles | voie dessinée dans OSM | Lu en partie | Un looping dessiné dans OSM est lu tel quel ; ses hauteurs et le type de figure viennent de la spec. |
-| Pont transbordeur | `railway=traverser`, ou rail du chariot `roller_coaster=track` + `moving` | Lu via la spec | Position du chariot et des voies (identifiants repris dans `tools/specs/<site>.json` ; Trace du Hourra : voies, écart et longueurs mesurés sur OSM depuis le 20/11). |
+| Pont transbordeur | `railway=traverser`, ou rail du chariot `roller_coaster=track` + `moving` | Lu via la spec | Position du chariot et des voies (identifiants repris dans la fiche `lieux/parc/asterix/<site>.fiche.json` ; Trace du Hourra : voies, écart et longueurs mesurés sur OSM depuis le 20/11). |
 | Aiguillage | nœud `railway=switch` | Lu via la spec | Pointe de l'aiguillage. |
 | Voie décorative | `roller_coaster=track` sans `roller_coaster:track`, non relié au circuit (ni à un autre circuit), près du circuit | Lu | Voie immobile dessinée comme celle de l'attraction, sans train ni zone (`OSM.deco`, propriétaire 20/11, Zeus `1353118255`) ; hauteur = celle de la gare (ESTIMÉ). |
 | Voies de maintenance ou de garage | `roller_coaster=track` + `roller_coaster:track=maintenance` (hors circuit) | Lu via la spec | Voies du garage ; un `name` ou `service=*` aiderait à les reconnaître automatiquement. |
@@ -65,7 +65,7 @@ Après une session d'édition, il suffit de dire « OSM mis à jour » : le jeu 
 | Eau | `natural=water`, `water=*`, `waterway=*` | Lu | Bassins, lacs, tunnel sous l'eau. |
 | Forêt, pelouse | `landuse=forest`, `natural=wood`, `landuse=grass`, `leisure=park` | Lu | Textures du sol. |
 | Arbres | nœud `natural=tree` | Lu | Arbres isolés. |
-| Rochers | `natural=rock` / `stone` / `bare_rock` (way fermé ou relation multipolygone, trous compris) | Lu | Massif en relief (`bare_rock` compris depuis le 19/11 : `make_site.py` l'écrit `natural=rock`), tunnels de voie et de file dessous. Un rocher en relation est assemblé à partir de ses tronçons. |
+| Rochers | `natural=rock` / `stone` / `bare_rock` (way fermé ou relation multipolygone, trous compris) | Lu | Massif en relief (`bare_rock` compris depuis le 19/11 : l'import l'écrit `natural=rock`), tunnels de voie et de file dessous. Un rocher en relation est assemblé à partir de ses tronçons. |
 | Bâtiments | `building=*` | Lu | Toits, avec `name` affiché. |
 | Hauteur des bâtiments | `height=*`, sinon `building:levels=*` (× 3 m) | Lu | Longueur de l'ombre ; un bâtiment que la voie survole plus haut que lui est dessiné sous la voie (sans hauteur : 7 m estimé). |
 
@@ -116,7 +116,7 @@ Chaque objet importé garde son origine : **id OSM** préfixé (`w123` tronçon,
 
 Une version `null` (ou un objet sans `id`) veut dire « origine connue, version d'import inconnue » : donnée reprise d'un import plus ancien dont l'objet OSM a été modifié depuis. Un réimport complet les remplace.
 
-### Catégories lues par `tools/make_site.py` (tirées du code)
+### Catégories lues par l'import OSM (tirées du code de l'époque)
 
 | Catégorie | Objets OSM | Tags lus | Sortie |
 |---|---|---|---|
@@ -133,13 +133,13 @@ Une version `null` (ou un objet sans `id`) veut dire « origine connue, version 
 | Barrières de file | nœuds posés sur un chemin | `barrier` = `swing_gate`, `gate`, `lift_gate` ; `ref`, `swing_gate:hinge` ; direction du chemin au nœud | `barriers` (plus lu par le moteur depuis l'issue #34) |
 | Eau | ways / multipolygones | `natural=water`, `water`, `waterway` | `feats` |
 | Végétation | ways / multipolygones ; nœuds | `landuse` (forêt, herbe…), `natural` (bois…), `leisure` ; nœuds `natural=tree` | `feats`, `trees`, `src.trees` |
-| Rochers | ways / multipolygones (anneaux assemblés) | `natural=rock`, `natural=stone` ; `natural=bare_rock` EST un rocher (décision du propriétaire 19/11 ; `make_site.py` l'écrit `natural=rock`) | `feats` |
+| Rochers | ways / multipolygones (anneaux assemblés) | `natural=rock`, `natural=stone` ; `natural=bare_rock` EST un rocher (décision du propriétaire 19/11 ; l'import l'écrit `natural=rock`) | `feats` |
 | Autres éléments de décor | ways / multipolygones | première clé présente parmi `building highway natural landuse leisure water waterway barrier amenity tourism man_made railway` (`landuse=commercial` ignoré) | `feats` |
 | Lieux nommés | nœuds | `name` | `pois` |
 | Attributs d'apparence (issue #46, D12) | chemins de file (spec `queue_paths`) ; polygone `area:highway=footway` + `covered=yes` dans la gare ; `barrier=fence\|handrail\|wall` à moins de 2 m (ESTIMÉ) d'une allée de file ; bâtiment de la gare (`polys.station`) ; tronçons de voie | `surface`, `colour` ; `material` (`wall` : pierre) ; `roof:colour` ; `colour` | `attrs` (`[{role: queue\|plat\|rail\|roof\|track, id, v, l, t, h}]`, seulement si un tag est présent ; valeur par défaut des réglages de l'éditeur, renvoyée vers OSM à la demande) |
 
-Hors de ces listes, un tag n'est pas lu. Toute évolution de `make_site.py` qui lit un nouveau tag met à jour ce tableau.
+Hors de ces listes, un tag n'est pas lu. Toute évolution de l'import qui lit un nouveau tag met à jour ce tableau.
 
 ### Réimport et dérive
 
-`make_site.py` régénère tout le fichier `lieux/parc/asterix/<el>.data.js` ; il n'y a pas encore de réimport sélectif (lot 7). Avant d'accepter un réimport : comparer à l'ancien fichier (ids et versions), signaler au propriétaire tout objet dont la géométrie ou le tag a changé (exemple 19/11/2026 : rocher d'Hourra retagué `natural=bare_rock`, voie de Goudurix retouchée de 0,5 m au plus le 18/11).
+L'import régénère `lieux/parc/asterix/<el>.data.js` (réimport sélectif par catégorie dans l'éditeur, aperçu des écarts). Avant d'accepter un réimport : comparer à l'ancien fichier (ids et versions), signaler au propriétaire tout objet dont la géométrie ou le tag a changé (exemple 19/11/2026 : rocher d'Hourra retagué `natural=bare_rock`, voie de Goudurix retouchée de 0,5 m au plus le 18/11).
