@@ -12,9 +12,9 @@
 
 ## État courant
 
-_17/12/2026, adoption du moteur 0.21.1 sur `main`._
+_18/12/2026, adoption du moteur 0.21.2 sur `main`._
 
-`const MOTEUR='0.21.1'` (`jeu.html`, `README.md`), `compose.yaml` inchangé. Rien d'obligatoire à l'adoption. Tests avec le moteur local 0.21.1 (osmrides 5a48d6a) : `check` PASS sur Zeus, Hourra, OzIris et Goudurix, `save` PASS sur Zeus, OzIris et Goudurix, `mobile` PASS sur les quatre (Hourra et OzIris ont échoué au premier passage, PASS à la relance sans changement). 0 erreur de page. `index.html`, `plan.html` et `jeu.html?type=parc&lieu=asterix&el=zeus` chargent sans erreur, et la page publiée charge `moteur.js` depuis jsDelivr `@0.21.1` (identique au moteur local). `GAME.labels` des quatre attractions est désormais ignoré par le moteur, et `SITE.jobsites` (OzIris, Hourra, Goudurix) reste lu faute de postes dans `lieu.js`. Non testé : vrai Docker, téléphone.
+`const MOTEUR='0.21.2'` (`jeu.html`, `README.md`), `compose.yaml` inchangé. Rien d'obligatoire à l'adoption. Tests avec le moteur local 0.21.2 (osmrides 074d370, `MOTEUR=../…/engine/`) : `check` PASS sur Zeus, Hourra, OzIris et Goudurix, `save` PASS sur Zeus, OzIris et Goudurix, `mobile` PASS sur les quatre (Zeus a échoué au premier passage, PASS à la relance sans changement). 0 erreur de page. Aucune des quatre attractions ne dépendait des déclarations supprimées (`git grep` dans `lieux/` : rien). `moteur.js` publié sur jsDelivr `@0.21.2` identique (md5) au moteur local. Non testé : vrai Docker, téléphone.
 
 **Reste à faire**
 - Fusionner `adopt-0.12.0` dans `main` (quand le propriétaire confirme l'étiquette 0.12.0).
