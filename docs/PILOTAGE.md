@@ -12,9 +12,9 @@
 
 ## État courant
 
-_18/12/2026, adoption du moteur 0.21.2 sur `main`._
+_18/12/2026, adoption du moteur 0.21.3 sur `main`._
 
-`const MOTEUR='0.21.2'` (`jeu.html`, `README.md`), `compose.yaml` inchangé. Rien d'obligatoire à l'adoption. Tests avec le moteur local 0.21.2 (osmrides 074d370, `MOTEUR=../…/engine/`) : `check` PASS sur Zeus, Hourra, OzIris et Goudurix, `save` PASS sur Zeus, OzIris et Goudurix, `mobile` PASS sur les quatre (Zeus a échoué au premier passage, PASS à la relance sans changement). 0 erreur de page. Aucune des quatre attractions ne dépendait des déclarations supprimées (`git grep` dans `lieux/` : rien). `moteur.js` publié sur jsDelivr `@0.21.2` identique (md5) au moteur local. Non testé : vrai Docker, téléphone.
+`const MOTEUR='0.21.3'` (`jeu.html`, `README.md`), `compose.yaml` inchangé. Rien d'obligatoire à l'adoption ; inclut la branche `convergence-1-fiches` (fiches d'import déplacées vers `lieux/<type>/<lieu>/<el>.fiche.json`, `tools/make_site.py` retiré). Tests avec le moteur local 0.21.3 (osmrides dc42af3, `MOTEUR=../…/engine/`) : `check` PASS sur Zeus, Hourra, OzIris et Goudurix, `save` PASS sur Zeus (échec par délai au premier passage, PASS à la relance sans changement), OzIris et Goudurix, `mobile` PASS sur les quatre. 0 erreur de page. Éditeur (`editor-test --seulement=import` et `jeu` contre ces parcs) PASS ; « Mettre à jour depuis OSM » trouve la fiche au nouvel endroit pour les quatre attractions. `moteur.js` publié sur jsDelivr `@0.21.3` identique (md5) au moteur local. Différences visibles attendues : chemins en asphalte/béton (Goudurix, Hourra, OzIris), passerelle de sortie d'OzIris visible. Non testé : vrai Docker, téléphone.
 
 **Reste à faire**
 - Fusionner `adopt-0.12.0` dans `main` (quand le propriétaire confirme l'étiquette 0.12.0).
