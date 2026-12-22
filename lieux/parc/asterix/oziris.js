@@ -2,12 +2,13 @@
 /* OzIris — configuration de l'attraction pour le moteur (engine/*.js).
    Coaster inversé Bolliger & Mabillard (Parc Astérix, 2012). Tracé, gare, file, garage (pont transbordeur et 3 voies de
    maintenance) : lieux/parc/asterix/oziris.data.js (OpenStreetMap). Ce qui est estimé est signalé « ESTIMÉ » ; caractéristiques et sources : docs/oziris-notes.md. */
+// Repère (0, 0) : premier nœud de la gare OSM n14385755203 (tools/migrer-origine.js, 2026-12-18 : x + 7,25, z + 15,62 m) ; les coordonnées citées dans les commentaires plus bas sont dans l'ancien repère.
 const SITE=(()=>{
   const Q=OSM.paths.queue,PROM=OSM.paths.prom,QL=OSM.paths.qlink,QIN=OSM.paths.qin,XO=OSM.paths.xout;
   // File (OSM 1580173577 + 1073325805, mise à jour du 2026-11-18, changeset 192117430) : boucle ouest de (-14,1 ; 57,4) = Q[F1] à (-14,1 ; 56,1) = Q[F1B] (nœuds des barrières OSM B1) ;
   // lacets sud de 1073325805 OBLIGATOIRES : raccourci 1580173580 et barrières B2 supprimés par le propriétaire (« au final pas de barrière B2 »). Indices retrouvés par les coordonnées.
   const at=(x,z)=>{let b=0,bd=1e9;Q.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-z);if(d<bd){bd=d;b=i;}});return b;};
-  const ENTRY0=[35.4,31.0],F1=at(-14.1,57.4),F1B=at(-14.1,56.1);
+  const ENTRY0=[42.65,46.62],F1=at(-6.85,73.02),F1B=at(-6.85,71.72);
   // Garage (OSM) : pont transbordeur (railway=traverser 1330192631) sur la fin du Frein 1, 3 voies de maintenance (1330192628…30)
   // parallèles au Frein 1, en AMONT du pont, côté nord-ouest, à 3,0 / 7,0 / 11,0 m de l'axe du circuit (relevé OSM, ±0,5 m), longues de 13,3 m.
   // Le train entre donc dans sa voie en marche arrière (yard.rev). Pont à RAIL UNIQUE (propriétaire, 2026-11-15 : « c'est la voie du parcours
@@ -35,15 +36,15 @@ const SITE=(()=>{
       devName:'Pont transbordeur',devLabel:'le pont transbordeur',lanes:[lane(1,3.0),lane(2,7.0),lane(3,11.0)]},
     // zone Frein 2 (OSM « waiting » 1330192627, 15,7 m) : zone de freinage de stockage (Frein 2), AUTO par défaut ; pneus ESTIMÉS.
     // Tunnel OSM : 421460641 (tunnel=yes layer=-1) : couverture « sous l'eau » détectée par le plan d'eau OSM, ordre vertical par les niveaux OSM (profondeur dessinée : convention du moteur, ESTIMÉE).
-    stationPoly:OSM.polys.station,stationAt:[-7,-8,9],   // toit de la gare : roof:colour=grey lu dans OSM (w420016980)
-    fade:[[-7,-8,9],[-35,-25,8]],   // toits qui s'effacent : gare (w420016980), garage (w420016988), tous deux des bâtiments OSM
+    stationPoly:OSM.polys.station,stationAt:[0.25,7.62,9],   // toit de la gare : roof:colour=grey lu dans OSM (w420016980)
+    fade:[[0.25,7.62,9],[-27.75,-9.38,8]],   // toits qui s'effacent : gare (w420016980), garage (w420016988), tous deux des bâtiments OSM
     // Quais : embarquement côté ouest (entrée OSM), débarquement côté est (sortie OSM) ; profondeurs ESTIMÉES d'après le bâtiment OSM 420016980.
     stairsOut:false,   // escaliers de la file dans la gare, tels qu'OSM (issue #13) : pas d'escalier « en applique »
     plat:{load:7.3,exit:3.5,back:.6,front:1.6},   // quai d'embarquement jusqu'à l'entrée OSM (entrance=main, à 7,0 m de la voie depuis le changeset 192118796) : profondeur ESTIMÉE
     // Poste de conduite (propriétaire, 2026-11-16 : « au sud-est ») : côté est (débarquement), en tête de quai, juste derrière le quai de sortie, entièrement dans
     // le bâtiment de gare OSM 420016980, vitre tournée vers la voie ; emplacement exact ESTIMÉ.
-    booth:[-9.7,0.29,2.007],boothLabel:[-5.6,1.6],beacon:[-8.6,-1.6],
-    queue:{entry0:ENTRY0,link:[[37.4,27.8]],ways:[Q,OSM.paths.qloopW,QIN],   // chemins de file OSM : tronçons et fourche déduits par le moteur (lot 5, engine/queue.js deduceParts) ; parts = repli
+    booth:[-2.45,15.91,2.007],boothLabel:[1.65,17.22],beacon:[-1.35,14.02],
+    queue:{entry0:ENTRY0,link:[[44.65,43.42]],ways:[Q,OSM.paths.qloopW,QIN],   // chemins de file OSM : tronçons et fourche déduits par le moteur (lot 5, engine/queue.js deduceParts) ; parts = repli
      
       parts:[
         // File OSM (propriétaire, 2026-11-16, 2e correction) : 1580173577 de l'entrée à la fourche (-15,5 ; 57,4) = Q[F1] ; boucle ouest 1580173578 + 1580173579 qui revient
@@ -62,10 +63,10 @@ const SITE=(()=>{
     // Sortie (OSM 2026-11-16) : porte entrance=exit (-7,5 ; -9,5) du quai est, passerelle 1580105927 (layer 2), escalier 1580105929 qui descend, allée 1580105928 vers l'est ; la suite suit les chemins OSM (moteur : chemins.js), le raccord [10,6 ; -4,3] n'est plus écrit (pas dans OSM).
     exit:{door:XO[0],path:XO},
     catwalks:{side:{Lift:1}},  // coaster inversé : plancher galvanisé pleine largeur sous la voie (issue #20, moteur) ; side = côté des tours d'escalier (lift à droite : information du propriétaire, 2026-11-16)
-    jobsites:{liftFix:[-45,40],chainRev:[-45,40],trackRev:[20,40],brakeFix:[-30,-8],brakeRev:[-30,-8],trainRev:[-36,-26],rearm:[-4,-8]},
-    cams:{gare:{label:'Gare',x:-8,z:-9,s:17},file:{label:'File',x:-15,z:45,s:7},lift:{label:'Lift',x:-42,z:30,s:7},
-      dive:{label:'Dive loop',x:-14,z:68,s:8},looping:{label:'Looping',x:24,z:38,s:9},imm:{label:'Immelmann',x:46,z:45,s:8},
-      galerie:{label:'Galerie',x:34,z:43,s:12},tunnel:{label:'Tunnel',x:18.5,z:2.5,s:15},zg1:{label:'Zéro-G 1',x:30,z:-66,s:8},zg2:{label:'Zéro-G 2',x:-20,z:34,s:8},frein:{label:'Frein 1',x:-26,z:-20,s:11},garage:{label:'Garage',x:-27,z:-27,s:13}},
+    jobsites:{liftFix:[-37.75,55.62],chainRev:[-37.75,55.62],trackRev:[27.25,55.62],brakeFix:[-22.75,7.62],brakeRev:[-22.75,7.62],trainRev:[-28.75,-10.38],rearm:[3.25,7.62]},
+    cams:{gare:{label:'Gare',x:-0.75,z:6.62,s:17},file:{label:'File',x:-7.75,z:60.62,s:7},lift:{label:'Lift',x:-34.75,z:45.62,s:7},
+      dive:{label:'Dive loop',x:-6.75,z:83.62,s:8},looping:{label:'Looping',x:31.25,z:53.62,s:9},imm:{label:'Immelmann',x:53.25,z:60.62,s:8},
+      galerie:{label:'Galerie',x:41.25,z:58.62,s:12},tunnel:{label:'Tunnel',x:25.75,z:18.12,s:15},zg1:{label:'Zéro-G 1',x:37.25,z:-50.38,s:8},zg2:{label:'Zéro-G 2',x:-12.75,z:49.62,s:8},frein:{label:'Frein 1',x:-18.75,z:-4.38,s:11},garage:{label:'Garage',x:-19.75,z:-11.38,s:13}},
     // Commande par zones : Frein 1, rail du pont, attente avant gare, voies = freins + moteurs (défauts du moteur, ESTIMÉ, à confirmer).
   };
 })();

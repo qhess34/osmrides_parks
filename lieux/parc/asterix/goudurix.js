@@ -2,6 +2,7 @@
 /* Goudurix — configuration de l'attraction pour le moteur (engine/*.js).
    Montagnes russes en acier Vekoma MK-1200 à rails tubulaires, Parc Astérix (1989), sept inversions annoncées. Tracé, gare, chemins, voie de maintenance :
    lieux/parc/asterix/goudurix.data.js (OpenStreetMap). Ce qui est estimé est signalé « ESTIMÉ » ; caractéristiques et sources : docs/goudurix-notes.md. */
+// Repère (0, 0) : premier nœud de la gare OSM n14423122813 (tools/migrer-origine.js, 2026-12-18 : x + 0,74, z + 6,76 m) ; les coordonnées citées dans les commentaires plus bas sont dans l'ancien repère.
 const SITE=(()=>{
   const PROM=OSM.paths.prom,PROM2=OSM.paths.prom2,QL=OSM.paths.qlink;
   // Embarquement à l'OUEST de la gare, portillons à l'ouest (propriétaire, 2026-11-15). OSM ne cartographie pas la file : on prend la promenade « Gouduriiiix Promenade »
@@ -10,8 +11,8 @@ const SITE=(()=>{
   // raccourci ou boucle 1580112207, puis le long de la voie de retour jusqu'à l'escalier 1580112204 qui monte à l'entrée du quai ouest (entrance=main (-3,0 ; -0,4)).
   // Mise à jour OSM du 2026-11-17 : la file 1580112206 commence à la barrière d'entrée OSM (19,4 ; 28,5), reliée à la promenade par 1580408092 ; barrières OSM B1 aux deux
   // pointes de la boucle. Indices de fourche retrouvés par les coordonnées.
-  const Q=OSM.paths.q,QLOOP=OSM.paths.qloop,QIN=OSM.paths.qin,XO=OSM.paths.xout,ENTRY0=[21.4,26.1];
-  const at=(x,z)=>{let b=0,bd=1e9;Q.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-z);if(d<bd){bd=d;b=i;}});return b;},F0=at(5.3,50.5),F1=at(-2.9,48.2);
+  const Q=OSM.paths.q,QLOOP=OSM.paths.qloop,QIN=OSM.paths.qin,XO=OSM.paths.xout,ENTRY0=[22.14,32.86];
+  const at=(x,z)=>{let b=0,bd=1e9;Q.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-z);if(d<bd){bd=d;b=i;}});return b;},F0=at(6.04,57.26),F1=at(-2.16,54.96);
   const EAST=OSM.paths.queue; // 1102233771 : de (16,5 ; 11,6) vers l'entrée sud (23,8 ; 87,7), passe par le départ de la file (22,3 ; 25,0) = EAST[2]
   // Sens de marche (propriétaire, 2026-11-15 : « le lift est la montée après la gare ») : gare vers le sud, lift droit sur l'axe nord-sud (s 44 → 136, OSM
   // « brake_run » + début de 541092982), puis les figures dans le lac, retour par la diagonale ouest (OSM « lift_hill », ici zone de freinage) et la courbe nord (OSM « launch_straight »).
@@ -38,8 +39,8 @@ const SITE=(()=>{
     phys:{roll:.02,drag:.0004,vmin:3},
     // Garage : une seule voie (la voie de maintenance OSM), 2 trains au plus. Durée de rotation (4 s) et vitesse de manœuvre ESTIMÉES.
     yard:{at:'station',device:'switch',back:true,rotary:true,s:true,a:45.4,b:51.6,slide:1,side:-1,len:5.6,devName:'Aiguillage',devLabel:'l\'aiguillage',lanes:[{name:'Garage',pts:lanePts,cap:2}],move:{v:2.4,t:4}},
-    stationPoly:OSM.polys.station,stationAt:[.4,0,12],stationRoofCol:'#9b8f7d',
-    fade:[[.4,0,12]],   // toits qui s'effacent : gare
+    stationPoly:OSM.polys.station,stationAt:[1.14,6.76,12],stationRoofCol:'#9b8f7d',
+    fade:[[1.14,6.76,12]],   // toits qui s'effacent : gare
     // Quais ESTIMÉS (le bâtiment OSM, 6,8 m de large, ne couvre que la voie et ses abords) : embarquement à l'ouest (portillons), débarquement à l'est. Quai ouest ramené à 6,2 m
     // (propriétaire, 2026-11-16, lot 4 : l'escalier de la file 1580112204 est EN APPLIQUE à l'ouest de la gare, collé au mur, hors du quai ; le moteur le décale contre le mur et
     // dessine un palier rectangulaire à son sommet) : juste assez pour les 4 places d'attente par portillon.
@@ -55,19 +56,19 @@ const SITE=(()=>{
     approach:[{w:.5,pts:BRIDGE.slice().reverse().concat(QL,EAST.slice(0,3))},{w:.5,pts:EAST.slice(2).reverse()}],
     paths:[PROM,PROM2,QL,EAST,XO],
     // Entrée du quai ouest (OSM entrance=main, mur ouest de la gare) ; couloir d'attente à 2,8 m de la voie, entre les deux places de chaque portillon (ESTIMÉ ; lot 6 : portillons rapprochés du bord du quai)
-    board:{via:[[-3.8,-0.4]],walk:2.8},
+    board:{via:[[-3.06,6.36]],walk:2.8},
     // Sortie (OSM 2026-11-16) : porte entrance=exit (3,5 ; 5,5) du mur est, chemin 1580112210, escalier 1580112211, chemin 1580112209 ; la suite suit les chemins OSM (moteur : chemins.js) : le chemin de sortie finit en (10,9 ; 10,8), à 5,7 m du début de l'allée 57742736 (16,5 ; 11,6) : raccord non cartographié, le moteur le fait (12 m au plus, ESTIMÉ).
     exit:{door:XO[0],path:XO},
     catwalks:{side:{Lift:1}},  // passerelle-escalier du lift À DROITE du sens de marche : information du propriétaire (2026-11-16), pas une estimation ; freins : côté choisi par le moteur
-    jobsites:{liftFix:[8,70],chainRev:[8,70],trackRev:[42,60],brakeFix:[-10,30],brakeRev:[-10,30],trainRev:[-10,12],rearm:[5,-3]},
+    jobsites:{liftFix:[8.74,76.76],chainRev:[8.74,76.76],trackRev:[42.74,66.76],brakeFix:[-9.26,36.76],brakeRev:[-9.26,36.76],trainRev:[-9.26,18.76],rearm:[5.74,3.76]},
     // Figures (affiche du plan des figures, docs/sources/goudurix-plan-figures-affiche.png, recalée sur le tracé OSM par la forme ; positions ESTIMÉES) : après la grande descente,
     // Butterfly (2 inversions, S de (29..48 ; 62..78), s ≈ 206–272), Batwing (2, ∞ au bord du lac, s ≈ 312–382), Loop (1, ligne droite à l'est après le Batwing, entre les repères 9 et 10 du plan, s ≈ 400–450 : placement du propriétaire), Double Corkscrew (2, S de l'extrémité sud-ouest, s ≈ 540–590).
     // Inversions dessinées (propriétaire, 2026-11-15 ; tools/specs/goudurix.json « inversions », générique) : Loop agrandi ×4 le long de la voie (boucle ESTIMÉE insérée entre s 388 et 455 au sol :
     // 200 m de voie au lieu de 52 m, hauteur 21 m, vue de dessus une ellipse de ≈ 67 x 7,5 m, x 48–56, z 28–95 ; le linéaire ajouté n'est pas dans OSM) ; Double Corkscrew = deux vrilles de 360°
     // (dévers 0 → 720°, déport hélicoïdal 3 m ESTIMÉ, s 538–592 au sol). Train tête en bas dessiné par le moteur (dessous de caisse, voie par-dessus).
-    cams:{gare:{label:'Gare',x:3,z:0,s:17},file:{label:'File',x:0,z:40,s:7},lift:{label:'Lift',x:6,z:78,s:6.5},descente:{label:'Grande descente',x:29,z:96,s:8},
-      butterfly:{label:'Butterfly',x:38,z:70,s:11},loop:{label:'Loop',x:54,z:62,s:6.5},batwing:{label:'Batwing',x:55,z:28,s:11},corkscrew:{label:'Double Corkscrew',x:19,z:92,s:9},
-      frein:{label:'Frein 2',x:-6,z:30,s:8},garage:{label:'Garage',x:-14,z:10,s:11}},
+    cams:{gare:{label:'Gare',x:3.74,z:6.76,s:17},file:{label:'File',x:0.74,z:46.76,s:7},lift:{label:'Lift',x:6.74,z:84.76,s:6.5},descente:{label:'Grande descente',x:29.74,z:102.76,s:8},
+      butterfly:{label:'Butterfly',x:38.74,z:76.76,s:11},loop:{label:'Loop',x:54.74,z:68.76,s:6.5},batwing:{label:'Batwing',x:55.74,z:34.76,s:11},corkscrew:{label:'Double Corkscrew',x:19.74,z:98.76,s:9},
+      frein:{label:'Frein 2',x:-5.26,z:36.76,s:8},garage:{label:'Garage',x:-13.26,z:16.76,s:11}},
     // Le premier frein du parcours (B1) RALENTIT nettement le train (propriétaire) : vitesse ramenée à 8 m/s (≈ 29 km/h, ESTIMÉ) en passage normal ; arrêt seulement si le canton suivant est occupé.
     zones:{B1:{trim:{v:8}}},
   };

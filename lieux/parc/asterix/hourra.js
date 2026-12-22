@@ -1,8 +1,9 @@
 'use strict';
 /* La Trace du Hourra — configuration de l'attraction pour le moteur (engine/*.js).
    Tracé, gare, file, sortie et bâtiment du garage : lieux/parc/asterix/hourra.data.js (OpenStreetMap). Ce qui est estimé est signalé « estimé ». */
+// Repère (0, 0) : premier nœud de la gare OSM n14423813317 (tools/migrer-origine.js, 2026-12-18 : x + 6,8, z + 3,75 m) ; les coordonnées citées dans les commentaires plus bas sont dans l'ancien repère.
 const SITE=(()=>{
-  const Q=OSM.paths.queue,LOOP=OSM.paths.queueLoop,PROM=OSM.paths.prom,ENTRY0=[59.2,16.15];
+  const Q=OSM.paths.queue,LOOP=OSM.paths.queueLoop,PROM=OSM.paths.prom,ENTRY0=[66,19.9];
   // Rocher 1580139648 (propriétaire, 2026-11-16, lot 4) : les DEUX niveaux de voie passent DANS le rocher, en tunnel (OSM : 1580139650 voie haute, 1580221724 voie basse ;
   // le moteur prolonge chaque tunnel jusqu'aux bords du rocher) ; hauteur du rocher ESTIMÉE par le moteur (voie haute + 2,2 m ≈ 9,8 m).
   // File (OSM, mises à jour du propriétaire 2026-11-16) : 1580139651, passage SOUS le rocher 1580139648 (1580139652, tunnel=yes), 1580137178, escalier 1580224119 (montée),
@@ -49,10 +50,10 @@ const SITE=(()=>{
       lanes:LN.map((P,k)=>lane(k+1,P))},
     // Frein 5 (propriétaire, 2026-11-15) : zone de freinage de stockage entre le rail mobile du parcours et l'entrée de la gare, un train de long,
     // avec pneus ; AUTO par défaut (retient le train tant que la gare est occupée), MANU au choix. Position : tronçon OSM « waiting » 1580086183 (repères pre0/pre1).
-    stationPoly:OSM.polys.station,stationAt:[1.5,1,9],
-    fade:[[1.5,1,9],[-34,-7,12]],   // toits qui s'effacent : gare, garage
+    stationPoly:OSM.polys.station,stationAt:[8.3,4.75,9],
+    fade:[[8.3,4.75,9],[-27.2,-3.25,12]],   // toits qui s'effacent : gare, garage
     plat:{load:5.9,exit:2.3,back:.6,front:1.2},
-    queue:{entry0:ENTRY0,link:[[61.1,16.8]],ways:[Q,TUN,B,LOOP],   // chemins de file OSM : tronçons et fourche déduits par le moteur (lot 5, engine/queue.js deduceParts) ; parts = repli
+    queue:{entry0:ENTRY0,link:[[67.9,20.55]],ways:[Q,TUN,B,LOOP],   // chemins de file OSM : tronçons et fourche déduits par le moteur (lot 5, engine/queue.js deduceParts) ; parts = repli
      
       parts:[
         {pts:[ENTRY0].concat(Q,TUN.slice(1),B.slice(1,6))},
@@ -63,14 +64,14 @@ const SITE=(()=>{
     approach:[{w:.5,pts:PROM.slice(0,4)},{w:.5,pts:PROM.slice(3).reverse()}],
     // allée d'accès PROM : dans la zone piétonne OSM (dessinée comme une surface, praticable partout), plus dessinée comme chemin
     paths:[OSM.paths.exit,XD],
-    board:{via:[[1.4,-.9]],walk:2.9},   // entrée OSM entrance=main (1,0 ; -1,3) en haut de l'escalier ; couloir d'attente à 2,9 m de la voie (ESTIMÉ ; lot 6 : portillons rapprochés du bord)
+    board:{via:[[8.2,2.85]],walk:2.9},   // entrée OSM entrance=main (1,0 ; -1,3) en haut de l'escalier ; couloir d'attente à 2,9 m de la voie (ESTIMÉ ; lot 6 : portillons rapprochés du bord)
     // Sortie OSM (2026-11-17) : entrance=exit (-1,5 ; 5,0) au bord du quai sud-ouest, chemin 1580416041, escalier 1580086196 qui descend, puis le chemin de sortie 1032354545 ; la suite suit les chemins OSM (moteur : chemins.js) : le chemin de sortie finit en (25,8 ; 38,3) au bord de la zone piétonne r8427077, sans chemin OSM qui la prolonge
     exit:{door:XD[0],path:XD.concat(OSM.paths.exit.slice(1))},
     catwalks:{side:{Lift:1}},  // passerelle-escalier du lift À DROITE du sens de marche : information du propriétaire (2026-11-16), pas une estimation ; freins : côté choisi par le moteur
-    jobsites:{liftFix:[24,-6],chainRev:[24,-6],trackRev:[40,22],brakeFix:[-31,-38],brakeRev:[-31,-38],trainRev:[-30,-9],rearm:[1.5,-1.5]},
-    cams:{gare:{label:'Gare',x:1.5,z:1,s:19},file:{label:'File',x:38,z:14,s:8},lift:{label:'Lift',x:38,z:-40,s:7},
-      frein:{label:'Frein 4',x:-26,z:-30,s:12},garage:{label:'Garage',x:-31,z:-18,s:11},
-      rocher:{label:'Rocher',x:42,z:25,s:10},passerelle:{label:'Passerelle',x:35.5,z:-4.4,s:12}},
+    jobsites:{liftFix:[30.8,-2.25],chainRev:[30.8,-2.25],trackRev:[46.8,25.75],brakeFix:[-24.2,-34.25],brakeRev:[-24.2,-34.25],trainRev:[-23.2,-5.25],rearm:[8.3,2.25]},
+    cams:{gare:{label:'Gare',x:8.3,z:4.75,s:19},file:{label:'File',x:44.8,z:17.75,s:8},lift:{label:'Lift',x:44.8,z:-36.25,s:7},
+      frein:{label:'Frein 4',x:-19.2,z:-26.25,s:12},garage:{label:'Garage',x:-24.2,z:-14.25,s:11},
+      rocher:{label:'Rocher',x:48.8,z:28.75,s:10},passerelle:{label:'Passerelle',x:42.3,z:-0.65,s:12}},
     // Commande par zones : freins de bloc B1…B3 = freins + roues de propulsion en marche avant seule (drive:'fwd', bouton AV sans AR, propriétaire 2026-11-17) ;
     // Frein 4, rail mobile du parcours, rail du chariot, voies = freins + moteurs (défauts du moteur, disposition ESTIMÉE). Exemple pour changer : zones:{B:{drive:false}, RA:{drive:false}}.
 };
