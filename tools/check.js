@@ -345,13 +345,17 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
     const u5 = (c, m = 4000) => p5.evaluate(([c, m]) => { const f = new Function('return ' + c); act('speed', 0); G.wx.next = 1e6; for (let i = 0; i < m; i++) { if (f()) break; step(.025); } ui(); return f(); }, [c, m]);
     const log5 = re => p5.evaluate(r => new RegExp(r).test($('log').textContent), re);
     const ds = [], dk = (n, v) => ds.push(n + (v ? '' : ':FAIL'));
-    const D = await p5.evaluate(() => { G.wear.chain = 0; G.wear.brake = 0; G.wear.track = 0; return { ra: TRAV && RA, at: HOLD_Z, trav: TRAV, k: trains.findIndex(t => t.st === 'station'), voies: typeof LANES !== 'undefined' ? LANES.length : 0 }; });
+    const D = await p5.evaluate(() => { G.wear.chain = 0; G.wear.brake = 0; G.wear.track = 0; return { ra: TRAV && RA, at: HOLD_Z, trav: TRAV, k: trains.findIndex(t => t.st === 'station'), voies: typeof LANES !== 'undefined' ? LANES.length : 0, pont: (SITE.yard || {}).at === 'pont' }; });
     if (!D.voies) ds.push('sans garage : non testé'); // Vol d'Icare : aucune voie de garage dans la relation OSM, donc ni voie ni bouton #y1
     else if (D.k >= 0) {
       const off = D.ra ? '#yA1' : '#y1', on = D.ra ? '#yA0' : '#yP', T = `trains[${D.k}]`;
       await p5.click(off); dk('devOff', await u5(D.ra ? 'raOut()' : 'devOn(0)', 800));
-      await p5.click('#bGo');
-      if (D.at === 'St') { /* moteur 0.7.4 (osmrides#62) : « Départ » vers le garage = train vide envoyé au garage ; refus si passagers (« il n'entre jamais au garage ») ou voie pleine (Zeus au départ : 1 train déjà garé) ; parcours complet testé côté osmrides (bugs62-test.js) */
+      if (D.pont) { // pont entre la gare et le lift (Vol d'Icare) : rien ne retient le train avant l'appareil, donc départ refusé tant qu'il est hors du circuit, puis possible
+        await p5.evaluate(() => act('depart')); await u5('false', 200); dk('refusePont', await p5.evaluate(T => eval(T).st === 'station' && eval(T).v === 0, T));
+        await p5.click(on); dk('pontEnPlace', await u5('devOn(-1)', 4000)); if (await p5.isEnabled('#bGo')) await p5.click('#bGo'); /* grisé : départ déjà demandé, il part dès que le pont est en place */ dk('departOk', await u5(`${T}.st==='run'&&${T}.s>S_ST+TLEN`, 4000)); }
+      else await p5.click('#bGo');
+      if (D.pont) { /* fait */ }
+      else if (D.at === 'St') { /* moteur 0.7.4 (osmrides#62) : « Départ » vers le garage = train vide envoyé au garage ; refus si passagers (« il n'entre jamais au garage ») ou voie pleine (Zeus au départ : 1 train déjà garé) ; parcours complet testé côté osmrides (bugs62-test.js) */
         const g = await u5(`${T}.st==='garage'||${T}.s<S_ST-1`, 12000), r = await log5("n.entre jamais au garage|pleine");
         dk(g ? 'departGarage' : 'refuseFullOrRiders', g || (r && await p5.evaluate(T => eval(T).st === 'station', T))); }
       else {

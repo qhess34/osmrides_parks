@@ -44,15 +44,22 @@
   "exit": [
    1590758114,
    1590758113
-  ]
+  ],
+  "gar1": 1596838229,
+  "gar2": 1596838230
  },
  "queue_paths": [
   "queue",
   "queue2"
  ],
+ "note_garage": "Déduit d'OSM (#54) : gar1 w1596838229, gar2 w1596838230 ; pont transbordeur à rail unique (rail mobile du circuit). Le reste de SITE.yard (côté, longueurs, vitesses) reste dans le jeu.",
+ "train_paths": [
+  "gar1",
+  "gar2"
+ ],
  "bbox": [
   -115,
-  101,
+  102,
   -92,
   115
  ],

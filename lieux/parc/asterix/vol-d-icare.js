@@ -1,7 +1,7 @@
 'use strict';
 /* Vol d'Icare : configuration générée par l'éditeur OSMrides (création depuis OSM, 2026-12-23).
-   Lu dans OSM (relu à chaque chargement depuis vol-d-icare.data.js) : circuit et gare (6 m de gare), bâtiment de la gare, file d'attente, sortie, rail mobile du circuit (roller_coaster:track=moving : positions à régler dans l'éditeur).
-   Défauts : type : choisi dans l'éditeur ; wagons : 3 de 1.5 m, 2 places (ESTIMÉ) ; un seul train, aucun garage (ESTIMÉ) ; physique, quai, objectif, caméra : défauts (ESTIMÉS) ; limites de la carte, cadrage et caméras (gare, file, lift, sommet, pied de la première descente) : positions lues sur le circuit, marges et zooms ESTIMÉS (à régler dans l'éditeur, Vue, limites et caméras).
+   Lu dans OSM (relu à chaque chargement depuis vol-d-icare.data.js) : circuit et gare (6 m de gare), bâtiment de la gare, file d'attente, sortie, 2 voies de garage (pont transbordeur sur le rail moving, entre la gare et le lift), rail mobile du circuit (roller_coaster:track=moving : positions à régler dans l'éditeur).
+   Défauts : type : choisi dans l'éditeur ; wagons : 3 de 1.5 m, 2 places (ESTIMÉ) ; un seul train (ESTIMÉ) ; physique, quai, objectif, caméra : défauts (ESTIMÉS) ; limites de la carte, cadrage et caméras (gare, file, lift, sommet, pied de la première descente) : positions lues sur le circuit, marges et zooms ESTIMÉS (à régler dans l'éditeur, Vue, limites et caméras) ; pont transbordeur : durée de déplacement et vitesses de manœuvre estimées, un train par voie.
    Tout se règle ensuite dans l'éditeur (Modifier) ; ce qui a un équivalent OSM se corrige dans OSM. */
 const SITE={
  "id": "vol-d-icare",
@@ -37,14 +37,14 @@ const SITE={
  "catwalks": false,
  "stationPoly": OSM.polys.station,
  "stationAt": [
-  2.6,
-  -0.4,
+  2.5,
+  -0.7,
   8
  ],
  "fade": [
   [
-   2.6,
-   -0.4,
+   2.5,
+   -0.7,
    8
   ]
  ],
@@ -86,8 +86,8 @@ const SITE={
    26
   ],
   "trackRev": [
-   7.4,
-   16.8
+   4.5,
+   17.1
   ],
   "brakeFix": [
    -7,
@@ -98,12 +98,12 @@ const SITE={
    0.2
   ],
   "trainRev": [
-   2.6,
-   -0.4
+   2.5,
+   -0.7
   ],
   "rearm": [
-   2.6,
-   -0.4
+   2.5,
+   -0.7
   ]
  },
  "view": {
@@ -121,8 +121,8 @@ const SITE={
  "cams": {
   "gare": {
    "label": "Gare",
-   "x": 2.6,
-   "z": -0.4,
+   "x": 2.5,
+   "z": -0.7,
    "s": 14
   },
   "file": {
@@ -145,7 +145,26 @@ const SITE={
   }
  },
  "yard": {
-  "at": "station",
-  "lanes": []
+  "at": "pont",
+  "device": "traverser",
+  "single": true,
+  "side": -1,
+  "laneGap": 0.04,
+  "devName": "Pont transbordeur",
+  "devLabel": "le pont transbordeur",
+  "lanes": [
+   {
+    "name": "Voie 1",
+    "d": 2.81,
+    "len": 5.3,
+    "cap": 1
+   },
+   {
+    "name": "Voie 2",
+    "d": 4.81,
+    "len": 5.2,
+    "cap": 1
+   }
+  ]
  }
 };

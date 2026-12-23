@@ -12,6 +12,11 @@ const GAME = {
       "restraintPer": "group",
       "group": 2,
       "look": "ailes"
+    },
+    "track": {
+      "spine": "#9a2d28",
+      "rail": "#9a2d28",
+      "support": "#cfc6ac"
     }
   }
 };
