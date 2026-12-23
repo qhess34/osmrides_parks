@@ -1,0 +1,77 @@
+#!/usr/bin/env node
+/* Test d'un parcours d'eau (check.js, save.js et mobile.js sont écrits pour des trains) : node tools/eau.js <site> [--seulement=journee,sauvegarde,telephone,editeur]
+   journée complète (carrière), sauvegarde et reprise, téléphone émulé (iPhone 13, tactile), éditeur (copie jetable du dépôt, rien n'est enregistré ici).
+   Moteur local : MOTEUR=../osmrides/engine/ ; éditeur : dépôt du moteur OSMRIDES (défaut ../osmrides). Les parties tournent en parallèle. */
+const { chromium, devices } = require('playwright'), path = require('path'), fs = require('fs'), os = require('os');
+const A = process.argv.slice(2), site = A.find(a => !a.startsWith('-')) || 'menhir-express', SEUL = ((A.find(a => a.startsWith('--seulement=')) || '').slice(12) || 'journee,sauvegarde,telephone,editeur').split(',');
+const root = path.resolve(__dirname, '..'), MO = process.env.MOTEUR ? '&moteur=' + process.env.MOTEUR : '', ENG = path.resolve(root, process.env.OSMRIDES || '../osmrides');
+const URL = m => `file://${root}/jeu.html?type=parc&lieu=asterix&el=${site}${MO}&mode=${m}`;
+let fails = 0; const sleep = ms => new Promise(r => setTimeout(r, ms));
+const ok = (n, c, info) => { if (!c) fails++; console.log((c ? 'ok   ' : 'FAIL ') + n + (info !== undefined && !c ? ' ' + JSON.stringify(info) : '')); return c; };
+// l'éditeur ne sert pas sw.js (mode hors ligne du jeu) : même message 404 pour toutes les attractions, ignoré
+const surveille = (p, E) => { p.on('pageerror', e => E.push(String(e.message || e))); p.on('console', m => { if (m.type() === 'error' && !/bad HTTP response code \(404\) was received when fetching the script/.test(m.text()) && !/(\.game|\/lieu)\.js$/.test((m.location() || {}).url || '')) E.push('console: ' + m.text()); }); };
+const pret = p => p.waitForFunction(() => window.G && window.t2zSave && typeof LIFTS !== 'undefined', null, { timeout: 20000 });
+// avance de `s` secondes de jeu, relève les chevauchements de bateaux (1 pas sur 10) ; par tranches, pour ne pas bloquer la page
+const avance = async (p, s) => { const r = { c: 0, max: 0 }; for (let t = 0; t < s; t += 300) { const q = await p.evaluate(n => { let c = 0, m = 0; for (let i = 0; i < n * 20; i++) { step(.05); if (i % 10) continue;
+  for (const o of bateaux) { m = Math.max(m, o.v); for (const b of bateaux) if (b !== o && aval(o.s, b.s) < EAU.len - .05) c++; } } return [c, m]; }, Math.min(300, s - t)); r.c += q[0]; r.max = Math.max(r.max, q[1]); } return r; };
+const marche = p => p.evaluate(() => { act('speed', 0); G.wx.next = 1e6; LIFTS.forEach((q, k) => { if (!G.lifts[k]) act('liftEau', k); }); if (!G.convoyeur) act('tapisGare'); if (!G.open) act('open'); });
+
+const parties = {
+  async journee(b) {
+    const E = [], p = await b.newPage({ viewport: { width: 1280, height: 800 } }); surveille(p, E); await p.goto(URL('career')); await pret(p); await p.click('[data-act=closeHelp]').catch(() => {});
+    const d = await p.evaluate(() => ({ n: bateaux.length, range: bateaux.every(o => o.v === 0), lifts: LIFTS.map((q, k) => surLift(k)), gare: dansStation() }));
+    ok('départ : bateaux rangés, à l\'arrêt', d.range && d.gare > 0 && d.lifts.every(Boolean), d);
+    await marche(p); let c = 0, v = 0, g; do { const r = await avance(p, 900); c += r.c; v = Math.max(v, r.max); g = await p.evaluate(() => ({ min: Math.round(G.played), riders: G.stats.riders, disp: G.stats.disp, sat: Math.round(G.sat), money: Math.round(G.money), over: G.over, tours: Math.min(...bateaux.map(o => o.tours)), file: G.queue.length })); } while (g.min < 540 && !g.over); // une minute de jeu = une seconde : 900 s dépassent une journée (540 min)
+    console.log('     journée : ' + JSON.stringify(g));
+    ok('journée complète sans fin de partie', g.min >= 540 && !g.over, g); ok('passagers transportés', g.riders > 300, g); ok('satisfaction au moins 50 %', g.sat >= 50, g);
+    ok('aucun chevauchement de bateaux, vitesse plausible', c === 0 && v < 25, [c, v]); ok('tous les bateaux bouclent', g.tours >= 3, g);
+    await p.evaluate(() => act('evac')); await avance(p, 1); ok('évacuation : le quai se vide', await p.evaluate(() => G.plat.every(x => !x)));
+    await p.evaluate(() => { act('bilan'); }); ok('bilan affiché', await p.evaluate(() => !$('mBil').classList.contains('hidden')));
+    ok('journée : 0 erreur de page', !E.length, E.slice(0, 3)); await p.close();
+  },
+  async sauvegarde(b) {
+    const E = [], ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), p = await ctx.newPage(); surveille(p, E); await p.goto(URL('career')); await pret(p); await marche(p); await avance(p, 900);
+    const snap = () => JSON.stringify({ t: +G.time.toFixed(1), r: G.stats.riders, m: Math.round(G.money), q: G.queue.length, l: G.lifts, c: G.convoyeur, o: G.open, a: G.auto, b: bateaux.map(o => [+o.s.toFixed(2), o.seats.filter(Boolean).length]), p: G.plat.map(x => x ? 1 : 0) });
+    await p.evaluate(() => { act('liftEau', 1); act('auto'); }); await avance(p, 5); const av = await p.evaluate(() => { t2zSave.save(); return null; }).then(() => p.evaluate(snap));
+    await p.reload(); await pret(p); const ap = await p.evaluate(snap); ok('partie reprise à l\'identique (bateaux, passagers, lifts, tapis, file)', av === ap, { av, ap });
+    await p.evaluate(() => { act('auto'); act('liftEau', 1); act('speed', 0); G.wx.next = 1e6; }); const r0 = await p.evaluate(() => G.stats.riders), r = await avance(p, 600); ok('la partie reprise continue', r.c === 0 && await p.evaluate(x => G.stats.riders > x, r0));
+    await p.goto(URL('sandbox')); await pret(p); ok('bac à sable séparé de la carrière', await p.evaluate(() => G.sandbox && G.stats.riders === 0));
+    ok('sauvegarde : 0 erreur de page', !E.length, E.slice(0, 3)); await ctx.close();
+  },
+  async telephone(b) {
+    for (const [nom, w, h] of [['portrait', 390, 844], ['petit', 360, 640], ['paysage', 844, 390]]) {
+      const E = [], ctx = await b.newContext({ ...devices['iPhone 13'], viewport: { width: w, height: h }, screen: { width: w, height: h } }), p = await ctx.newPage(), T = n => 'téléphone ' + nom + ' : ' + n; surveille(p, E);
+      await p.goto(URL('sandbox')); await pret(p); await p.evaluate(() => act('help')); const a = await p.evaluate(() => { const r = document.querySelector('#mHelp [data-act=closeHelp]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1; });
+      ok(T('aide : bouton Fermer visible'), a); await p.tap('[data-act=closeHelp]'); await p.evaluate(() => { act('speed', 0); G.wx.next = 1e6; });
+      const deb = () => document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth; ok(T('pas de défilement horizontal'), await p.evaluate(deb));
+      await p.tap('#tabs [data-arg=pupitre]'); await sleep(350);
+      const pet = await p.evaluate(() => [...document.querySelectorAll('#desk button')].map(e => [e.id, e.getBoundingClientRect()]).filter(([, r]) => r.width > 0 && Math.min(r.width, r.height) < 43.5).map(([i, r]) => i + ' ' + Math.round(r.width) + 'x' + Math.round(r.height))); ok(T('boutons du pupitre d\'au moins 44 px'), !pet.length, pet);
+      const coupe = await p.evaluate(() => [...document.querySelectorAll('#desk button')].filter(e => e.getBoundingClientRect().width > 0 && e.scrollWidth > e.clientWidth + 1).map(e => e.id + ' « ' + e.textContent + ' »'));
+      for (const [id, f] of [['#bOpen', 'G.open'], ['#bLift0', 'G.lifts[0]'], ['#bLift1', 'G.lifts[1]'], ['#bTapisG', 'G.convoyeur']]) { await p.tap(id); ok(T('toucher ' + id), await p.evaluate(f)); }
+      const coupe2 = await p.evaluate(() => [...document.querySelectorAll('#desk button')].filter(e => e.getBoundingClientRect().width > 0 && e.scrollWidth > e.clientWidth + 1).map(e => e.id + ' « ' + e.textContent + ' »')); ok(T('textes des boutons non coupés'), !coupe.length && !coupe2.length, coupe.concat(coupe2));
+      await p.tap('#bStop'); ok(T('arrêt d\'urgence'), await p.evaluate(() => G.estop)); await p.tap('#bStop'); ok(T('pupitre sans débordement'), await p.evaluate(deb));
+      await p.tap('#tabs [data-arg=carte]'); await sleep(350); await avance(p, 60); const s0 = await p.evaluate(() => { for (let i = 0; i < 6; i++) render(.05); cam.g = null; return [cam.x, cam.z, cam.s]; }), cdp = await ctx.newCDPSession(p);
+      const r = await p.evaluate(() => { const r = cv.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height * .5]; }), to = (t, P) => cdp.send('Input.dispatchTouchEvent', { type: t, touchPoints: P.map((q, i) => ({ x: q[0], y: q[1], id: i })) });
+      await to('touchStart', [r]); for (let i = 1; i <= 8; i++) { await to('touchMove', [[r[0] - 8 * i, r[1] + 4 * i]]); await sleep(16); } await to('touchEnd', []); const s1 = await p.evaluate(() => [cam.x, cam.z, cam.s]); ok(T('un doigt déplace la carte'), Math.hypot(s1[0] - s0[0], s1[1] - s0[1]) > .5, [s0, s1]);
+      const pin = d => [[r[0] - d / 2, r[1]], [r[0] + d / 2, r[1]]]; await to('touchStart', pin(60)); for (let i = 1; i <= 8; i++) { await to('touchMove', pin(60 + 12 * i)); await sleep(16); } await to('touchEnd', []); ok(T('deux doigts zooment'), await p.evaluate(s => cam.s > s * 1.4, s1[2]));
+      ok(T('0 erreur de page'), !E.length, E.slice(0, 3)); await ctx.close(); }
+  },
+  async editeur(b) {
+    const L = require(path.join(ENG, 'tools/recette/lib.js')), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'eau-ed-')), dir = path.join(tmp, 'jeu');
+    fs.cpSync(root, dir, { recursive: true, filter: f => path.basename(f) !== '.git' }); const s = L.lancerEditeur(dir, 8798);
+    try { await s.pret; const E = [], p = await b.newPage({ viewport: { width: 1280, height: 800 } }); surveille(p, E);
+      const vu = () => p.waitForFunction(() => window.ED && ED.ready && ED.isReady(), null, { timeout: 60000 }), e = x => p.evaluate(x), charge = async (n, f) => { await f(); await p.waitForFunction(k => ED.chargements() > k && ED.ready && ED.isReady(), n, { timeout: 60000 }).catch(() => {}); await sleep(400); };
+      await p.goto('http://127.0.0.1:8798/editor/?site=parc/asterix/' + site); await vu(); await sleep(500);
+      ok('éditeur : l\'attraction s\'ouvre, 0 erreur', !E.length && await e(`ED.E('bateaux.length')`) === await e(`ED.E('EAU.boats')`), E.slice(0, 3));
+      ok('éditeur : garde-corps en bois lus', await e(`(ED.draft().look||{}).rail`) === 'wood');
+      ok('éditeur : panneau Bateaux (nombre, places, une ligne par lift)', await e(`!!document.querySelector('[data-eau="boats"]') && !!document.querySelector('[data-eau="boat.seats"]') && !!document.querySelector('#eauM0') && !!document.querySelector('#eauM1')`));
+      const met = (sel, v) => p.evaluate(([q, v]) => { const i = document.querySelector(q); i.value = v; i.dispatchEvent(new Event('change')); }, [sel, v]);
+      await charge(await e('ED.chargements()'), () => met('[data-eau="boats"]', '20')); ok('éditeur : 20 bateaux appliqués', await e(`ED.draft().site.water.boats`) === 20 && await e(`ED.E('bateaux.length')`) === 20, await e(`ED.E('bateaux.length')`));
+      await charge(await e('ED.chargements()'), () => met('#eauM1', 'planches')); ok('éditeur : lift 2 à planches', await e(`ED.E("SECT.filter(q=>q.t==='lift')[1].belt")`) === 'planches');
+      const er = await e(`JSON.stringify(ED.errors?ED.errors():[])`).catch(() => '[]'); ok('éditeur : 0 erreur après réglages', !E.length, [E.slice(0, 3), er]); await p.close();
+    } finally { await s.arreter(); fs.rmSync(tmp, { recursive: true, force: true }); }
+  }
+};
+(async () => { const b = await chromium.launch();
+  await Promise.all(SEUL.map(async k => { const t = Date.now(); try { await parties[k](b); } catch (e) { ok(k + ' : exception', false, String(e.message).split('\n')[0]); } console.log('-- ' + k + ' ' + Math.round((Date.now() - t) / 1000) + ' s'); }));
+  await b.close(); console.log(fails ? `FAIL (${fails})` : 'PASS'); process.exit(fails ? 1 : 0); })();
