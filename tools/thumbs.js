@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-/* Vignettes de l'écran de choix (img/accueil/<site>.jpg, 630x360) : NODE_PATH=$(npm root -g) node tools/thumbs.js — ajouter l'id de la nouvelle attraction à la liste. */
+/* Vignettes de l'écran de choix (img/accueil/<site>.jpg, 630x360) : NODE_PATH=$(npm root -g) node tools/thumbs.js [ids] — ajouter l'id de la nouvelle attraction à la liste. */
 const { chromium } = require('playwright');
 (async()=>{const b=await chromium.launch();
-for(const s of ['zeus','hourra','oziris','goudurix']){
+for(const s of process.argv.length>2?process.argv.slice(2):['zeus','hourra','oziris','goudurix','menhir-express','vol-d-icare']){
  const p=await b.newPage({viewport:{width:1000,height:640},deviceScaleFactor:1});
  await p.addInitScript(()=>{try{localStorage.setItem('t2z.syn','0')}catch(e){}});
  await p.goto('file://'+require('path').resolve(__dirname,'..')+'/jeu.html?type=parc&lieu=asterix&el='+s+'&mode=sandbox'+(process.env.MOTEUR?'&moteur='+process.env.MOTEUR:''));await p.waitForFunction(() => typeof act === 'function' && (act('help'), true));await p.click('[data-act=closeHelp]');

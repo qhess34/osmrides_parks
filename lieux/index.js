@@ -44,7 +44,15 @@ const LIEUX = [
         "id": "menhir-express",
         "nom": "Menhir Express",
         "rel": 23148736,
-        "resume": "Parcours de bûches, 580 m"
+        "resume": "Parcours de bûches, 580 m",
+        "img": "img/accueil/menhir-express.jpg"
+      },
+      {
+        "id": "vol-d-icare",
+        "nom": "Vol d'Icare",
+        "rel": 22754616,
+        "resume": "Montagnes russes en acier, 390 m",
+        "img": "img/accueil/vol-d-icare.jpg"
       }
     ]
   }

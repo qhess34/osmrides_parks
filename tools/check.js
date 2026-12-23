@@ -345,8 +345,9 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
     const u5 = (c, m = 4000) => p5.evaluate(([c, m]) => { const f = new Function('return ' + c); act('speed', 0); G.wx.next = 1e6; for (let i = 0; i < m; i++) { if (f()) break; step(.025); } ui(); return f(); }, [c, m]);
     const log5 = re => p5.evaluate(r => new RegExp(r).test($('log').textContent), re);
     const ds = [], dk = (n, v) => ds.push(n + (v ? '' : ':FAIL'));
-    const D = await p5.evaluate(() => { G.wear.chain = 0; G.wear.brake = 0; G.wear.track = 0; return { ra: TRAV && RA, at: HOLD_Z, trav: TRAV, k: trains.findIndex(t => t.st === 'station') }; });
-    if (D.k >= 0) {
+    const D = await p5.evaluate(() => { G.wear.chain = 0; G.wear.brake = 0; G.wear.track = 0; return { ra: TRAV && RA, at: HOLD_Z, trav: TRAV, k: trains.findIndex(t => t.st === 'station'), voies: typeof LANES !== 'undefined' ? LANES.length : 0 }; });
+    if (!D.voies) ds.push('sans garage : non testé'); // Vol d'Icare : aucune voie de garage dans la relation OSM, donc ni voie ni bouton #y1
+    else if (D.k >= 0) {
       const off = D.ra ? '#yA1' : '#y1', on = D.ra ? '#yA0' : '#yP', T = `trains[${D.k}]`;
       await p5.click(off); dk('devOff', await u5(D.ra ? 'raOut()' : 'devOn(0)', 800));
       await p5.click('#bGo');
@@ -462,7 +463,7 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
       trains.forEach((t, i) => { if (t.fault === 'lapbars') act('rearm', i); });
     }
     const s = G.stats || {};
-    return { done: G.played - p0 >= 540 && !G.over && $('mBil').classList.contains('hidden'), wraps, it, gp, rp, time: G.time, riders: s.riders, disp: s.disp, money: Math.round(G.money), off: __op.bad, offN: __op.n, strollQ: __op.strollQ, offBy: __op.byKind, offEx: __op.ex.slice(0, 6), evN, evBad, zMax, ovQ, ovA, ovEx, passQ, passEx, jumpQ, directQ, zSeats: SEATS, zRes: BAREA ? BRES.length : 0 };
+    return { done: G.played - p0 >= 540 && !G.over && $('mBil').classList.contains('hidden'), wraps, it, gp, rp, time: G.time, riders: s.riders, disp: s.disp, money: Math.round(G.money), off: __op.bad, offN: __op.n, offK: __op.connus || 0, strollQ: __op.strollQ, offBy: __op.byKind, offEx: __op.ex.slice(0, 6), evN, evBad, zMax, ovQ, ovA, ovEx, passQ, passEx, jumpQ, directQ, zSeats: SEATS, zRes: BAREA ? BRES.length : 0 };
   }, GRAINE);
   await page.evaluate(() => { cam.g = null; for (let i = 0; i < 4; i++) render(.05); });
   await page.screenshot({ path: `/tmp/t1/${site}.png` });
@@ -470,7 +471,7 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
   const ok = r.done && errors.length === 0 && r.riders > 0 && !/FAIL/.test(man) && r.off <= 2 && r.strollQ === 0 && !r.evBad.length && r.ovQ === 0 && r.passQ === 0 && r.jumpQ === 0 && r.directQ === 0;
   console.log(`site ${site}${build ? ' (build)' : ''}: 9h done=${r.done} (clock wraps=${r.wraps}) after ${r.it} steps, gate presses=${r.gp}, restraint presses=${r.rp}`);
   console.log(`riders=${r.riders} dispatches=${r.disp} money=${r.money}`);
-  console.log(`offpath=${r.off} (sur ${r.offN} positions) strollQ=${r.strollQ} overlapQ=${r.ovQ}${r.ovQ ? ' ex ' + JSON.stringify(r.ovEx) : ''} (arrivants ${r.ovA}) jumpQ=${r.jumpQ} directQ=${r.directQ} passQ=${r.passQ}${r.passQ ? ' ex ' + JSON.stringify(r.passEx) : ''} evacPlat=${r.evBad.length ? 'FAIL ' + r.evBad.join(',') : 'ok'} (${r.evN} aux portillons)` + (r.zRes ? ` zone=${r.zMax} (${r.zSeats} places aux portillons + réserve ${r.zRes})` : '') + (r.off ? ' -> ' + JSON.stringify(r.offBy) + ' ex ' + JSON.stringify(r.offEx) : ''));
+  console.log(`offpath=${r.off} (sur ${r.offN} positions${r.offK ? ', défaut connu : ' + r.offK : ''}) strollQ=${r.strollQ} overlapQ=${r.ovQ}${r.ovQ ? ' ex ' + JSON.stringify(r.ovEx) : ''} (arrivants ${r.ovA}) jumpQ=${r.jumpQ} directQ=${r.directQ} passQ=${r.passQ}${r.passQ ? ' ex ' + JSON.stringify(r.passEx) : ''} evacPlat=${r.evBad.length ? 'FAIL ' + r.evBad.join(',') : 'ok'} (${r.evN} aux portillons)` + (r.zRes ? ` zone=${r.zMax} (${r.zSeats} places aux portillons + réserve ${r.zRes})` : '') + (r.off ? ' -> ' + JSON.stringify(r.offBy) + ' ex ' + JSON.stringify(r.offEx) : ''));
   console.log(`manoeuvre: ${man}`);
   console.log(`page errors=${errors.length}` + (errors.length ? ' -> ' + errors.slice(0, 3).join(' | ') : ''));
   console.log(ok ? 'PASS' : 'FAIL');

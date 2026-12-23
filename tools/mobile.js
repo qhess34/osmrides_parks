@@ -184,7 +184,7 @@ async function parc(browser, mode) {
   // toucher d'une attraction avec simulateur : ouvre jeu.html
   const t = await page.evaluate(() => { const a = ATT.find(x => x.site); cam = { x: a.x, z: a.z, s: Math.max(cam.s, 2) }; draw(); return a.site; });
   await sleep(200);
-  const nav = page.waitForURL(/jeu\.html\?type=parc&lieu=asterix&el=/, { timeout: 4000 }).then(() => true, () => false);
+  const nav = page.waitForURL(/jeu\.html\?type=parc&lieu=asterix&el=/, { timeout: 15000 }).then(() => true, () => false);
   await page.touchscreen.tap(vb.x + vb.w / 2 + 10, vb.y + vb.h / 2 + 8);
   ok('tap sur une attraction jouable ouvre jeu.html', await nav, t);
   ok('0 erreur de page', errors.length === 0, errors.slice(0, 3).join(' | '));

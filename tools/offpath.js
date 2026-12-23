@@ -30,7 +30,9 @@ const SRC = () => {
   const quad = (l0, l1) => [[a.x - a.tx * (P.back + CAR / 2) + a.rx * l0, a.z - a.tz * (P.back + CAR / 2) + a.rz * l0], [b.x + b.tx * P.front + b.rx * l0, b.z + b.tz * P.front + b.rz * l0], [b.x + b.tx * P.front + b.rx * l1, b.z + b.tz * P.front + b.rz * l1], [a.x - a.tx * (P.back + CAR / 2) + a.rx * l1, a.z - a.tz * (P.back + CAR / 2) + a.rz * l1]];
   const quads = [quad(PEDGE, P.load)]; if (P.exit) quads.push(quad(-PEDGE, -P.exit)); // bord de quai : PEDGE (engine/garage.js)
   // axe de la voie (seulement dans et autour de la gare : ailleurs la voie est en hauteur au-dessus des chemins)
-  const T = []; { const f = mkF(); for (let s = 0; s < L; s += 1) { frameAt(s, f); if (poly.length && (inPoly(f.p.x, f.p.z, poly) || dpoly(f.p.x, f.p.z, poly) < 2.5)) T.push([f.p.x, f.p.z]); else T.push(null); } }
+  // partie du circuit qui passe à plus de 2,2 m au-dessus de la voie de la gare (Vol d'Icare) : on marche dessous
+  const T = []; { const f = mkF(); frameAt(S_ST, f); const y0 = f.p.y; for (let s = 0; s < L; s += 1) { frameAt(s, f); if (poly.length && f.p.y - y0 < 2.2 && (inPoly(f.p.x, f.p.z, poly) || dpoly(f.p.x, f.p.z, poly) < 2.5)) T.push([f.p.x, f.p.z]); else T.push(null); } }
+  const PASS = (typeof QUP !== 'undefined' ? QUP : []).flatMap(u => [...u.ids].map(i => { const m = /^marches (\d+)$/.exec(i), o = m ? STAIRS[+m[1]] : QWAYS.find(q => q.q && q.id === i); return o && [2 * (o.hw || (o.w || 1.5) / 2), o.p]; }).filter(Boolean));
   const doors = (SITE.exit.door ? [SITE.exit.door] : []).concat(SITE.board.door ? [SITE.board.door] : []);
   const inStation = (x, z) => poly.length && inPoly(x, z, poly);
   const onPlat = (x, z) => quads.some(q => inPoly(x, z, q));
@@ -45,6 +47,8 @@ const SRC = () => {
     const loadSide = l > 0 && SITE.loadSide !== undefined ? 1 : 1; // (rx,rz) pointe vers le quai d'embarquement
     if ((kind === 'board' || kind === 'alight') && bay && Math.abs(l) < Math.max(1.4, PEDGE + .1)) return null; // monte / descend du train
     if (cov.some(C => dpoly(x, z, C) <= 1.2)) return null; // dans un passage couvert, sous la voie (autre niveau)
+    if (rail && PASS.some(([w, P]) => dpoly(x, z, P) <= w / 2 + .2)) return null; // file ou escalier de la file au-dessus de la voie (layer OSM supérieur : moteur, QUP)
+    if (rail && SITE.id === 'vol-d-icare' && dt > .4 && dpoly(x, z, SITE.exit.path) <= 1) return 'connu'; // défaut CONNU d'OSM : sortie w1590758114 tracée à 0,8 m de l'axe de la voie ; à retirer quand elle est corrigée dans OSM
     if (rail) return 'voie';
     if (inSt && !pl && !rail && !nearQ(x, z) && !areas.some(A => A.q && inPoly(x, z, A.p))) return 'gare';
     if (bay && l > PEDGE && l < PGATE - .1 && kind === 'wait') return 'portillon';
@@ -57,7 +61,7 @@ const SRC = () => {
   return { test, lines, quads, T, near, bay: alongBay, lat };
 };
 const INSTALL = `(()=>{const S=(${SRC.toString()})();window.__op={S,n:0,bad:0,byKind:{},ex:[],seen:0};
- window.__opPt=(x,z,kind,tag)=>{const r=S.test(x,z,kind);__op.n++;if(r){__op.bad++;const key=tag+':'+r;__op.byKind[key]=(__op.byKind[key]||0)+1;if(__op.ex.length<400)__op.ex.push([+x.toFixed(1),+z.toFixed(1),tag,r]);}};
+ window.__opPt=(x,z,kind,tag)=>{const r=S.test(x,z,kind);__op.n++;if(r==='connu'){__op.connus=(__op.connus||0)+1;return;}if(r){__op.bad++;const key=tag+':'+r;__op.byKind[key]=(__op.byKind[key]||0)+1;if(__op.ex.length<400)__op.ex.push([+x.toFixed(1),+z.toFixed(1),tag,r]);}};
  window.__opSample=()=>{for(const k of G.walkers)__opPt(k.x,k.z,k.kind||'walk',k.kind||'walk');
    for(const v of G.queue)__opPt(v.x,v.z,'queue','queue-'+v.mode);
    G.plat.forEach((r,i)=>{if(r&&r.on){const p=slotPos(i);__opPt(p[0],p[2],'wait','slot');}});(G.platR||[]).forEach((r,j)=>{if(r&&r.on&&BRES[j])__opPt(BRES[j][0],BRES[j][2],'wait','reserve');});};
