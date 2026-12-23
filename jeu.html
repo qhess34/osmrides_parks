@@ -187,6 +187,8 @@ body.fs #fsBar{padding-top:max(6px,env(safe-area-inset-top))}
 </style>
 </head>
 <body>
+<script>/* mise en page téléphone dès l'ouverture : le moteur, chargé en ligne, ne la pose qu'à la fin (avant : pupitre sur tout l'écran pendant le chargement) ; mêmes seuils que engine/noyau/interface.js MQ */
+if(matchMedia('(max-width:900px), (max-height:520px) and (orientation:landscape)').matches)document.body.classList.add('dm');document.body.dataset.tab='carte';</script>
 <div id="app">
 <header>
   <h1><a href="index.html" title="Choisir une autre attraction">←</a> <span id="ttl"></span></h1>
