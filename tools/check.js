@@ -444,8 +444,9 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
     let rp = 0, ev = null, evN = 0, zMax = 0, ovQ = 0, ovA = 0, passQ = 0, jumpQ = 0, directQ = 0; const passEx = []; const ovEx = []; const evBad = [];
     const press = () => { ui(); $('bGate').click(); gp++; }; // le joueur ouvre et ferme les portillons au bouton du pupitre
     const pressRes = () => { ui(); $('bRes').click(); rp++; }; // et les sécurités : ouvrir à l'arrivée, verrouiller portillons fermés (les opérateurs les ferment et les vérifient)
-    const p0 = G.played; let tPrev = G.time, wraps = 0; // jeu continu : 9 h de jeu simulées (ancienne journée 10:00-19:00)
-    for (; it < 400000 && G.played - p0 < 540; it++) {
+    const DUREE = 1080 * (typeof ESTIME !== 'undefined' && ESTIME.HORLOGE || .5); // 1080 s de trains, en minutes de l'horloge du jeu (0,5 par seconde avant la 0.24.0)
+    const p0 = G.played; let tPrev = G.time, wraps = 0; // jeu continu : 18 min de trains (la journée 10:00-19:00 de l'ancienne horloge)
+    for (; it < 400000 && G.played - p0 < DUREE; it++) {
       step(.025); if (G.time < tPrev) wraps++; tPrev = G.time;
       if (it % 5 === 0) __opSample();
       if (it === 9000 || it === 22000) { // évacuation de la file en pleine journée, visiteurs des portillons compris (issue #21)
@@ -485,14 +486,14 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
       trains.forEach((t, i) => { if (t.fault === 'lapbars') act('rearm', i); });
     }
     const s = G.stats || {};
-    return { done: G.played - p0 >= 540 && !G.over && $('mBil').classList.contains('hidden'), wraps, it, gp, rp, time: G.time, riders: s.riders, disp: s.disp, money: Math.round(G.money), off: __op.bad, offN: __op.n, offK: __op.connus || 0, strollQ: __op.strollQ, offBy: __op.byKind, offEx: __op.ex.slice(0, 6), evN, evBad, zMax, ovQ, ovA, ovEx, passQ, passEx, jumpQ, directQ, zSeats: SEATS, zRes: BAREA ? BRES.length : 0 };
+    return { deb: typeof debitMoyen === 'function' ? [debitMoyen(), typeof debitPossible === 'function' ? debitPossible() : 0, lapDur(), intervalleMes()].map(Math.round) : [], done: G.played - p0 >= DUREE && !G.over && $('mBil').classList.contains('hidden'), wraps, it, gp, rp, time: G.time, riders: s.riders, disp: s.disp, money: Math.round(G.money), off: __op.bad, offN: __op.n, offK: __op.connus || 0, strollQ: __op.strollQ, offBy: __op.byKind, offEx: __op.ex.slice(0, 6), evN, evBad, zMax, ovQ, ovA, ovEx, passQ, passEx, jumpQ, directQ, zSeats: SEATS, zRes: BAREA ? BRES.length : 0 };
   }, GRAINE);
   await page.evaluate(() => { cam.g = null; for (let i = 0; i < 4; i++) render(.05); });
   await page.screenshot({ path: `/tmp/t1/${site}.png` });
   await browser.close();
   const ok = r.done && errors.length === 0 && r.riders > 0 && !/FAIL/.test(man) && r.off <= 2 && r.strollQ === 0 && !r.evBad.length && r.ovQ === 0 && r.passQ === 0 && r.jumpQ === 0 && r.directQ === 0;
-  console.log(`site ${site}${build ? ' (build)' : ''}: 9h done=${r.done} (clock wraps=${r.wraps}) after ${r.it} steps, gate presses=${r.gp}, restraint presses=${r.rp}`);
-  console.log(`riders=${r.riders} dispatches=${r.disp} money=${r.money}`);
+  console.log(`site ${site}${build ? ' (build)' : ''}: 18 min done=${r.done} (clock wraps=${r.wraps}) after ${r.it} steps, gate presses=${r.gp}, restraint presses=${r.rp}`);
+  console.log(`riders=${r.riders} dispatches=${r.disp} money=${r.money} débit moyen, possible, tour, intervalle=${r.deb}`);
   console.log(`offpath=${r.off} (sur ${r.offN} positions${r.offK ? ', défaut connu : ' + r.offK : ''}) strollQ=${r.strollQ} overlapQ=${r.ovQ}${r.ovQ ? ' ex ' + JSON.stringify(r.ovEx) : ''} (arrivants ${r.ovA}) jumpQ=${r.jumpQ} directQ=${r.directQ} passQ=${r.passQ}${r.passQ ? ' ex ' + JSON.stringify(r.passEx) : ''} evacPlat=${r.evBad.length ? 'FAIL ' + r.evBad.join(',') : 'ok'} (${r.evN} aux portillons)` + (r.zRes ? ` zone=${r.zMax} (${r.zSeats} places aux portillons + réserve ${r.zRes})` : '') + (r.off ? ' -> ' + JSON.stringify(r.offBy) + ' ex ' + JSON.stringify(r.offEx) : ''));
   console.log(`manoeuvre: ${man}`);
   console.log(`page errors=${errors.length}` + (errors.length ? ' -> ' + errors.slice(0, 3).join(' | ') : ''));

@@ -24,10 +24,11 @@ function cmp(a, b) {
     eq(`T${i}.g`, t.g, u.g, .01); eq(`T${i}.ph`, t.ph, u.ph); eq(`T${i}.n`, t.n, u.n); eq(`T${i}.seated`, t.seated, u.seated); eq(`T${i}.rc`, t.rc, u.rc); });
   return bad;
 }
-// Fait tourner le jeu : portillons au bouton (le moteur ne les actionne jamais seul), dépannage si besoin. Retourne le nombre de minutes de jeu écoulées.
+// Fait tourner le jeu : portillons au bouton (le moteur ne les actionne jamais seul), dépannage si besoin. Durées en unités de 2 s de simulation (une minute de l'horloge d'avant la 0.24.0) ; F : minutes de l'horloge du jeu par unité.
 const drive = (page, minutes, o = {}) => page.evaluate(([min, o]) => {
+  const F = (typeof ESTIME !== 'undefined' && ESTIME.HORLOGE || .5) * 2;
   act('speed', 0); if (!G.sandbox) G.wx.next = 1e6; const t0 = G.played; let i = 0, wxChanged = false; // jeu continu : durée mesurée en minutes de jeu cumulées (G.played), l'horloge boucle 10:00-19:00
-  while ((G.played - t0 < min || (o.until && !new Function('return ' + o.until)() && G.played - t0 < min + 150)) && i++ < 90000) {
+  while ((G.played - t0 < min * F || (o.until && !new Function('return ' + o.until)() && G.played - t0 < (min + 150) * F)) && i++ < 90000) {
     if (!G.open && !o.closed) act('open');
     const st = trains.find(t => t.st === 'station'); // sécurités au bouton : ouvrir à l'arrivée / avant l'embarquement, verrouiller portillons fermés (vérification par les opérateurs)
     if (st && !G.resOpen && !st.rcT && ((st.phase === 'unload' && count(st)) || (st.phase === 'board' && !st.hs && !st.depReq && G.plat.some(r => r)))) act('res');
@@ -38,7 +39,7 @@ const drive = (page, minutes, o = {}) => page.evaluate(([min, o]) => {
     trains.forEach(t => { if (t.fault === 'lapbars') act('rearm', t.i); });
     step(.025); if (G.wx.type !== 'clear') wxChanged = true;
   }
-  ui(); return { min: G.played - t0, wxChanged };
+  ui(); return { min: (G.played - t0) / F, wxChanged };
 }, [minutes, o]);
 const load = async (ctx, url, errors, first) => {
   const page = await ctx.newPage();
@@ -132,12 +133,12 @@ const keySize = (page) => page.evaluate(() => Object.keys(localStorage).filter(k
   {
     const site = sites[0];
     let page = await load(ctx, URL(site, 'career'), errors, false);
-    const W = await page.evaluate(() => { act('speed', 0); G.wx.next = 1e6; if (!G.open) act('open'); G.time = 1130; const a = { riders: G.stats.riders, money: G.money, q: G.queue.length, played: G.played };
-      for (let i = 0; i < 2400; i++) step(.025); // 30 min de jeu : passe 19:00
-      return { a, time: G.time, riders: G.stats.riders, q: G.queue.length, played: G.played, open: G.open, costs: G.stats.costs, modal: !$('mBil').classList.contains('hidden'), day: 'day' in G }; });
-    ok('continuous wrap', W.time > 600 && W.time < 640 && W.riders >= W.a.riders && W.open && !W.modal && !W.day && Math.abs(W.played - W.a.played - 30) < .1, W);
+    const W = await page.evaluate(() => { act('speed', 0); G.wx.next = 1e6; if (!G.open) act('open'); const F = (typeof ESTIME !== 'undefined' && ESTIME.HORLOGE || .5) * 2; G.time = 1140 - 10 * F; const a = { riders: G.stats.riders, money: G.money, q: G.queue.length, played: G.played };
+      for (let i = 0; i < 2400; i++) step(.025); // 60 s de simulation : passe 19:00
+      return { F, a, time: G.time, riders: G.stats.riders, q: G.queue.length, played: G.played, open: G.open, costs: G.stats.costs, modal: !$('mBil').classList.contains('hidden'), day: 'day' in G }; });
+    ok('continuous wrap', W.time > 600 && W.time < 600 + 40 * W.F && W.riders >= W.a.riders && W.open && !W.modal && !W.day && Math.abs((W.played - W.a.played) / W.F - 30) < .1, W);
     const B = await page.evaluate(() => { $('bBil').click(); const r = { vis: !$('mBil').classList.contains('hidden'), txt: $('bTable').textContent, btn: $('bBtn').textContent }; $('bBtn').click(); r.closed = $('mBil').classList.contains('hidden'); return r; });
-    ok('bilan button', B.vis && /Passagers transportés/.test(B.txt) && /salaires/.test(B.txt) && B.btn === 'Reprendre' && B.closed, B);
+    ok('bilan button', B.vis && /Passagers transportés/.test(B.txt) && /salaires|fonctionnement/.test(B.txt) && B.btn === 'Reprendre' && B.closed, B);
     const O = await page.evaluate(() => { const m0 = G.money; G.money = -1990; G.wage = 0; for (let i = 0; i < 4000 && !G.over; i++) step(.025);
       return { over: G.over, vis: !$('mBil').classList.contains('hidden'), title: $('bTitle').textContent, btn: $('bBtn').textContent, open: G.open }; });
     ok('game over anytime', O.over && O.vis && O.title === 'Fin de partie' && O.btn === 'Recommencer' && !O.open, O);
@@ -151,7 +152,7 @@ const keySize = (page) => page.evaluate(() => Object.keys(localStorage).filter(k
     await page.goto(INDEX); await page.evaluate(D => localStorage.setItem(D[0], D[1]), D); page = await load(ctx, URL(site, 'career'), errors, false);
     const L = await page.evaluate(() => { const r = { day: 'day' in G || 'dayDone' in G || 'closedMsg' in G, time: G.time, played: G.played, modal: !$('mBil').classList.contains('hidden'), log: /Partie reprise/.test($('log').textContent) };
       act('speed', 0); for (let i = 0; i < 400; i++) step(.025); r.t2 = G.time; r.err = Number.isNaN(G.money); return r; });
-    ok('old save', !L.day && L.time < 601 && L.played < 1 && !L.modal && L.log && L.t2 > 604 && !L.err, L);
+    ok('old save', !L.day && L.time < 601 && L.played < 1 && !L.modal && L.log && L.t2 > 600.1 && !L.err, L);
     await page.evaluate(() => localStorage.removeItem(t2zSave.KEY)); await page.close();
   }
   // stockage indisponible : le jeu démarre quand même
