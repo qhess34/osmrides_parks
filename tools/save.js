@@ -72,7 +72,7 @@ const keySize = (page) => page.evaluate(() => Object.keys(localStorage).filter(k
     pre.run = await page.evaluate(() => trains.filter(t => t.st === 'run' && count(t) > 0).length); ok(site + ' loaded train running', pre.run > 0, pre); ok(site + ' queue>0', pre.q > 0, pre);
     await page.evaluate(() => { act('speed', 0); ui(); });
     const A = await page.evaluate(snap);
-    await page.goto(INDEX);
+    await page.goto(INDEX + '#jouer/parc/asterix'); // attractions du lieu
     const prog = await page.evaluate(s => document.querySelector(`a.card[href*="&el=${s}&"] .prog`).textContent, site);
     ok(site + ' index progress', /Partie en cours/.test(prog), prog);
     sizes[site] = await keySize(page);

@@ -35,7 +35,7 @@ Moteur local : `MOTEUR=../osmrides/engine/ NODE_PATH=$(npm root -g) node tools/c
 | Fichier | Rôle |
 |---|---|
 | `jeu.html` | page de jeu (version du moteur : `MOTEUR`) |
-| `index.html`, `plan.html`, `tutos.html` | choix des attractions, plan du parc, tutoriels |
+| `index.html`, `plan.html`, `tutos.html` | accueil (liste des lieux, puis attractions du lieu : `choix.js`), plan de chaque lieu (`?type=&lieu=`), tutoriels |
 | `lieux/` | `index.js` et `parc/asterix/` : données OSM, `SITE`, `*.game.js` |
 | `tools/` | tests (`check`, `save`, `mobile`), captures, génération des données |
 | `sw.js`, `manifest.webmanifest`, `icons/`, `img/`, `site.css` | hors ligne, installation, images, style |

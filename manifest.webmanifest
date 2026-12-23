@@ -1,7 +1,7 @@
 {
-  "name": "OSMrides — Parc Astérix, chef d'attraction",
+  "name": "OSMrides — chef d'attraction",
   "short_name": "OSMrides",
-  "description": "Simulateurs d'exploitation d'attractions du Parc Astérix (jeu de fan non officiel).",
+  "description": "Simulateurs d'exploitation d'attractions réelles (jeu de fan non officiel).",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",

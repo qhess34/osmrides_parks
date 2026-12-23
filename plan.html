@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="OSMrides">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<title>Plan du Parc Astérix — simulateurs d'exploitation</title>
+<title>Plan — OSMrides</title>
 <style>
 :root{--bg:#0f1626;--panel:#18223a;--panel2:#202d4b;--line:#32426a;--txt:#e8ecf6;--dim:#9aa7c4;--gold:#f2c14e}
 *{box-sizing:border-box}
@@ -44,7 +44,7 @@ header{padding-top:max(8px,env(safe-area-inset-top));padding-left:max(14px,env(s
 </head>
 <body>
 <div id="app">
-<header><h1><a href="index.html">&larr;</a>Plan du Parc Astérix</h1><span>Glisser pour déplacer, molette ou pincement pour zoomer. Attractions en doré : simulateur.</span></header>
+<header><h1><a id="ret" href="index.html#jouer">&larr;</a>Plan : <span id="nomLieu" style="color:inherit;font-size:inherit"></span></h1><span>Glisser pour déplacer, molette ou pincement pour zoomer. Attractions en doré : simulateur.</span></header>
 <div id="view">
 <canvas id="c"></canvas>
 <div id="zoom"><button id="zi" aria-label="Zoom avant">+</button><button id="zo" aria-label="Zoom arrière">&minus;</button><button id="zf" aria-label="Recentrer" style="font-size:13px">&#9633;</button></div>
@@ -56,11 +56,12 @@ header{padding-top:max(8px,env(safe-area-inset-top));padding-left:max(14px,env(s
 </div>
 <script src="lieux/index.js"></script>
 <script>
-/* Plan du lieu : ?type=parc&lieu=asterix (défaut : le seul lieu), données lieux/<type>/<lieu>/plan.data.js */
+/* Plan du lieu : ?type=parc&lieu=asterix (défaut : le premier lieu), données lieux/<type>/<lieu>/plan.data.js */
 const PQ=n=>{const m=new RegExp('[?&]'+n+'=([a-z0-9-]+)').exec(location.search);return m?m[1]:'';};
-const PT=PQ('type')||'parc',PL=PQ('lieu')||'asterix';
+const PT=PQ('type')||LIEUX[0].type,PL=PQ('lieu')||LIEUX[0].id;
 const lieuDir=(t,l)=>'lieux/'+t+'/'+l+'/'; // dossier d'un lieu (script du jeu : le catalogue lieux/index.js ne contient que des données)
-document.write('<script src="'+lieuDir(PT,PL)+'plan.data.js"><\/script>');
+{const L=LIEUX.find(l=>l.type===PT&&l.id===PL),n=L?L.nom:PL;document.getElementById('nomLieu').textContent=n;document.title='Plan : '+n+' — OSMrides';document.getElementById('ret').href='index.html#jouer/'+PT+'/'+PL;}
+document.write('<script src="'+lieuDir(PT,PL)+'plan.data.js" onerror="document.getElementById(\'legend\').textContent=\'Pas encore de plan pour ce lieu.\'"><\/script>');
 </script>
 <script>
 'use strict';
@@ -85,10 +86,13 @@ const SIMN=new Set(PARK.attr.filter(a=>a.site).map(a=>a.name.toLowerCase())); //
 const TRK=PARK.tracks.map(t=>({name:t.name,p:linePath([t.pts]),hl:SIMN.has(t.name.toLowerCase())}));
 const ATT=PARK.attr;
 // vue : centre monde (m), échelle px/m
-let W=0,H=0,dpr=1,cam={x:230,z:200,s:1};
-const fitS=()=>Math.min(W/760,H/780);
+let W=0,H=0,dpr=1,cam={x:0,z:0,s:1};
+// cadrage : emprise des attractions et des voies du lieu, marge de 5 % (chaque lieu a son plan)
+const EMP=(()=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;const pt=(x,z)=>{a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,z);d=Math.max(d,z);};for(const q of ATT)pt(q.x,q.z);for(const t of PARK.tracks)for(let i=0;i<t.pts.length;i+=2)pt(t.pts[i],t.pts[i+1]);
+  if(a>b)pt(0,0);return {x:(a+b)/2,z:(c+d)/2,w:Math.max(100,b-a)*1.1,h:Math.max(100,d-c)*1.1};})();
+const fitS=()=>Math.min(W/EMP.w,H/EMP.h);
 function resize(){const d=window.devicePixelRatio||1,w=view.clientWidth,h=view.clientHeight;if(d===dpr&&w===W&&h===H&&cv.width)return;dpr=d;W=w;H=h;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';draw()}
-function fit(){cam={x:230,z:260,s:fitS()};draw()}
+function fit(){cam={x:EMP.x,z:EMP.z,s:fitS()};draw()}
 const clampS=s=>Math.max(fitS()*.6,Math.min(12,s));
 const toS=(x,z)=>[(x-cam.x)*cam.s+W/2,(z-cam.z)*cam.s+H/2];
 const toW=(px,py)=>[(px-W/2)/cam.s+cam.x,(py-H/2)/cam.s+cam.z];

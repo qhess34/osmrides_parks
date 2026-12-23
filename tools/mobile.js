@@ -164,6 +164,12 @@ async function overflowSmall(browser, site) {
 }
 
 async function parc(browser, mode) {
+  { // accueil : aucun lieu visé ; liste des lieux, puis attractions du lieu choisi et son plan
+    console.log("index.html " + mode); const { ctx, page, errors } = await open(browser, VP[mode], `file://${root}/index.html`, true);
+    const vu = () => page.evaluate(() => ({ t: document.getElementById('pickTitre').textContent, n: document.querySelectorAll('#els a').length, plan: !document.getElementById('rPlan').hidden, L: LIEUX.map(l => [l.nom, l.elements.length]) }));
+    await page.click('#rPlay'); await page.waitForTimeout(500); const a = await vu(); await page.click('#els a'); await page.waitForTimeout(100); const b = await vu();
+    ok('accueil : lieux du catalogue', a.t === 'Choisir un lieu' && a.n === a.L.length && !a.plan, a); ok('accueil : attractions du lieu et son plan', b.t === b.L[0][0] && b.n === b.L[0][1] && b.plan, b);
+    ok('accueil : 0 erreur de page', !errors.length, errors); await ctx.close(); }
   console.log("plan.html " + mode);
   const { ctx, page, errors, cdp } = await open(browser, VP[mode], `file://${root}/plan.html?type=parc&lieu=asterix`, true);
   await page.waitForSelector('#fsb'); await sleep(300);
