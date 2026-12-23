@@ -134,6 +134,7 @@ for r in root.iter('relation'):
         zeus_ways |= {m.get('ref') for m in r.findall('member') if m.get('type') == 'way'}
 import glob, os
 SPEC_WAYS = {os.path.basename(f)[:-len('.fiche.json')]: {str(i) for i in json.load(open(f)).get('track_ways', [])} for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lieux', '*', '*', '*.fiche.json'))}  # tronçons des circuits : fiches d'import lieux/<type>/<lieu>/<el>.fiche.json
+SPEC_NOMS = {os.path.basename(f)[:-len('.fiche.json')]: json.load(open(f)).get('site_name') for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lieux', '*', '*', '*.fiche.json'))}
 oziris_ways = {'937048122', '541161843', '937048120', '541161845', '541161844', '421460641', '541161850', '1102773847', '541161849', '1101623925', '541161848', '541161847', '937048121', '1330192627'}  # lieux/parc/asterix/oziris.fiche.json
 goudurix_ways = {'937067647', '541092977', '541092979', '541092993', '541092992', '541092990', '541092991', '541092989', '541092988', '541092987', '1181620312', '541092986', '1181620311', '541092985', '1181620310', '1181620309', '541092984', '541092983', '541092982', '937067646'}  # lieux/parc/asterix/goudurix.fiche.json
 hourra_ways = {'1231613335', '937061488', '1182632576', '541427605', '1182632575', '541427599', '1182419818', '541427592'}
@@ -191,13 +192,14 @@ rc_pts = [(a['x'], a['z'], a['name']) for a in final if a['site'] or True]
 tracks = []
 for i, w in WAY.items():
     t = WT[i]
-    if t.get('roller_coaster') != 'track': continue
+    if t.get('roller_coaster') != 'track' and t.get('water_ride') != 'track': continue
     ids = nds(w)
     if len(ids) < 2: continue
     P = pts_of(ids); nm = t.get('name')
     if not nm and i in zeus_ways: nm = 'Tonnerre 2 Zeus'
     if not nm and i in hourra_ways: nm = 'Trace du Hourra'
     if not nm and i in oziris_ways: nm = 'OzIris'
+    if not nm: nm = next((SPEC_NOMS[k] for k, s in SPEC_WAYS.items() if i in s and SPEC_NOMS.get(k)), None)  # nom du site OSM de la fiche
     if not nm:
         c = centroid(P); best = min(((math.hypot(c[0] - x, c[1] - z), n) for x, z, n in rc_pts), default=(1e9, ''))
         nm = best[1] if best[0] < 150 else ''

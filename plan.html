@@ -78,6 +78,9 @@ P.canal=linePath(PARK.water.flatMap(f=>f.filter(r=>r.l).map(r=>r.l)));
 P.paths=linePath(PARK.paths);P.roads=linePath(PARK.roads);P.steps=linePath(PARK.steps||[]);P.rock=(PARK.rock||[]).map(ringPath);
 // marches d'escalier : traits en travers tous les 0,6 m (générés une fois)
 P.treads=(()=>{const p=new Path2D();for(const r of PARK.steps||[])for(let i=2;i<r.length;i+=2){const ax=r[i-2],az=r[i-1],bx=r[i],bz=r[i+1],l=Math.hypot(bx-ax,bz-az)||1,nx=-(bz-az)/l*.8,nz=(bx-ax)/l*.8;for(let d=0;d<=l;d+=.6){const x=ax+(bx-ax)*d/l,z=az+(bz-az)*d/l;p.moveTo(x+nx,z+nz);p.lineTo(x-nx,z-nz);}}return p;})();
+// attraction du plan <-> attraction jouable du catalogue (lieux/index.js) : même nom sans article ni accent ; une attraction ajoutée au jeu paraît donc ici sans toucher à la carte
+const NOMN=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^(les|le|la|l['’])\s*/,'').replace(/[^a-z0-9]/g,'');
+for(const e of ((LIEUX.find(l=>l.type===PT&&l.id===PL)||{}).elements||[])){if(PARK.attr.some(a=>a.site===e.id))continue;const a=PARK.attr.find(a=>!a.site&&NOMN(a.name)===NOMN(e.nom));if(a)a.site=e.id;}
 const SIMN=new Set(PARK.attr.filter(a=>a.site).map(a=>a.name.toLowerCase())); // tracés des attractions avec simulateur, en doré (générique)
 const TRK=PARK.tracks.map(t=>({name:t.name,p:linePath([t.pts]),hl:SIMN.has(t.name.toLowerCase())}));
 const ATT=PARK.attr;

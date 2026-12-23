@@ -169,6 +169,7 @@ async function parc(browser, mode) {
   await page.waitForSelector('#fsb'); await sleep(300);
   ok('pas de défilement horizontal', await noHScroll(page));
   await shot(page, `parc-${mode}`);
+  { const m = await page.evaluate(() => LIEUX.find(l => l.id === PL).elements.filter(e => !ATT.some(x => x.site === e.id)).map(e => e.id)); ok('toutes les attractions du catalogue sur le plan', !m.length, m.join(' ')); }
   const vb = await rectOf(page, '#view'), c = [vb.x + vb.w / 2, vb.y + vb.h / 2];
   const a = await page.evaluate(() => [cam.x, cam.z, cam.s]);
   await drag(cdp, c, [c[0] - 60, c[1] + 30]);
