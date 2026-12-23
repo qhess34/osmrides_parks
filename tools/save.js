@@ -105,6 +105,7 @@ const keySize = (page) => page.evaluate(() => Object.keys(localStorage).filter(k
     ok('modal mNew', await page.evaluate(() => !$('mNew').classList.contains('hidden')));
     await Promise.all([page.waitForNavigation(), page.click('#bNewCareer')]);
     await page.waitForFunction(() => window.G && window.t2zSave);
+    if (MO) ok('new game même moteur', page.url().includes(MO), page.url());
     ok('new game clean', await page.evaluate(() => G.played < 5 && G.time < 602 && G.queue.length === 0 && !/Partie reprise/.test($('log').textContent) && !localStorage.getItem(t2zSave.KEY)));
     await page.close();
   }
