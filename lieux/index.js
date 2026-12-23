@@ -39,6 +39,12 @@ const LIEUX = [
         "rel": 22231193,
         "resume": "Acier à rails tubulaires, 950 m",
         "img": "img/accueil/goudurix.jpg"
+      },
+      {
+        "id": "menhir-express",
+        "nom": "Menhir Express",
+        "rel": 23148736,
+        "resume": "Parcours de bûches, 580 m"
       }
     ]
   }
