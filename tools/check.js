@@ -58,7 +58,23 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
     const shot = async name => { if (!shotDir) return; fs.mkdirSync(shotDir, { recursive: true });
       await page.evaluate(() => { G.roofOff = true; cam.g = { x: SW0.x + SW0.tx * 10 - SW0.vx * 10, z: SW0.z + SW0.tz * 10 - SW0.vz * 10, s: 10 }; cam.follow = -1; for (let i = 0; i < 40; i++) render(.05); });
       await page.screenshot({ path: path.join(shotDir, name + '.png') }); };
-    if (trav && await page.evaluate(() => RA)) { // Trace du Hourra : rail A escamotable + chariot du rail B ; commandes par zones
+    if (hasYard && await page.evaluate(() => (SITE.yard || {}).at === 'pont')) { // Vol d'Icare : pont transbordeur entre la gare et le lift, deux voies pleines au départ
+      const G2 = 'trains.filter(t=>t.st==="garage").length', n0 = await page.evaluate(G2), g = await page.evaluate(() => trains.findIndex(t => t.st === 'garage' && t.lane === 0));
+      await click('#bAuto'); ok('repos', await until("trains.every(t=>t.st!=='run'||t.v===0)&&trains.some(t=>t.st==='station'&&t.phase==='board')&&!trains.some(t=>t.st==='run'&&t.s>S_ST&&t.s<S_REL)", 12000));
+      // sortir le train de la voie 1 : pont face à la voie, envoi sur le pont, retour du pont, départ vers le lift
+      await click('#y1'); ok('dev1', await until('devOn(0)', 4000));
+      await click('#zL1_d'); ok('surLePont', await until(`trains[${g}].lane<0&&!trains[${g}].mv`, 4000)); await click('#yP');
+      ok('sorti', await until(`trains[${g}].st==='run'&&!devMoving()`, 4000)); await page.evaluate(() => { if (G.zm.RB) act('zone', 'RB:m'); });
+      ok('versLift', await until(`trains[${g}].st==='run'&&trains[${g}].s>S_LIFT0+2`, 6000) && await page.evaluate(G2) === n0 - 1);
+      // garer le train de la gare, vide : freins du rail du pont serrés, il s'y arrête, le pont le porte, voie 2 pleine refusée, voie 1 libre acceptée
+      await until("trains.some(t=>t.st==='station'&&t.phase==='board')", 6000); const e = await page.evaluate(() => trains.findIndex(t => t.st === 'station')); await until("!trains.some(t=>t.st==='run'&&t.s>=S_ST&&t.s<S_LIFT0+TLEN)", 6000);
+      await page.evaluate(() => act('zone', 'RB:m')); await page.evaluate(() => act('zone', 'RB:k'));
+      if (await page.evaluate(i => trains[i].st === 'station', e)) await page.evaluate(() => act('depart'));
+      ok('arretPont', await until(`trains[${e}].st==='run'&&trains[${e}].v===0&&Math.abs(trains[${e}].s-ANCH)<.3`, 6000));
+      await click('#y2'); await until('!devMoving()', 4000); ok('refuseVoiePleine', await page.evaluate(() => /occupée|pleine|ne peut pas y être porté/.test($('log').textContent) && G.dev.pos !== 2));
+      await click('#y1'); ok('porte1', await until('devOn(0)', 4000)); await page.evaluate(() => { if (G.zk.RB) act('zone', 'RB:k'); }); await click('#zL1_d'); ok('gare', await until(`trains[${e}].st==='garage'&&trains[${e}].lane===0&&!trains[${e}].mv`, 4000) && await page.evaluate(G2) === n0);
+      await click('#yP'); ok('pontRendu', await until('circIn()', 4000)); await page.evaluate(() => { if (G.zm.RB) act('zone', 'RB:m'); if (!G.auto) act('auto'); });
+    } else if (trav && await page.evaluate(() => RA)) { // Trace du Hourra : rail A escamotable + chariot du rail B ; commandes par zones
       const o = await page.evaluate(() => { const g = trains.filter(t => t.st === 'garage'), t = g[Math.min(2, g.length - 1)]; return { i: t.i, k: t.lane + 1 }; });
       const d0 = await page.evaluate(() => DEV0);
       await click('#bAuto'); await gates();
@@ -281,7 +297,8 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
     man += bf;
     // pont droit : un train porté par le chariot face à une voie ne bloque pas le dernier canton (propriétaire, 2026-11-17) ; le train qui arrive est retenu avant le pont (aucun rail en ligne)
     await p3.reload(); await p3.waitForFunction(() => typeof act === 'function' && (act('help'), true)); await p3.click('[data-act=closeHelp]');
-    const cb = await p3.evaluate(() => { if (!TRAV || trains.length < 2) return ''; act('speed', 0); G.wx.next = 1e6; const o = [], C = trains.find(t => t.st === 'garage') || trains[1], A = trains.find(t => t !== C);
+    const cb = await p3.evaluate(() => { if (!TRAV || trains.length < 2 || (SITE.yard || {}).at === 'pont') return ''; // pont avant le lift : la gare retient les trains (scénario ci-dessus)
+      act('speed', 0); G.wx.next = 1e6; const o = [], C = trains.find(t => t.st === 'garage') || trains[1], A = trains.find(t => t !== C);
       for (const t of trains) { t.seats.fill(null); if (t !== A && t !== C) { t.st = 'garage'; t.g = 1e3; } }
       C.st = 'garage'; C.lane = -1; C.g = G_B; C.mv = 0; C.v = 0; G.dev.pos = G.dev.to = 1; G.dev.k = 1; if (RA) { G.ra.pos = G.ra.to = 1; G.ra.k = 1; }
       o.push(onCar(C) && !yardBlocks(null) ? 'carAwayFree' : 'carAwayFree:FAIL');
@@ -349,6 +366,7 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
     if (!D.voies) ds.push('sans garage : non testé'); // Vol d'Icare : aucune voie de garage dans la relation OSM, donc ni voie ni bouton #y1
     else if (D.k >= 0) {
       const off = D.ra ? '#yA1' : '#y1', on = D.ra ? '#yA0' : '#yP', T = `trains[${D.k}]`;
+      if (D.pont) { await p5.click('#bAuto'); await u5("!trains.some(t=>t.st==='run'&&t.s>S_ST&&t.s<S_LIFT0+TLEN)&&trains.some(t=>t.st==='station'&&t.phase==='board')", 12000); }
       await p5.click(off); dk('devOff', await u5(D.ra ? 'raOut()' : 'devOn(0)', 800));
       if (D.pont) { // pont entre la gare et le lift (Vol d'Icare) : rien ne retient le train avant l'appareil, donc départ refusé tant qu'il est hors du circuit, puis possible
         await p5.evaluate(() => act('depart')); await u5('false', 200); dk('refusePont', await p5.evaluate(T => eval(T).st === 'station' && eval(T).v === 0, T));

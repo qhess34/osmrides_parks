@@ -4,7 +4,7 @@ const GAME = {
   "version": 1,
   "site": {
     "car": {
-      "len": 2.9,
+      "len": 2.5,
       "n": 2,
       "seats": 4,
       "restraint": "lapbar",
@@ -13,6 +13,38 @@ const GAME = {
       "group": 2,
       "look": "ailes"
     },
+    "trains": [
+      {
+        "name": "Train 1",
+        "col": "#3a5a8a",
+        "col2": "#d0d4da",
+        "wear": 15
+      },
+      {
+        "name": "Train 2",
+        "col": "#3a5a8a",
+        "col2": "#d0d4da",
+        "wear": 20
+      },
+      {
+        "name": "Train 3",
+        "col": "#3a5a8a",
+        "col2": "#d0d4da",
+        "wear": 25
+      },
+      {
+        "name": "Train 4",
+        "col": "#3a5a8a",
+        "col2": "#d0d4da",
+        "wear": 30
+      },
+      {
+        "name": "Train 5",
+        "col": "#3a5a8a",
+        "col2": "#d0d4da",
+        "wear": 35
+      }
+    ],
     "track": {
       "spine": "#9a2d28",
       "rail": "#9a2d28",
