@@ -11,6 +11,7 @@ const LIEUX = [
     "type": "parc",
     "id": "asterix",
     "nom": "Parc Astérix",
+    "img": "img/accueil/lieu-asterix.jpg",
     "elements": [
       {
         "id": "zeus",

@@ -346,7 +346,7 @@ if(matchMedia('(max-width:900px), (max-height:520px) and (orientation:landscape)
 (function(){
   // Version du moteur (docs/versions.md) : 'local' = dossier engine/ de ce dépôt ; '0.0.1', '0.1.0'… = version publiée (étiquette git), chargée en ligne.
   // Essai d'une autre version sans rien modifier : jeu.html?…&moteur=0.0.2 (ou moteur=local, ou un dossier voisin : moteur=../osmrides/engine/)
-  const MOTEUR='0.23.0';
+  const MOTEUR='0.23.1';
   const q=n=>{const m=new RegExp('[?&]'+n+'=([a-z0-9-]+)').exec(location.search);return m?m[1]:'';};
   const type=q('type')||'parc',lieu=q('lieu')||'asterix',el=q('el')||'zeus',dir='lieux/'+type+'/'+lieu+'/';
   document.getElementById('retLieu').href='index.html#jouer/'+type+'/'+lieu; // retour aux attractions du même lieu
