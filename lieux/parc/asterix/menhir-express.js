@@ -113,7 +113,8 @@ const SITE={
   "boat": {
    "shape": "buche",
    "len": 4,
-   "seats": 5
+   "seats": 5,
+   "rows": [3, 2]
   },
   "boats": 30
  },
@@ -131,6 +132,7 @@ function bateauMenhir(ctx,b){
   ctx.fillStyle='rgba(120,110,94,.45)';for(let i=0;i<14;i++){const a=i*2.4,r=.86;ctx.beginPath();ctx.arc(Math.cos(a)*l*.8*r-.05*l,Math.sin(a)*w*r,.04+.03*(i%3),0,7);ctx.fill();} // pierre usée
   ctx.strokeStyle='#7f6f52';ctx.lineWidth=.09;for(const x of [.66,.74,-.84]){const y=w*(x>0?.62:.55);ctx.beginPath();ctx.moveTo(l*x-.05,-y);ctx.quadraticCurveTo(l*x+.1,0,l*x-.05,y);ctx.stroke();} // cordages
   rond(-l*.8,l*.6,w*.68);ctx.fillStyle='#38332c';ctx.fill();ctx.strokeStyle='#857e70';ctx.lineWidth=.06;ctx.stroke(); // intérieur
+  ctx.fillStyle='#7f868c';for(const x of b.separations)ctx.fillRect(x-.07,-w*.62,.14,w*1.24); // séparation grise : 3 devant, 2 derrière (propriétaire, 23/12)
   ctx.strokeStyle='#5d6873';ctx.lineWidth=.14;ctx.lineCap='round';ctx.beginPath();ctx.ellipse(-l*.1,0,l*.68,w*.66,0,-.75,.75);ctx.stroke(); // boudin avant
   ctx.beginPath();ctx.ellipse(-l*.1,0,l*.68,w*.66,0,Math.PI-.6,Math.PI+.6);ctx.stroke(); // dossier arrière
 }
