@@ -183,7 +183,8 @@ async function parc(browser, mode) {
   await page.tap('#fsb'); await sleep(300);
   ok('sortie du plein écran', await page.evaluate(() => !view.classList.contains('fs') && cv.clientHeight === view.clientHeight && document.getElementById('fsb').textContent === 'Plein écran'));
   { // pendant le chargement du moteur (en ligne, lent sur téléphone) : carte et onglets déjà en place, pupitre caché (propriétaire 23/12 : pupitre sur tout l'écran)
-    const q = await ctx.newPage(); await q.route(/moteur\.js/, r => r.abort()); await q.goto('file://' + require('path').join(__dirname, '..', 'jeu.html') + '?type=parc&lieu=asterix&el=zeus&moteur=../osmrides/engine/', { waitUntil: 'commit' });
+    const q = await ctx.newPage(); await q.route(/moteur\.js/, () => {}); // jamais servi : le moteur reste en chargement
+    await q.goto('file://' + require('path').join(__dirname, '..', 'jeu.html') + '?type=parc&lieu=asterix&el=zeus&moteur=../osmrides/engine/', { waitUntil: 'commit' });
     await q.waitForSelector('#tabs', { state: 'attached' }); await q.waitForFunction(() => document.getElementById('view') && document.getElementById('side') && document.getElementById('side').children.length);
     ok('avant le moteur : mise en page téléphone, pupitre caché', await q.evaluate(() => document.body.classList.contains('dm') && document.getElementById('view').offsetWidth >= innerWidth * .9 && getComputedStyle(document.getElementById('side')).visibility === 'hidden'));
     await q.close(); }
