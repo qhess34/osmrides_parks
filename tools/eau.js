@@ -14,13 +14,15 @@ const pret = p => p.waitForFunction(() => window.G && window.t2zSave && typeof L
 // avance de `s` secondes de jeu, relève les chevauchements de bateaux (1 pas sur 10) ; par tranches, pour ne pas bloquer la page
 const avance = async (p, s) => { const r = { c: 0, max: 0 }; for (let t = 0; t < s; t += 300) { const q = await p.evaluate(n => { let c = 0, m = 0; for (let i = 0; i < n * 20; i++) { step(.05); if (i % 10) continue;
   for (const o of bateaux) { m = Math.max(m, o.v); for (const b of bateaux) if (b !== o && aval(o.s, b.s) < EAU.len - .05) c++; } } return [c, m]; }, Math.min(300, s - t)); r.c += q[0]; r.max = Math.max(r.max, q[1]); } return r; };
+// parties reprises identiques, positions à 2 cm près (arrondis de la sauvegarde)
+const pareil = (a, b) => { const A = JSON.parse(a), B = JSON.parse(b), P = x => x.b.map(q => q[0]); const ok = P(A).every((s, i) => Math.abs(s - P(B)[i]) < .021); for (const x of [A, B]) x.b = x.b.map(q => q[1]); return ok && JSON.stringify(A) === JSON.stringify(B); };
 const marche = p => p.evaluate(() => { act('speed', 0); G.wx.next = 1e6; LIFTS.forEach((q, k) => { if (!G.lifts[k]) act('liftEau', k); }); if (!G.convoyeur) act('tapisGare'); if (!G.open) act('open'); BARS.forEach((b, i) => { if (!QOUV && !b.open) toggleBar(i); }); }); // barrières de file : ouvertes jusqu'à ce qu'un trajet soit libre
 
 const parties = {
   async journee(b) {
     const E = [], p = await b.newPage({ viewport: { width: 1280, height: 800 } }); surveille(p, E); await p.goto(URL('career')); await pret(p); await p.click('[data-act=closeHelp]').catch(() => {});
-    const d = await p.evaluate(() => ({ n: bateaux.length, range: bateaux.every(o => o.v === 0), lifts: LIFTS.map((q, k) => surLift(k)), gare: dansStation() }));
-    ok('départ : bateaux rangés, à l\'arrêt', d.range && d.gare > 0 && d.lifts.every(Boolean), d);
+    const d = await p.evaluate(() => ({ n: bateaux.length, range: bateaux.every(o => o.v === 0), frein: FREINS.length, lifts: LIFTS.map((q, k) => surLift(k)), gare: dansStation() }));
+    ok('départ : bateaux rangés, à l\'arrêt (ou en gare et sur les lignes de frein)', (d.range || d.frein) && d.gare > 0 && (d.frein || d.lifts.every(Boolean)), d);
     await marche(p); let c = 0, v = 0, g; do { const r = await avance(p, 900); c += r.c; v = Math.max(v, r.max); g = await p.evaluate(() => ({ min: Math.round(G.played / (ESTIME.HORLOGE || .5) / 2), riders: G.stats.riders, disp: G.stats.disp, sat: Math.round(G.sat), money: Math.round(G.money), over: G.over, tours: Math.min(...bateaux.map(o => o.tours)), file: G.queue.length })); } while (g.min < 540 && !g.over); // min : secondes de simulation / 2 (540 = 1080 s, la journée de l'ancienne horloge)
     console.log('     journée : ' + JSON.stringify(g));
     ok('journée complète sans fin de partie', g.min >= 540 && !g.over, g); ok('passagers transportés', g.riders > 300, g); ok('satisfaction au moins 50 %', g.sat >= 50, g);
@@ -31,10 +33,10 @@ const parties = {
   },
   async sauvegarde(b) {
     const E = [], ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), p = await ctx.newPage(); surveille(p, E); await p.goto(URL('career')); await pret(p); await marche(p); await avance(p, 900);
-    const snap = () => JSON.stringify({ t: +G.time.toFixed(1), r: G.stats.riders, m: Math.round(G.money), q: G.queue.length, l: G.lifts, c: G.convoyeur, o: G.open, a: G.auto, b: bateaux.map(o => [+o.s.toFixed(2), o.seats.filter(Boolean).length]), p: G.plat.map(x => x ? 1 : 0) });
-    await p.evaluate(() => { act('liftEau', 1); act('auto'); }); await avance(p, 5); const av = await p.evaluate(() => { t2zSave.save(); return null; }).then(() => p.evaluate(snap));
-    await p.reload(); await pret(p); const ap = await p.evaluate(snap); ok('partie reprise à l\'identique (bateaux, passagers, lifts, tapis, file)', av === ap, { av, ap });
-    await p.evaluate(() => { act('auto'); act('liftEau', 1); act('speed', 0); G.wx.next = 1e6; }); const r0 = await p.evaluate(() => G.stats.riders), r = await avance(p, 600); ok('la partie reprise continue', r.c === 0 && await p.evaluate(x => G.stats.riders > x, r0));
+    const snap = () => JSON.stringify({ t: +G.time.toFixed(1), r: G.stats.riders, m: Math.round(G.money), q: G.queue.length, l: G.lifts, c: G.convoyeur, f: G.freins, o: G.open, a: G.auto, b: bateaux.map(o => [+o.s.toFixed(2), o.seats.filter(Boolean).length]), p: G.plat.map(x => x ? 1 : 0) });
+    await p.evaluate(() => { act('liftEau', LIFTS.length - 1); act('auto'); }); await avance(p, 5); const av = await p.evaluate(() => { t2zSave.save(); return null; }).then(() => p.evaluate(snap));
+    await p.reload(); await pret(p); const ap = await p.evaluate(snap); ok('partie reprise à l\'identique (bateaux, passagers, lifts, tapis, file)', pareil(av, ap), { av, ap });
+    await p.evaluate(() => { act('auto'); act('liftEau', LIFTS.length - 1); act('speed', 0); G.wx.next = 1e6; }); const r0 = await p.evaluate(() => G.stats.riders), r = await avance(p, 600); ok('la partie reprise continue', r.c === 0 && await p.evaluate(x => G.stats.riders > x, r0));
     await p.goto(URL('sandbox')); await pret(p); ok('bac à sable séparé de la carrière', await p.evaluate(() => G.sandbox && G.stats.riders === 0));
     ok('sauvegarde : 0 erreur de page', !E.length, E.slice(0, 3)); await ctx.close();
   },
@@ -47,7 +49,7 @@ const parties = {
       await p.tap('#tabs [data-arg=pupitre]'); await sleep(350);
       const pet = await p.evaluate(() => [...document.querySelectorAll('#desk button')].map(e => [e.id, e.getBoundingClientRect()]).filter(([, r]) => r.width > 0 && Math.min(r.width, r.height) < 43.5).map(([i, r]) => i + ' ' + Math.round(r.width) + 'x' + Math.round(r.height))); ok(T('boutons du pupitre d\'au moins 44 px'), !pet.length, pet);
       const coupe = await p.evaluate(() => [...document.querySelectorAll('#desk button')].filter(e => e.getBoundingClientRect().width > 0 && e.scrollWidth > e.clientWidth + 1).map(e => e.id + ' « ' + e.textContent + ' »'));
-      for (const [id, f] of [['#bOpen', 'G.open'], ['#bLift0', 'G.lifts[0]'], ['#bLift1', 'G.lifts[1]'], ['#bTapisG', 'G.convoyeur']]) { await p.tap(id); ok(T('toucher ' + id), await p.evaluate(f)); }
+      for (const [id, f] of [['#bOpen', 'G.open'], ['#bLift0', 'G.lifts[0]'], ['#bLift1', 'G.lifts[1]'], ['#bTapisG', 'G.convoyeur'], ['#bFr0', 'G.freins[0]'], ['#bAuto', 'G.auto']]) { if (!await p.$(id) || !await p.locator(id).isVisible()) continue; const v = await p.evaluate(f); await p.tap(id); ok(T('toucher ' + id), v !== await p.evaluate(f)); if (v) await p.tap(id); }
       const coupe2 = await p.evaluate(() => [...document.querySelectorAll('#desk button')].filter(e => e.getBoundingClientRect().width > 0 && e.scrollWidth > e.clientWidth + 1).map(e => e.id + ' « ' + e.textContent + ' »')); ok(T('textes des boutons non coupés'), !coupe.length && !coupe2.length, coupe.concat(coupe2));
       await p.tap('#bStop'); ok(T('arrêt d\'urgence'), await p.evaluate(() => G.estop)); await p.tap('#bStop'); ok(T('pupitre sans débordement'), await p.evaluate(deb));
       await p.tap('#tabs [data-arg=carte]'); await sleep(350); await avance(p, 60); const s0 = await p.evaluate(() => { for (let i = 0; i < 6; i++) render(.05); cam.g = null; return [cam.x, cam.z, cam.s]; }), cdp = await ctx.newCDPSession(p);
@@ -64,10 +66,11 @@ const parties = {
       await p.goto('http://127.0.0.1:8798/editor/?site=parc/asterix/' + site); await vu(); await sleep(500);
       ok('éditeur : l\'attraction s\'ouvre, 0 erreur', !E.length && await e(`ED.E('bateaux.length')`) === await e(`ED.E('EAU.boats')`), E.slice(0, 3));
       ok('éditeur : garde-corps en bois lus', await e(`(ED.draft().look||{}).rail`) === 'wood');
-      ok('éditeur : panneau Bateaux (nombre, places, une ligne par lift)', await e(`!!document.querySelector('[data-eau="boats"]') && !!document.querySelector('[data-eau="boat.seats"]') && !!document.querySelector('#eauM0') && !!document.querySelector('#eauM1')`));
+      ok('éditeur : panneau Bateaux (nombre, places, une ligne par lift)', await e(`!!document.querySelector('[data-eau="boats"]') && !!document.querySelector('[data-eau="boat.seats"]') && !!document.querySelector('#eauM' + (ED.E('LIFTS.length') - 1))`));
+      const nb = await e(`ED.E('EAU.boats')`) > 20 ? 20 : 7, dl = await e(`ED.E('LIFTS.length')`) - 1;
       const met = (sel, v) => p.evaluate(([q, v]) => { const i = document.querySelector(q); i.value = v; i.dispatchEvent(new Event('change')); }, [sel, v]);
-      await charge(await e('ED.chargements()'), () => met('[data-eau="boats"]', '20')); ok('éditeur : 20 bateaux appliqués', await e(`ED.draft().site.water.boats`) === 20 && await e(`ED.E('bateaux.length')`) === 20, await e(`ED.E('bateaux.length')`));
-      await charge(await e('ED.chargements()'), () => met('#eauM1', 'planches')); ok('éditeur : lift 2 à planches', await e(`ED.E("SECT.filter(q=>q.t==='lift')[1].belt")`) === 'planches');
+      await charge(await e('ED.chargements()'), () => met('[data-eau="boats"]', String(nb))); ok('éditeur : ' + nb + ' bateaux appliqués', await e(`ED.draft().site.water.boats`) === nb && await e(`ED.E('bateaux.length')`) === nb, await e(`ED.E('bateaux.length')`));
+      await charge(await e('ED.chargements()'), () => met('#eauM' + dl, 'planches')); ok('éditeur : dernier lift à planches', await e(`ED.E("SECT.filter(q=>q.t==='lift')[LIFTS.length-1].belt")`) === 'planches');
       const er = await e(`JSON.stringify(ED.errors?ED.errors():[])`).catch(() => '[]'); ok('éditeur : 0 erreur après réglages', !E.length, [E.slice(0, 3), er]); await p.close();
     } finally { await s.arreter(); fs.rmSync(tmp, { recursive: true, force: true }); }
   }

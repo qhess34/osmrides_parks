@@ -54,6 +54,13 @@ const LIEUX = [
         "rel": 22754616,
         "resume": "Montagnes russes en acier, 390 m",
         "img": "img/accueil/vol-d-icare.jpg"
+      },
+      {
+        "id": "revanche-des-pirates",
+        "nom": "La Revanche des Pirates",
+        "rel": 23153922,
+        "resume": "Grande chute d'eau en barque, 520 m",
+        "img": "img/accueil/revanche-des-pirates.jpg"
       }
     ]
   }
