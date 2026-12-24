@@ -262,7 +262,7 @@ if(matchMedia('(max-width:900px), (max-height:520px) and (orientation:landscape)
     <section>
       <h2>Bilan</h2>
       <div class="row"><button id="bBil" data-act="bilan">Bilan de l'exploitation</button></div>
-      <div class="note">Jeu continu : statistiques cumulées depuis le début de la partie (passagers, recettes, salaires prélevés à l'heure, satisfaction).</div>
+      <div class="note">Jeu continu : statistiques cumulées depuis le début de la partie (passagers, recettes, fonctionnement prélevé à l'heure, satisfaction).</div>
     </section>
     <section>
       <h2>Fréquentation du parc</h2>
@@ -318,14 +318,14 @@ if(matchMedia('(max-width:900px), (max-height:520px) and (orientation:landscape)
     <li><b>Pupitre de commande</b> : vous commandez des <b>zones</b>, jamais un train. Sélecteur Auto · Manuel, portillons, départ, arrêt d'urgence, entrée de la file, puis par section : <b>Gare</b> (freins serrés automatiquement tant qu'un train est à quai, relâchés seulement par la séquence Départ : portillons fermés puis lapbars validés ; moteurs AV / AR / STOP : le train à quai avance à vide, pour le garage), <b>Lift</b> (marche / arrêt), <b>Zones de freinage</b> (« Frein 1…m », dans l'ordre du circuit : AUTO par défaut, le cantonnement les serre et les relâche seul ; passez une zone en MANU pour serrer, relâcher ou avancer à la main ; le relâchement est refusé si la section suivante est occupée ; TOUT AUTO remet tout en automatique), <b>Garage</b> (position de l'appareil, et pour chaque voie freins et moteurs). Voyant de zone : orange = occupée, vert = train en mouvement, rouge = défaut. Les <b>portillons</b> ne s'ouvrent et ne se ferment qu'à votre commande, même en auto : fermez-les pour que la vérification des lapbars commence et que le train parte.</li>
     <li><b>Quai</b> : les visiteurs se répartissent derrière les portillons, deux au plus par portillon, un portillon par wagon. Ils y restent jusqu'à l'ouverture, puis montent dans le wagon en face.</li>
     <li><b>Lapbars</b> : portillons fermés, deux opérateurs de quai vérifient chacun une moitié du train puis valident sur leur bouton (voyants Op. 1 et Op. 2). Le sélecteur « By-pass » permet de partir sans cette validation, au risque d'un incident et d'une amende.</li>
-    <li><b>Maintenance</b> : l'usure augmente à chaque tour. Plus elle est haute, plus les pannes sont fréquentes (lift bloqué, freins, lapbars). À 100 %, l'élément est hors service.</li>
+    <li><b>Maintenance</b> : l'usure augmente à chaque tour. Plus elle est haute, plus les pannes sont fréquentes (lift bloqué, freins, lapbars). À 100 %, l'élément est hors service. Dès 50 %, envoyez les trains un par un en révision au garage (150 s, 600 €) : un train fatigué est plus long à contrôler à quai.</li>
     <li><b>Orage</b> : dès qu'il éclate, suspendez les départs (mode manuel ou arrêt d'urgence). Chaque train envoyé sous l'orage coûte une amende.</li>
-    <li>Les visiteurs qui attendent trop longtemps repartent mécontents. Le jeu est continu : l'horloge tourne de 10:00 à 19:00 puis repart à 10:00 (affluence la plus forte en milieu de journée), sans rien remettre à zéro ; l'attraction ne ferme que si vous fermez l'entrée. Le bouton « Bilan de l'exploitation » du pupitre affiche les statistiques cumulées.</li>
+    <li>Les visiteurs qui attendent trop longtemps repartent mécontents. Le jeu est continu : l'horloge avance comme les trains, de 10:00 à 19:00, puis repart à 10:00 (affluence plus faible à l'ouverture et avant la fermeture), sans rien remettre à zéro ; l'attraction ne ferme que si vous fermez l'entrée. Le bouton « Bilan de l'exploitation » du pupitre affiche les statistiques cumulées.</li>
     <li><b>Fréquentation</b> : le curseur du panneau de droite règle l'afflux de visiteurs, de parc vide à saturé.</li>
     <li><b>File modulable</b> : un ou plusieurs raccourcis court-circuitent une boucle de la file. À chaque fourche de la file, une barrière pivote pour diriger les visiteurs vers la boucle ou vers le raccourci : cliquez dessus sur la carte. Les visiteurs ne franchissent que les barrières ouvertes ; ceux déjà engagés terminent leur chemin. Le bouton « Toits » retire les toitures pour voir l'intérieur de la gare et du garage. Raccourci ouvert : file courte. Raccourci fermé : file longue, plus de capacité.</li>
     <li><b>Vue aérienne</b> : glissez pour vous déplacer, molette pour zoomer jusqu'aux visiteurs, ou suivez un train avec les boutons en bas de la vue.</li>
   </ul>
-  <p>Chaque passager rapporte 5 €. Les salaires coûtent environ 39 € par heure de jeu, prélevés en continu. Budget sous −2 000 € : fin de partie.</p>
+  <p>Chaque passager rapporte 5 €. Le fonctionnement (personnel, énergie) coûte environ 1 170 € par heure, prélevés en continu. Budget sous −2 000 € : fin de partie.</p>
   <button class="go" data-act="closeHelp">C'est parti !</button>
   <button id="bNew" style="float:right;font-size:12px;padding:3px 8px">Nouvelle partie</button>
 </div></div>
@@ -346,7 +346,7 @@ if(matchMedia('(max-width:900px), (max-height:520px) and (orientation:landscape)
 (function(){
   // Version du moteur (docs/versions.md) : 'local' = dossier engine/ de ce dépôt ; '0.0.1', '0.1.0'… = version publiée (étiquette git), chargée en ligne.
   // Essai d'une autre version sans rien modifier : jeu.html?…&moteur=0.0.2 (ou moteur=local, ou un dossier voisin : moteur=../osmrides/engine/)
-  const MOTEUR='0.23.1';
+  const MOTEUR='0.25.0';
   const q=n=>{const m=new RegExp('[?&]'+n+'=([a-z0-9-]+)').exec(location.search);return m?m[1]:'';};
   const type=q('type')||'parc',lieu=q('lieu')||'asterix',el=q('el')||'zeus',dir='lieux/'+type+'/'+lieu+'/';
   document.getElementById('retLieu').href='index.html#jouer/'+type+'/'+lieu; // retour aux attractions du même lieu

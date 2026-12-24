@@ -15,7 +15,7 @@ const SITE=(()=>{
   // 1…3 = face à la voie k (circuit interrompu, trains retenus avant le pont). Pas de rail de garage distinct, pas de position G.
   const lane=(n,d)=>({name:'Voie '+n,d,len:13.3,cap:1});
   return {
-    id:'oziris',title:'OzIris',kind:'inverted',trackName:'Poutre caisson',goal:900,
+    id:'oziris',title:'OzIris',kind:'inverted',trackName:'Poutre caisson',
     // 3 trains de 8 wagons, 4 places côte à côte par wagon (Wikipedia, d'après RCDB) ; longueur (1,55 m) et largeur (2,6 m) d'un wagon ESTIMÉES.
     car:{len:1.55,n:8,seats:4,abreast:4,w:2.6},
     // 3 trains, tous BLEUS (propriétaire, 2026-11-15 ; l'article sur un 4e train est dépassé). Bleu sourd d'après les photos (voie et poutre bleues) ;

@@ -24,7 +24,7 @@ const SITE=(()=>{
   // Voie de garage : S OSM 1580112201 (du nœud railway=switch vers le sud) puis voie de maintenance 1221386549 ; le tronçon mobile en S va du nœud switch au 3e point du S (≈ 6 m).
   const lanePts=OSM.paths.gS.slice().reverse().slice(2).concat(OSM.paths.garage.slice().reverse().slice(1)),BRIDGE=OSM.paths.bridge.slice(0,3).reverse(); // pont de bois OSM 161214279 (layer 1) ; son 4e point = début du chemin de liaison QL
   return {
-    id:'goudurix',title:'Goudurix',kind:'steel',trackName:'Voie tubulaire',goal:500,
+    id:'goudurix',title:'Goudurix',kind:'steel',trackName:'Voie tubulaire',
     // 2 trains de 7 wagons, 28 places = 4 par wagon en 2 rangées de 2 (RCDB, Wikipédia). Longueur (2,55 m) et largeur (1,5 m) d'un wagon ESTIMÉES.
     car:{len:2.55,n:7,seats:4,abreast:2,w:1.5},
     // Trains rouges (propriétaire, 2026-11-15) ; teinte exacte et liseré gris sombre SUPPOSÉS ; voie tubulaire jaune et supports rouges d'après la photo du propriétaire (teintes assourdies).

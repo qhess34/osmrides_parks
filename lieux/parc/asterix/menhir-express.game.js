@@ -4,5 +4,17 @@ const GAME = {
   "version": 1,
   "look": {
     "rail": "wood"
+  },
+  "site": {
+    "water": {
+      "atelier": {
+        "x": -21,
+        "z": 6.69,
+        "angle": 178.34,
+        "w": 10.74,
+        "d": 5.34,
+        "places": 6
+      }
+    }
   }
 };

@@ -8,7 +8,6 @@ const SITE={
  "title": "Vol d'Icare",
  "kind": "steel",
  "trackName": "Voie",
- "goal": 100,
  "car": {
   "len": 1.5,
   "n": 3,

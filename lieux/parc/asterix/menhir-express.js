@@ -8,7 +8,6 @@ const SITE={
  "title": "Menhir Express",
  "kind": "buche",
  "trackName": "Voie",
- "goal": 100,
  "stationPoly": OSM.polys.station,
  "stationAt": [
   -15.2,
