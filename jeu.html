@@ -184,11 +184,49 @@ body.dm .row button{min-height:44px}
 /* mode application (écran d'accueil) : encoche et barre d'état */
 body:not(.fs) header{padding-top:max(4px,env(safe-area-inset-top));padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
 body.fs #fsBar{padding-top:max(6px,env(safe-area-inset-top))}
+/* écran de chargement */
+#charge{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(#141d33,var(--bg) 60%);transition:opacity .25s;
+  padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+#charge[hidden]{display:none}
+#charge.fini{opacity:0;pointer-events:none}
+#chNom{font-size:clamp(24px,6vw,38px);font-weight:700;line-height:1.15;letter-spacing:.5px;color:var(--gold);min-height:1.15em}
+#chLieu{font-size:16px;color:var(--txt);margin-top:6px;min-height:1.35em}
+#chBarre{width:min(420px,100%);height:6px;margin:30px 0 10px;background:#0a0f1b;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+#chBarre i{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .12s linear}
+#chEtat{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+#charge small{position:absolute;left:24px;right:24px;bottom:max(18px,env(safe-area-inset-bottom));color:var(--dim)}#charge small a{color:var(--dim)}
+@media(prefers-reduced-motion:reduce){#charge,#chBarre i{transition:none}}
 </style>
 </head>
 <body>
 <script>/* mise en page téléphone dès l'ouverture : le moteur, chargé en ligne, ne la pose qu'à la fin (avant : pupitre sur tout l'écran pendant le chargement) ; mêmes seuils que engine/noyau/interface.js MQ */
 if(matchMedia('(max-width:900px), (max-height:520px) and (orientation:landscape)').matches)document.body.classList.add('dm');document.body.dataset.tab='carte';</script>
+<div id="charge" hidden>
+  <div id="chNom"></div><div id="chLieu"></div>
+  <div id="chBarre" role="progressbar" aria-label="Chargement de l'attraction" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+  <div id="chEtat">Chargement</div>
+  <small>Jeu de fan non officiel. © contributeurs OpenStreetMap. <a id="chRetour" href="index.html">Retour au choix</a></small>
+</div>
+<script>
+/* Écran de chargement. La barre suit les fichiers réellement chargés : données de l'attraction, puis moteur (évènement t2z-moteur-progres de engine/moteur.js), puis première image ; parts = temps mesurés
+   (données 5 à 10 %, première image 3 à 10 %). Elle ne recule jamais. Moteur plus ancien, sans cet évènement : la barre attend au début du moteur, l'écran s'efface de même.
+   Jamais dans l'éditeur (?editeur=) ni pour l'essai automatique (?essai=1). Message d'erreur : il remplace toute la page, cet écran compris. Erreur de script : écran retiré aussitôt, rien ne reste bloqué. */
+const CHARGE=(()=>{
+  const e=document.getElementById('charge'),rien=()=>{};
+  if(/[?&](editeur|essai)=/.test(location.search)){e.remove();return {donnees:rien,titre:rien};}
+  const DONNEES=.08,MOTEUR=.95,barre=document.getElementById('chBarre'),etat=document.getElementById('chEtat');let part=0,fini=false;e.hidden=false;
+  if(/[?&]dans=lieu/.test(location.search))document.getElementById('chRetour').remove(); // cadre de la page du lieu : ce lien la quitterait
+  const va=(p,texte)=>{if(fini||p<part)return;part=p;const n=Math.floor(p*100);barre.firstElementChild.style.transform='scaleX('+p+')';barre.setAttribute('aria-valuenow',n);etat.textContent=texte+' · '+n+' %';};
+  const fin=()=>{if(fini)return;va(1,'Prêt');fini=true;e.classList.add('fini');setTimeout(()=>e.remove(),300);};
+  const image=()=>{va(MOTEUR,'Première image');requestAnimationFrame(()=>requestAnimationFrame(fin));}; // la carte est dessinée à chaque image : à la deuxième, la première est à l'écran
+  addEventListener('t2z-moteur-progres',ev=>va(DONNEES+(MOTEUR-DONNEES)*ev.detail.part,'Moteur du jeu'));
+  addEventListener('t2z-moteur-charge',image,{once:true});
+  addEventListener('load',()=>{if(window.G)image();},{once:true}); // moteur très ancien, sans t2z-moteur-charge : tous ses fichiers sont exécutés quand la page est chargée
+  addEventListener('error',()=>{fini=true;e.remove();});
+  return {donnees:p=>va(DONNEES*p,p<1?'Données de l\'attraction':'Moteur du jeu'),
+    titre:(nom,lieu)=>{document.getElementById('chNom').textContent=nom;document.getElementById('chLieu').textContent=lieu;}};
+})();
+</script>
 <div id="app">
 <header>
   <h1><a id="retLieu" href="index.html" title="Choisir une autre attraction">←</a> <span id="ttl"></span></h1>
@@ -349,16 +387,18 @@ if(matchMedia('(max-width:900px), (max-height:520px) and (orientation:landscape)
   const MOTEUR='0.26.0';
   const q=n=>{const m=new RegExp('[?&]'+n+'=([a-z0-9-]+)').exec(location.search);return m?m[1]:'';};
   const type=q('type')||'parc',lieu=q('lieu')||'asterix',el=q('el')||'zeus',dir='lieux/'+type+'/'+lieu+'/';
-  document.getElementById('retLieu').href='index.html#jouer/'+type+'/'+lieu; // retour aux attractions du même lieu
+  for(const id of ['retLieu','chRetour']){const a=document.getElementById(id);if(a)a.href='index.html#jouer/'+type+'/'+lieu;} // retour aux attractions du même lieu
   const mq=/[?&]moteur=(v?[0-9][0-9.]*|main|local|(?:\.\.\/)+[a-z0-9_.\/-]+\/)(?:&|$)/.exec(location.search),moteur=mq?mq[1]:MOTEUR;
   const ENGINE=moteur==='local'?'engine/':moteur.startsWith('.')?moteur:'https://cdn.jsdelivr.net/gh/qhess34/osmrides@'+moteur+'/engine/';
   const erreur=msg=>()=>{document.body.innerHTML='<p style="padding:2em;color:#fff">'+msg+' <a href="index.html" style="color:#f2c14e">Retour au choix</a></p>';};
-  const load=(src,next,opt,msg)=>{const s=document.createElement('script');s.src=src;s.onload=next;
-    s.onerror=opt?next:erreur(msg||'Attraction inconnue : '+type+' / '+lieu+' / '+el+'.');
+  let lus=0;const FICHIERS=5; // catalogue, données, configuration, réglages, moteur.js
+  const load=(src,next,opt,msg)=>{const s=document.createElement('script'),ok=()=>{CHARGE.donnees(++lus/FICHIERS);if(next)next();};s.src=src;s.onload=ok;
+    s.onerror=opt?ok:erreur(msg||'Attraction inconnue : '+type+' / '+lieu+' / '+el+'.');
     document.body.appendChild(s);};
   const moteurJs=()=>load(ENGINE+'moteur.js',null,0,'Moteur '+moteur+' introuvable (connexion Internet ?).');
+  const titre=()=>{const L=(typeof LIEUX==='undefined'?[]:LIEUX).find(l=>l.type===type&&l.id===lieu),E=L&&(L.elements||[]).find(x=>x.id===el);CHARGE.titre(E?E.nom:typeof SITE!=='undefined'&&SITE.title||'',L?L.nom:'');}; // noms du catalogue ; attraction hors catalogue : titre de sa configuration
   // SITE.type et SITE.lieu : clé de sauvegarde (engine/save.js). game.js : données de l'éditeur, facultatif (absent : on continue)
-  load('lieux/index.js',()=>load(dir+el+'.data.js',()=>load(dir+el+'.js',()=>{SITE.type=type;SITE.lieu=lieu;load(dir+el+'.game.js',moteurJs,1);})));
+  load('lieux/index.js',()=>{titre();load(dir+el+'.data.js',()=>load(dir+el+'.js',()=>{SITE.type=type;SITE.lieu=lieu;titre();load(dir+el+'.game.js',moteurJs,1);}));});
 })();
 </script>
 

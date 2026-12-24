@@ -28,6 +28,10 @@ mobile et plein écran : `node tools/mobile.js [zeus hourra] [--shots=DIR] [--mo
 - `setFs()`, `setTab()`
 - en plein écran `#side` est déplacé dans `#view` ;
 
+## Écran de chargement
+
+`node tools/chargement.js [zeus menhir-express] [--shots=DIR]` (≈ 20 s, serveur local lent, moteur `../osmrides/engine/` par défaut) : écran `#charge` de `jeu.html` sur ordinateur et iPhone 13, noms du catalogue, barre qui suit les fichiers sans reculer, écran effacé jeu prêt ; messages d'erreur lisibles, moteur qui n'annonce rien, jamais dans l'éditeur (`?editeur=`) ni l'essai (`?essai=1`), page du lieu, mouvement réduit, `file://`
+
 ## Sauvegarde
 
 sauvegarde et bac à sable : `node tools/save.js [zeus hourra oziris]` (2 h de jeu, état identique après `pagehide` / retour, passage de 19:00 sans remise à zéro, bilan, fin de partie, ancienne sauvegarde à journées, alternance entre attractions, Nouvelle partie, bac à sable, stockage indisponible)
