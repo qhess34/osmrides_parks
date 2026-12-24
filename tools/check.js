@@ -399,7 +399,7 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
         return { x: +(c[0] - tz * 1.3).toFixed(2), z: +(c[1] + tx * 1.3).toFixed(2), ang: +(Math.atan2(-tx, tz) * 180 / Math.PI).toFixed(1), len: 2.6, open: !!open }; };
       const set = B => { GM.barriers = B; reGates(); };
       let viol = 0; const prev = new Map(), mon = () => { for (const v of G.queue) { if (v.mode !== 'q') continue; const o = prev.get(v), dl = v.e.len - v.r;
-          if (o) for (const x of o.e.bx) if (!x.b.open && o.dl < x.d - 1e-6 && (v.e !== o.e || dl > x.d + 1e-6)) viol++;
+          if (o) for (const x of o.e.bx) if (x.b.open === !!x.o && o.dl < x.d - 1e-6 && (v.e !== o.e && !(v.e.fk && v.e.fk === o.e.fk) || v.e === o.e && dl > x.d + 1e-6)) viol++; // retour à la fourche pour prendre l'autre allée : pas un franchissement
           prev.set(v, { e: v.e, dl }); } };
       // overlapQ devant une barrière fermée (issue #40) : visiteurs de file, arrivants arrêtés et évacués arrêtés, à moins de QPW (même niveau), relevé toutes les 20 itérations
       let ovB = 0, ovBn = 0; const ovBEx = [], ovb = () => { const W = G.queue.filter(v => v.mode === 'q' || !v.mv).map(v => [v.x, v.z, v.lv | 0, v.mode]);

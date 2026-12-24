@@ -14,7 +14,7 @@ const pret = p => p.waitForFunction(() => window.G && window.t2zSave && typeof L
 // avance de `s` secondes de jeu, relève les chevauchements de bateaux (1 pas sur 10) ; par tranches, pour ne pas bloquer la page
 const avance = async (p, s) => { const r = { c: 0, max: 0 }; for (let t = 0; t < s; t += 300) { const q = await p.evaluate(n => { let c = 0, m = 0; for (let i = 0; i < n * 20; i++) { step(.05); if (i % 10) continue;
   for (const o of bateaux) { m = Math.max(m, o.v); for (const b of bateaux) if (b !== o && aval(o.s, b.s) < EAU.len - .05) c++; } } return [c, m]; }, Math.min(300, s - t)); r.c += q[0]; r.max = Math.max(r.max, q[1]); } return r; };
-const marche = p => p.evaluate(() => { act('speed', 0); G.wx.next = 1e6; LIFTS.forEach((q, k) => { if (!G.lifts[k]) act('liftEau', k); }); if (!G.convoyeur) act('tapisGare'); if (!G.open) act('open'); });
+const marche = p => p.evaluate(() => { act('speed', 0); G.wx.next = 1e6; LIFTS.forEach((q, k) => { if (!G.lifts[k]) act('liftEau', k); }); if (!G.convoyeur) act('tapisGare'); if (!G.open) act('open'); BARS.forEach((b, i) => { if (!QOUV && !b.open) toggleBar(i); }); }); // barrières de file : ouvertes jusqu'à ce qu'un trajet soit libre
 
 const parties = {
   async journee(b) {
