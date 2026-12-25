@@ -74,7 +74,7 @@ const SITE={
   "door": OSM.paths.exit[0],
   "path": OSM.paths.exit
  },
- "paths": [],
+ "paths": [OSM.paths.exit],
  "jobsites": {
   "liftFix": [
    18.3,
