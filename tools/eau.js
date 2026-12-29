@@ -73,7 +73,16 @@ const parties = {
       await charge(await e('ED.chargements()'), () => met('#eauM' + dl, 'planches')); ok('éditeur : dernier lift à planches', await e(`ED.E("SECT.filter(q=>q.t==='lift')[LIFTS.length-1].belt")`) === 'planches');
       if (await e(`!!document.querySelector('#eauF0')`)) { // lignes de frein : départs par capteurs (moteur 0.28.1)
         await p.evaluate(() => setSite(['scripts'], { capteurs: [{ id: 'c1', name: 'A', x: 0, z: 0, y: 0 }], liste: [{ id: 's1', name: 'S', quand: { q: 'arrive', c: 'c1' }, blocs: [{ b: 'frein', z: 'F1', e: 'serre' }] }] })); await p.waitForFunction(() => !document.querySelector('#eauF0'), null, { timeout: 8000 }).catch(() => {}); // appliqué sans recharger
-        ok('éditeur : frein commandé par un script, nombre de bateaux non demandé', await e(`!document.querySelector('#eauF0') && !!document.querySelector('#eauF1') && document.body.textContent.includes('commandés par vos scripts')`)); }
+        ok('éditeur : frein commandé par un script, nombre de bateaux non demandé', await e(`!document.querySelector('#eauF0')`));
+        if (await e(`!!document.querySelector('#eauDep')`)) { ok('éditeur : départ des freins par scripts', await e(`document.querySelector('#eauDep').value === 'scripts' && !document.querySelector('#eauF1')`));
+          await charge(await e('ED.chargements()'), () => met('#eauDep', 'cantons')); ok('éditeur : retour aux cantons, scripts arrêtés', await e(`!!document.querySelector('#eauF0') && ED.E('departs()') === 'cantons' && /cantons/.test(ED.E('scriptsEd()').coupe)`)); } }
+      if (await e(`ED.E("typeof contoursQuai==='function'&&!!QUAI")`)) { // zone d'attente du quai (moteur 0.29.0) : un vrai glisser d'un sommet sur la carte
+        await p.evaluate(() => { document.querySelector('#bLookQuai').click(); }); await sleep(300); await p.evaluate(() => document.querySelector('#bQArea').click()); await sleep(300);
+        ok('éditeur : quai cliquable, zone d\'attente proposée, pas de travées', await e(`ED.quais().length === 2 && ED.area().length === 4 && !document.querySelector('#bQDepth')`));
+        const v = await e(`(() => { const P = ED.area(), q = P[2], w = P[1], l = Math.hypot(q[0] - w[0], q[1] - w[1]); return [q, [q[0] + (q[0] - w[0]) / l * 4, q[1] + (q[1] - w[1]) / l * 4]]; })()`), px = q => p.evaluate(q => ED.toScr(q[0], q[1]), q);
+        const A = await px(v[0]), B = await px(v[1]); await p.keyboard.down('Alt'); await p.mouse.move(A[0], A[1]); await p.mouse.down(); await p.mouse.move((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, { steps: 4 }); await p.mouse.move(B[0], B[1], { steps: 4 }); await p.mouse.up(); await p.keyboard.up('Alt'); await sleep(400);
+        const z = await e(`({ ed: ED.areaEd(), n: ED.E('BRES.length'), p: ED.area()[2] })`); ok('éditeur : sommet glissé, la zone s\'agrandit et reçoit des places', z.ed && z.n > 0 && Math.hypot(z.p[0] - v[1][0], z.p[1] - v[1][1]) < .5, [z, v, A, B]);
+        if (process.env.CAPTURE) await p.screenshot({ path: process.env.CAPTURE }); }
       const er = await e(`JSON.stringify(ED.errors?ED.errors():[])`).catch(() => '[]'); ok('éditeur : 0 erreur après réglages', !E.length, [E.slice(0, 3), er]); await p.close();
     } finally { await s.arreter(); fs.rmSync(tmp, { recursive: true, force: true }); }
   }
