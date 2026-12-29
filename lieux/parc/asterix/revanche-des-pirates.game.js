@@ -8,6 +8,7 @@ const GAME = {
   "site": {
     "water": {
       "station": "arret",
+      "stationBelt": "roues",
       "brake": "roues",
       "boats": 9,
       "boat": {

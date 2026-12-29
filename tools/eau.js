@@ -71,6 +71,9 @@ const parties = {
       const met = (sel, v) => p.evaluate(([q, v]) => { const i = document.querySelector(q); i.value = v; i.dispatchEvent(new Event('change')); }, [sel, v]);
       await charge(await e('ED.chargements()'), () => met('[data-eau="boats"]', String(nb))); ok('éditeur : ' + nb + ' bateaux appliqués', await e(`ED.draft().site.water.boats`) === nb && await e(`ED.E('bateaux.length')`) === nb, await e(`ED.E('bateaux.length')`));
       await charge(await e('ED.chargements()'), () => met('#eauM' + dl, 'planches')); ok('éditeur : dernier lift à planches', await e(`ED.E("SECT.filter(q=>q.t==='lift')[LIFTS.length-1].belt")`) === 'planches');
+      if (await e(`!!document.querySelector('#eauF0')`)) { // lignes de frein : départs par capteurs (moteur 0.28.1)
+        await p.evaluate(() => setSite(['scripts'], { capteurs: [{ id: 'c1', name: 'A', x: 0, z: 0, y: 0 }], liste: [{ id: 's1', name: 'S', quand: { q: 'arrive', c: 'c1' }, blocs: [{ b: 'frein', z: 'F1', e: 'serre' }] }] })); await p.waitForFunction(() => !document.querySelector('#eauF0'), null, { timeout: 8000 }).catch(() => {}); // appliqué sans recharger
+        ok('éditeur : frein commandé par un script, nombre de bateaux non demandé', await e(`!document.querySelector('#eauF0') && !!document.querySelector('#eauF1') && document.body.textContent.includes('commandés par vos scripts')`)); }
       const er = await e(`JSON.stringify(ED.errors?ED.errors():[])`).catch(() => '[]'); ok('éditeur : 0 erreur après réglages', !E.length, [E.slice(0, 3), er]); await p.close();
     } finally { await s.arreter(); fs.rmSync(tmp, { recursive: true, force: true }); }
   }
