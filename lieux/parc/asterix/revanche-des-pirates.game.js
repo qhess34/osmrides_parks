@@ -3,6 +3,11 @@
 const GAME = {
   "version": 1,
   "look": {
+    "ways": {
+      "w1597258640": {
+        "tex": "deck"
+      }
+    },
     "rail": "wood"
   },
   "site": {
@@ -18,7 +23,7 @@ const GAME = {
         "width": 2.5,
         "seats": 20,
         "cols": 4,
-        "col": "#b5532e"
+        "col": "#e2ac18"
       },
       "channel": 3.4,
       "current": 2,
