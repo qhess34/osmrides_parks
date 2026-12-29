@@ -26,6 +26,67 @@ const GAME = {
       "belts": {
         "0": "planches"
       }
+    },
+    "scripts": {
+      "capteurs": [
+        {
+          "id": "c1",
+          "name": "Capteur 1",
+          "x": 58.2,
+          "z": -67.97,
+          "y": 7.38
+        },
+        {
+          "id": "c2",
+          "name": "Capteur 2",
+          "x": 32.98,
+          "z": -67.59,
+          "y": 7.38
+        }
+      ],
+      "liste": [
+        {
+          "id": "s1",
+          "name": "Script 1",
+          "quand": {
+            "q": "arrive",
+            "c": "c1"
+          },
+          "blocs": [
+            {
+              "b": "frein",
+              "z": "F1",
+              "e": "serre"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "name": "Script 2",
+          "quand": {
+            "q": "arrive",
+            "c": "c2"
+          },
+          "blocs": [
+            {
+              "b": "frein",
+              "z": "F1",
+              "e": "lache"
+            }
+          ]
+        }
+      ]
     }
-  }
+  },
+  "controlRooms": [
+    {
+      "id": "poste",
+      "x": 2.56,
+      "z": 2.9,
+      "angle": -171.1,
+      "w": 3.1,
+      "d": 1.41,
+      "main": true
+    }
+  ]
 };
