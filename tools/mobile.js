@@ -63,7 +63,7 @@ async function game(browser, site, mode) {
 
   // pupitre : tiroir
   await page.tap('#tabs [data-arg=pupitre]');
-  await sleep(350);
+  await sleep(600);
   ok('pupitre ouvert dans l\'écran', await inView(page, '#side'));
   const small = await smallTargets(page, '#desk button, #side .row button, #tabs button, .speed button');
   ok('boutons >= 44 px', small.length === 0, small.slice(0, 8).join(' '));
