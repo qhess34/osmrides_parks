@@ -32,7 +32,11 @@ const SRC = () => {
   // axe de la voie (seulement dans et autour de la gare : ailleurs la voie est en hauteur au-dessus des chemins)
   // partie du circuit qui passe à plus de 2,2 m au-dessus de la voie de la gare (Vol d'Icare) : on marche dessous
   const T = []; { const f = mkF(); frameAt(S_ST, f); const y0 = f.p.y; for (let s = 0; s < L; s += 1) { frameAt(s, f); if (poly.length && f.p.y - y0 < 2.2 && (inPoly(f.p.x, f.p.z, poly) || dpoly(f.p.x, f.p.z, poly) < 2.5)) T.push([f.p.x, f.p.z]); else T.push(null); } }
-  const PASS = (typeof QUP !== 'undefined' ? QUP : []).flatMap(u => [...u.ids].map(i => { const m = /^marches (\d+)$/.exec(i), o = m ? STAIRS[+m[1]] : QWAYS.find(q => q.q && q.id === i); return o && [2 * (o.hw || (o.w || 1.5) / 2), o.p]; }).filter(Boolean));
+  // allée qui passe SOUS la voie d'après OSM (niveau de l'allée inférieur à celui de la voie au-dessus)
+  const SOUS = (x, z) => { const L = fournit('niveauxA', null, x, z, .8); return !!L && L.length > 0 && QWAYS.some(a => dpoly(x, z, a.p) <= a.hw && (lvOf(a) || 0) < Math.min(...L)); };
+  const PASS = (typeof QUP !== 'undefined' ? QUP : []).flatMap(u => [...u.ids].map(i => { const m = /^marches (\d+)$/.exec(i), o = m ? STAIRS[+m[1]] : QWAYS.find(q => q.q && q.id === i); return o && [2 * (o.hw || (o.w || 1.5) / 2), o.p]; }).filter(Boolean))
+    // sortie en passerelle : allées et escaliers d'un niveau OSM supérieur à celui de la voie qu'ils croisent (Pégase Express)
+    .concat(typeof UPS !== 'undefined' ? UPS.filter(u => u.it && u.c === 'foot').map(u => [u.e.fw || 2, u.e.pts]) : [], typeof nivEsc === 'function' ? STAIRS.filter(o => nivEsc(o) > (lvAt(S_ST) || 0)).map(o => [o.w || 1.5, o.p]) : []);
   const doors = (SITE.exit.door ? [SITE.exit.door] : []).concat(SITE.board.door ? [SITE.board.door] : []);
   const inStation = (x, z) => poly.length && inPoly(x, z, poly);
   const onPlat = (x, z) => quads.some(q => inPoly(x, z, q));
@@ -49,6 +53,7 @@ const SRC = () => {
     if (cov.some(C => dpoly(x, z, C) <= 1.2)) return null; // dans un passage couvert, sous la voie (autre niveau)
     if (rail && PASS.some(([w, P]) => dpoly(x, z, P) <= w / 2 + .2)) return null; // file ou escalier de la file au-dessus de la voie (layer OSM supérieur : moteur, QUP)
     if (rail && SITE.id === 'vol-d-icare' && dt > .4 && dpoly(x, z, SITE.exit.path) <= 1) return 'connu'; // défaut CONNU d'OSM : sortie w1590758114 tracée à 0,8 m de l'axe de la voie ; à retirer quand elle est corrigée dans OSM
+    if (rail && SOUS(x, z)) return null;
     if (rail) return 'voie';
     if (inSt && !pl && !rail && !nearQ(x, z) && !areas.some(A => A.q && inPoly(x, z, A.p))) return 'gare';
     if (bay && l > PEDGE && l < PGATE - .1 && kind === 'wait') return 'portillon';

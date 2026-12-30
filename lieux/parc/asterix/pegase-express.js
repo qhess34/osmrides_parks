@@ -3,6 +3,7 @@
    Lu dans OSM : circuit à rebroussement (deux impasses, deux aiguillages, deux lifts), gare, file, sortie, rail mobile. Propriétaire (30/12) : 4 trains de 10 wagons de 2 places,
    aiguillages rotatifs. ESTIMÉS : longueur et largeur d'un wagon, teintes (d'après photo), physique, quais, poste. Voies de garage : dessinées, pas exploitées (rail mobile d'OSM plus court que le train). */
 const SITE={
+  stairsOut: false, // escaliers de la file laissés où OSM les place, dans la gare (jamais reportés contre son mur)
  "id": "pegase-express",
  "title": "Pégase Express",
  "kind": "steel",

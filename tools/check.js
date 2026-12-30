@@ -264,7 +264,7 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
       const run = (c, m) => { for (let i = 0; i < m; i++) { if (c()) break; step(.025); } return c(); };
       for (const t of trains) { t.seats.fill(null); } B.st = 'station'; B.s = S_ST; B.g = 0; B.phase = 'board'; B.v = 0; A.st = 'run'; A.s = S_LIFT0 + 20; A.v = 4; A.inLift = true; A.blk = false;
       G.liftOff = true; B.st = 'run'; B.s = S_ST + 4; B.v = 3; B.inLift = false; B.blk = false; B.inBrake = false; G.estop = false;
-      run(() => false, 600); o.push(B.st === 'run' && B.v === 0 && B.s < S_LIFT0 && B.s > S_LIFT0 - 3 ? 'footHold' : 'footHold:FAIL');
+      run(() => B.v === 0, 2400); run(() => false, 600); o.push(B.st === 'run' && B.v === 0 && B.s < S_LIFT0 && B.s > S_LIFT0 - 3 ? 'footHold' : 'footHold:FAIL');
       G.liftOff = false; run(() => A.s > S_REL + 1, 4000); run(() => B.s > S_LIFT0 + 5, 2000); o.push(B.s > S_LIFT0 + 1 ? 'footGo' : 'footGo:FAIL');
       // train retenu en haut : un autre train occupe la zone suivante (A arrêté sur la zone de freinage, freins serrés au pupitre)
       A.st = 'run'; A.s = BLK.length ? BLK[0] - 3 : S_HOLD; A.v = 0; A.blk = true; A.hold = 0; G.zm[ZF] = true; G.zk[ZF] = true; if (BLK.length) { G.zm.B1 = true; G.zk.B1 = true; } if (PSB) { G.zm[ZP] = true; G.zk[ZP] = true; } if (TRAV) { G.zm[ZR] = true; G.zk[ZR] = true; } // A ne doit pas quitter la zone (frein avant gare (ZP, « Frein k »), rail du pont)
@@ -290,7 +290,9 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
       const run = (c, m) => { for (let i = 0; i < m; i++) { if (c()) break; step(.025); } return c(); }, L = r => r.test($('log').textContent);
       o.push(document.getElementById('zB1_f') && !document.getElementById('zB1_x') && !document.getElementById('zB1_b') ? 'avOnly' : 'avOnly:FAIL');
       for (const t of trains) { t.seats.fill(null); if (t !== A) { t.st = 'garage'; t.g = 1e3; } } A.st = 'run'; A.s = BLK[0] - 25; A.v = 5; A.inLift = true; A.blk = false; A.bgo = 0; A.bst = 0;
-      act('zone', 'B1:m'); act('zone', 'B1:k'); run(() => A.blk && A.v === 0, 4000); act('zone', 'B1:k');
+      act('zone', 'B1:m'); act('zone', 'B1:k'); run(() => A.blk && A.v === 0, 4000);
+      { const i = typeof AIG === 'undefined' ? -1 : AIG.findIndex(r => r.z === 'B1'); if (i >= 0) { act('ag', i + ':1'); run(() => false, 400); } } // zone au fond d'une impasse (rebroussement) : l'aiguillage du circuit est mis sur « Départ », comme au pupitre
+      act('zone', 'B1:k');
       run(() => false, 200); o.push(A.v === 0 && Math.abs(A.s - BLK[0]) < .5 ? 'manuWaits' : 'manuWaits:FAIL');
       if (B) { B.st = 'run'; B.s = BLK[0] + TLEN + 15; B.v = 0; act('zone', 'B1:f'); o.push(L(/Canton suivant occupé/) && !A.bgo ? 'refuseBusy' : 'refuseBusy:FAIL'); B.st = 'garage'; B.g = 1e3; }
       act('zone', 'B1:f'); run(() => A.s > BLK[0] + 5, 2000); o.push(A.s > BLK[0] + 5 ? 'avGo' : 'avGo:FAIL'); act('zone', 'B1:m'); return ' | blkAV: ' + o.join(' '); });
