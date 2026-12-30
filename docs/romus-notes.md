@@ -19,6 +19,7 @@ Parcours, gare (arc de 35 m), lift, plateau tournant (way 1165135987, rayon 9,1 
 ## Corrections OSM proposées
 
 - Ajouter le way 1598676256 (tunnel de la sortie sous le rocher) à la relation 23181140 ; en attendant, il est ajouté à la main dans la fiche (`paths.exit`).
+- `conveying=forward` sur le plateau 1165135987 (son contour est tracé dans le sens de l'eau) ; centre fixe : ajouter un contour rond `man_made=pier` + `area=yes`, sans `conveying`, membre de la relation (puis `polys.moyeu` dans la fiche et réimport).
 - `incline=up` ou `down` sur les escaliers 1598676255 et 1598676258.
 - Vérifier `layer=-1` sur 1598679555 et 1598679556 (au centre, dans la suite d'escaliers `layer=1`).
 - Relier l'entrée de la file (nœud 14533994942) au nœud 14533994944, à 1,7 m, si le passage existe.
