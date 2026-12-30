@@ -3,6 +3,12 @@
 const GAME = {
   "version": 1,
   "site": {
+    "car": {
+      "len": 1.1
+    },
+    "track": {
+      "gauge": 0.8
+    },
     "scripts": {
       "liste": [
         {
