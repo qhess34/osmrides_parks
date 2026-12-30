@@ -21,8 +21,8 @@ const marche = p => p.evaluate(() => { act('speed', 0); G.wx.next = 1e6; LIFTS.f
 const parties = {
   async journee(b) {
     const E = [], p = await b.newPage({ viewport: { width: 1280, height: 800 } }); surveille(p, E); await p.goto(URL('career')); await pret(p); await p.click('[data-act=closeHelp]').catch(() => {});
-    const d = await p.evaluate(() => ({ n: bateaux.length, range: bateaux.every(o => o.v === 0), frein: FREINS.length, lifts: LIFTS.map((q, k) => surLift(k)), gare: dansStation() }));
-    ok('départ : bateaux rangés, à l\'arrêt (ou en gare et sur les lignes de frein)', (d.range || d.frein) && d.gare > 0 && (d.frein || d.lifts.every(Boolean)), d);
+    const d = await p.evaluate(() => ({ n: bateaux.length, range: bateaux.every(o => o.v === 0), frein: FREINS.length, plateau: typeof PLATEAU !== 'undefined' && !!PLATEAU, lifts: LIFTS.map((q, k) => surLift(k)), gare: dansStation() }));
+    ok('départ : bateaux rangés, à l\'arrêt (ou en gare et sur les lignes de frein ; bouées à plateau tournant : réparties)', (d.range || d.frein || d.plateau) && d.gare > 0 && (d.frein || d.plateau || d.lifts.every(Boolean)), d);
     await marche(p); let c = 0, v = 0, g; do { const r = await avance(p, 900); c += r.c; v = Math.max(v, r.max); g = await p.evaluate(() => ({ min: Math.round(G.played / (ESTIME.HORLOGE || .5) / 2), riders: G.stats.riders, disp: G.stats.disp, sat: Math.round(G.sat), money: Math.round(G.money), over: G.over, tours: Math.min(...bateaux.map(o => o.tours)), file: G.queue.length })); } while (g.min < 540 && !g.over); // min : secondes de simulation / 2 (540 = 1080 s, la journée de l'ancienne horloge)
     console.log('     journée : ' + JSON.stringify(g));
     ok('journée complète sans fin de partie', g.min >= 540 && !g.over, g); ok('passagers transportés', g.riders > 300, g); ok('satisfaction au moins 50 %', g.sat >= 50, g);
@@ -79,13 +79,16 @@ const parties = {
         ok('éditeur : frein commandé par un script, nombre de bateaux non demandé', !(await frein(0)));
         if (await e(`!!document.querySelector('#eauDep')`)) { ok('éditeur : départ des freins par scripts', await e(`document.querySelector('#eauDep').value === 'scripts'`) && !(await frein(1)));
           await charge(await e('ED.chargements()'), () => met('#eauDep', 'cantons')); ok('éditeur : retour aux cantons, scripts arrêtés', await frein(0) && await e(`ED.E('departs()') === 'cantons' && /cantons/.test(ED.E('scriptsEd()').coupe)`)); } }
-      if (await e(`ED.E("typeof contoursQuai==='function'&&!!QUAI")`)) { // zone d'attente du quai (moteur 0.29.0) : un vrai glisser d'un sommet sur la carte
+      if (await e(`ED.E("typeof contoursQuai==='function'&&!!QUAI&&!(typeof PLATEAU!=='undefined'&&PLATEAU)")`)) { // zone d'attente du quai (moteur 0.29.0) : un vrai glisser d'un sommet sur la carte
         await p.evaluate(() => { ED.objet ? ED.objet('quai') : document.querySelector('#bLookQuai').click(); }); await sleep(300); await p.evaluate(() => document.querySelector('#bQArea').click()); await sleep(300);
         ok('éditeur : quai cliquable, zone d\'attente proposée, pas de travées', await e(`ED.quais().length === 2 && ED.area().length === 4 && !document.querySelector('#bQDepth')`));
         const v = await e(`(() => { const P = ED.area(), q = P[2], w = P[1], l = Math.hypot(q[0] - w[0], q[1] - w[1]); return [q, [q[0] + (q[0] - w[0]) / l * 4, q[1] + (q[1] - w[1]) / l * 4]]; })()`), px = q => p.evaluate(q => ED.toScr(q[0], q[1]), q);
         const A = await px(v[0]), B = await px(v[1]); await p.keyboard.down('Alt'); await p.mouse.move(A[0], A[1]); await p.mouse.down(); await p.mouse.move((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, { steps: 4 }); await p.mouse.move(B[0], B[1], { steps: 4 }); await p.mouse.up(); await p.keyboard.up('Alt'); await sleep(400);
         const z = await e(`({ ed: ED.areaEd(), n: ED.E('BRES.length'), p: ED.area()[2] })`); ok('éditeur : sommet glissé, la zone s\'agrandit et reçoit des places', z.ed && z.n > 0 && Math.hypot(z.p[0] - v[1][0], z.p[1] - v[1][1]) < .5, [z, v, A, B]);
         if (process.env.CAPTURE) await p.screenshot({ path: process.env.CAPTURE }); }
+      if (await e(`ED.E("typeof PLATEAU!=='undefined'&&!!PLATEAU")`)) { // gare à plateau tournant : vitesse au bord, seule, bornée
+        await p.evaluate(() => ED.attr('gare')); await sleep(200); ok('éditeur : onglet Gare, vitesse du plateau de 0,1 à 0,8 m/s, pas de zone d\'attente', await va('[data-p="water.stationSpeed"]') && !(await va('#eauQuai')) && !(await va('#eauTG')) && /plateau/i.test(await e(`document.querySelector('[data-p="water.stationSpeed"]').closest('.fld').textContent`)));
+        await charge(await e('ED.chargements()'), () => met('[data-p="water.stationSpeed"]', '0.6')); ok('éditeur : vitesse du plateau appliquée', await e(`ED.E('G.vGare')`) === .6, await e(`ED.E('G.vGare')`)); }
       const er = await e(`JSON.stringify(ED.errors?ED.errors():[])`).catch(() => '[]'); ok('éditeur : 0 erreur après réglages', !E.length, [E.slice(0, 3), er]); await p.close();
     } finally { await s.arreter(); fs.rmSync(tmp, { recursive: true, force: true }); }
   }

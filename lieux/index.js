@@ -61,6 +61,13 @@ const LIEUX = [
         "rel": 23153922,
         "resume": "Grande chute d'eau en barque, 520 m",
         "img": "img/accueil/revanche-des-pirates.jpg"
+      },
+      {
+        "id": "romus-et-rapidus",
+        "nom": "Romus et Rapidus",
+        "rel": 23181140,
+        "resume": "Rivière à bouées, 460 m",
+        "img": "img/accueil/romus-et-rapidus.jpg"
       }
     ]
   }
