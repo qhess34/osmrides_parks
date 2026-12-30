@@ -485,7 +485,6 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
       else { if (G.gatesOpen) press(); if (!trains.some(t => t.st === 'station')) opened = null; }
       if (G.liftBroken) act('job', 'liftFix');
       if (G.brakeFault) act('job', 'brakeFix');
-      trains.forEach((t, i) => { if (t.fault === 'lapbars') act('rearm', i); });
     }
     const s = G.stats || {};
     return { deb: typeof debitMoyen === 'function' ? [debitMoyen(), typeof debitPossible === 'function' ? debitPossible() : 0, lapDur(), intervalleMes()].map(Math.round) : [], done: G.played - p0 >= DUREE && !G.over && $('mBil').classList.contains('hidden'), wraps, it, gp, rp, time: G.time, riders: s.riders, disp: s.disp, money: Math.round(G.money), off: __op.bad, offN: __op.n, offK: __op.connus || 0, strollQ: __op.strollQ, offBy: __op.byKind, offEx: __op.ex.slice(0, 6), evN, evBad, zMax, ovQ, ovA, ovEx, passQ, passEx, jumpQ, directQ, zSeats: SEATS, zRes: BAREA ? BRES.length : 0 };

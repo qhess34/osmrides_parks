@@ -36,7 +36,6 @@ const drive = (page, minutes, o = {}) => page.evaluate(([min, o]) => {
     else if (!G.gatesOpen && trains.some(t => t.st === 'station' && t.phase === 'board' && !t.hs && !t.depReq) && G.plat.some(r => r)) act('gates');
     else if (st && st.phase === 'board' && (G.resOpen || st.rcT) && !G.gatesOpen && G.gate < .05 && (st.depReq || st.hs)) act('res');
     if (G.liftBroken) act('job', 'liftFix'); if (G.brakeFault) act('job', 'brakeFix');
-    trains.forEach(t => { if (t.fault === 'lapbars') act('rearm', t.i); });
     step(.025); if (G.wx.type !== 'clear') wxChanged = true;
   }
   ui(); return { min: (G.played - t0) / F, wxChanged };
