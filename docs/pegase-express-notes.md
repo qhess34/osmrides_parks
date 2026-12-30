@@ -22,7 +22,7 @@ Ce sont deux scripts, visibles et modifiables dans la fenêtre « Scripts » de 
 
 ## Estimé
 
-Hauteurs entre les sommets publiés, longueur d'un wagon (1,40 m : un train de 14 m tient sur le rail mobile d'OSM, 14,2 m), teintes et ailes (photo), physique, quais, longueur des aiguillages, arrêt à 0,6 m du butoir, largeur des chemins sans `width`.
+Hauteurs entre les sommets publiés, wagon de 1,10 × 1,00 m, train de 11 m (écartement des rails de 0,80 m donné par le propriétaire le 30/12, wagon réduit avec lui ; aucune source ne donne ces dimensions), teintes et ailes (photo), physique, quais, longueur des aiguillages, arrêt à 0,6 m du butoir, largeur des chemins sans `width`.
 
 ## Garage (OSM corrigé par le propriétaire et réimporté, 30/12)
 
