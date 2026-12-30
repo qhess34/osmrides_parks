@@ -4,7 +4,7 @@ Rivière à bouées, relation OSM 23181140 (`attraction=river_rafting`), 460 m, 
 
 ## Lu dans OSM
 
-Parcours, gare (arc de 35 m), lift, plateau tournant (way 1165135987, rayon 9,1 m), son sens (`conveying=forward`) et son centre fixe (way 1598707777, rayon 4,4 m), ajoutés par le propriétaire le 30/12, bâtiment au centre (148159815), file et sortie, escaliers d'accès `layer=1` (1598676255 et 1598676258, corrigés par le propriétaire le 30/12) : ils passent au-dessus du plateau.
+Parcours, gare (arc de 35 m), lift, plateau tournant (way 1165135987, rayon 9,1 m), son sens (`conveying=forward`) et son centre fixe (way 1598707777, rayon 4,4 m), ajoutés par le propriétaire le 30/12, bâtiment au centre (148159815), file (248 m, continue) et sortie (relation et raccord corrigés par le propriétaire le 30/12 : fiche entièrement déduite d'OSM), escaliers d'accès `layer=1` (1598676255 et 1598676258, corrigés par le propriétaire le 30/12) : ils passent au-dessus du plateau.
 
 ## Dit par le propriétaire (30/12)
 
@@ -18,8 +18,6 @@ Parcours, gare (arc de 35 m), lift, plateau tournant (way 1165135987, rayon 9,1 
 
 ## Corrections OSM proposées
 
-- Ajouter le way 1598676256 (tunnel de la sortie sous le rocher) à la relation 23181140 ; en attendant, il est ajouté à la main dans la fiche (`paths.exit`).
 - `incline=up` ou `down` sur les escaliers 1598676255 et 1598676258.
 - Vérifier `layer=-1` sur 1598679555 et 1598679556 (au centre, dans la suite d'escaliers `layer=1`).
-- Relier l'entrée de la file (nœud 14533994942) au nœud 14533994944, à 1,7 m, si le passage existe.
 - `ele` sur le pied et le haut du lift.
