@@ -68,6 +68,13 @@ const LIEUX = [
         "rel": 23181140,
         "resume": "Rivière à bouées, 460 m",
         "img": "img/accueil/romus-et-rapidus.jpg"
+      },
+      {
+        "id": "pegase-express",
+        "nom": "Pégase Express",
+        "rel": 23181077,
+        "resume": "Acier, marche arrière, 930 m",
+        "img": "img/accueil/pegase-express.jpg"
       }
     ]
   }
