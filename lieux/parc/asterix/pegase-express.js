@@ -1,7 +1,8 @@
 'use strict';
 /* Pégase Express : configuration de l'attraction (base générée par l'éditeur OSMrides depuis OSM, 2026-12-30). Caractéristiques, sources, estimations : docs/pegase-express-notes.md.
    Lu dans OSM : circuit à rebroussement (deux impasses, deux aiguillages, deux lifts), gare, file, sortie, rail mobile. Propriétaire (30/12) : 4 trains de 10 wagons de 2 places,
-   aiguillages rotatifs. ESTIMÉS : longueur et largeur d'un wagon, teintes (d'après photo), physique, quais, poste. Voies de garage : dessinées, pas exploitées (rail mobile d'OSM plus court que le train). */
+   aiguillages rotatifs. ESTIMÉS : longueur et largeur d'un wagon, teintes (d'après photo), physique, quais, poste. Longueur d'un wagon : 1,40 m, pour que le train tienne sur le rail mobile d'OSM (14,2 m).
+   Garage : pont transbordeur à rail unique entre la gare et le lift (rail moving w1597045151), 4 voies maintenance d'OSM. */
 const SITE={
   stairsOut: false, // escaliers de la file laissés où OSM les place, dans la gare (jamais reportés contre son mur)
  "id": "pegase-express",
@@ -9,7 +10,7 @@ const SITE={
  "kind": "steel",
  "trackName": "Voie tubulaire",
  "track": { "spine": "#3f8f93", "rail": "#5aa9ab", "support": "#2f5f9a" },
- "car": { "len": 1.55, "n": 10, "seats": 2, "cols": 2, "restraint": "lapbar", "restraintPer": "row", "look": "nez-ailes" },
+ "car": { "len": 1.4, "n": 10, "seats": 2, "cols": 2, "restraint": "lapbar", "restraintPer": "row", "look": "nez-ailes" },
  "trains": [
   { "name": "Train 1", "col": "#2b5c9e", "col2": "#c9d3dc", "wear": 15 },
   { "name": "Train 2", "col": "#2b5c9e", "col2": "#c9d3dc", "wear": 22 },
@@ -141,7 +142,38 @@ const SITE={
   }
  },
  "yard": {
-  "at": "station",
-  "lanes": []
+  "at": "pont",
+  "device": "traverser",
+  "single": true,
+  "side": 1,
+  "laneGap": 0.41,
+  "devName": "Pont transbordeur",
+  "devLabel": "le pont transbordeur",
+  "lanes": [
+   {
+    "name": "Voie 1",
+    "d": 4.52,
+    "len": 16.71,
+    "cap": 1
+   },
+   {
+    "name": "Voie 2",
+    "d": 6.88,
+    "len": 16.72,
+    "cap": 1
+   },
+   {
+    "name": "Voie 3",
+    "d": 9.38,
+    "len": 16.81,
+    "cap": 1
+   },
+   {
+    "name": "Voie 4",
+    "d": 11.88,
+    "len": 16.91,
+    "cap": 1
+   }
+  ]
  }
 };

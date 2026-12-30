@@ -15,6 +15,7 @@
   1598672275,
   1231614703,
   1231614704,
+  1598681793,
   1598672276,
   1598672277,
   937029857,
@@ -70,14 +71,18 @@
    1598672312,
    1598672310,
    603293690
-  ]
+  ],
+  "gar1": 1598672271,
+  "gar2": 1598672270,
+  "gar3": 1598672269,
+  "gar4": 1598672268
  },
  "queue_paths": [
   "queue"
  ],
  "bbox": [
-  -148,
-  101,
+  -147,
+  112,
   -337,
   126
  ],
@@ -163,5 +168,12 @@
   ]
  ],
  "site_rel": 23181077,
- "site_name": "Pegase Express"
+ "site_name": "Pégase Express",
+ "train_paths": [
+  "gar1",
+  "gar2",
+  "gar3",
+  "gar4"
+ ],
+ "note_garage": "Déduit d'OSM (#54) : gar1 w1598672271, gar2 w1598672270, gar3 w1598672269, gar4 w1598672268 ; pont transbordeur à rail unique (rail mobile du circuit). Le reste de SITE.yard (côté, longueurs, vitesses) reste dans le jeu."
 }
