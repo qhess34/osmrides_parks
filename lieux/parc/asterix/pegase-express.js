@@ -1,8 +1,8 @@
 'use strict';
 /* Pégase Express : configuration de l'attraction (base générée par l'éditeur OSMrides depuis OSM, 2026-12-30). Caractéristiques, sources, estimations : docs/pegase-express-notes.md.
    Lu dans OSM : circuit à rebroussement (deux impasses, deux aiguillages, deux lifts), gare, file, sortie, rail mobile. Propriétaire (30/12) : 4 trains de 10 wagons de 2 places,
-   aiguillages rotatifs. ESTIMÉS : longueur et largeur d'un wagon, teintes (d'après photo), physique, quais, poste. Écartement des rails : 0,80 m (propriétaire 30/12) ; wagon réduit avec lui
-   à 1,10 × 1,00 m (ESTIMÉ : deux places côte à côte), train de 11 m : l'escalier de sortie d'OSM passe derrière le train, hors de la zone d'attente.
+   aiguillages rotatifs. ESTIMÉS : longueur et largeur d'un wagon, teintes (d'après photo), physique, quais, poste. Longueur du wagon et écartement des rails : réglés dans l'éditeur
+   (pegase-express.game.js, propriétaire 30/12 : 0,80 m, train réduit à 11 m) ; largeur du wagon déduite de l'écartement.
    Garage : pont transbordeur à rail unique entre la gare et le lift (rail moving w1597045151), 4 voies maintenance d'OSM. */
 const SITE={
   stairsOut: false, // escaliers de la file laissés où OSM les place, dans la gare (jamais reportés contre son mur)
@@ -10,8 +10,8 @@ const SITE={
  "title": "Pégase Express",
  "kind": "steel",
  "trackName": "Voie tubulaire",
- "track": { "spine": "#3f8f93", "rail": "#5aa9ab", "support": "#2f5f9a", "gauge": 0.8 },
- "car": { "len": 1.1, "n": 10, "seats": 2, "cols": 2, "restraint": "lapbar", "restraintPer": "row", "look": "nez-ailes" },
+ "track": { "spine": "#3f8f93", "rail": "#5aa9ab", "support": "#2f5f9a" },
+ "car": { "len": 1.4, "n": 10, "seats": 2, "cols": 2, "restraint": "lapbar", "restraintPer": "row", "look": "nez-ailes" },
  "trains": [
   { "name": "Train 1", "col": "#2b5c9e", "col2": "#c9d3dc", "wear": 15 },
   { "name": "Train 2", "col": "#2b5c9e", "col2": "#c9d3dc", "wear": 22 },
