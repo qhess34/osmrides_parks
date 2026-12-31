@@ -9,6 +9,12 @@ const GAME = {
     "track": {
       "gauge": 0.8
     },
+    "station": {
+      "drive": {
+        "type": "tyre",
+        "v": 8
+      }
+    },
     "scripts": {
       "liste": [
         {
@@ -163,6 +169,7 @@ const GAME = {
         "est": true
       },
       "w1598672296": {
+        "tex": "deck",
         "w": 2.2,
         "est": true
       },
@@ -199,8 +206,7 @@ const GAME = {
         "est": true
       },
       "w1598672305": {
-        "w": 1.65,
-        "est": true
+        "w": 1
       },
       "w1598672306": {
         "w": 2,
@@ -211,12 +217,10 @@ const GAME = {
         "est": true
       },
       "w1598672308": {
-        "w": 1.65,
-        "est": true
+        "w": 1
       },
       "w1598672309": {
-        "w": 0.8,
-        "est": true
+        "w": 1
       },
       "w1598672310": {
         "w": 2,
@@ -426,7 +430,8 @@ const GAME = {
         "w": 3.5,
         "est": true
       }
-    }
+    },
+    "rail": "wood"
   },
   "decors": [
     {
@@ -448,6 +453,33 @@ const GAME = {
       "h": 3.02,
       "angle": -90,
       "haut": 5
+    }
+  ],
+  "boardAreas": [
+    {
+      "id": "quai",
+      "pts": [
+        [
+          -3.39,
+          16.58
+        ],
+        [
+          -2.49,
+          5.62
+        ],
+        [
+          -5.65,
+          5.3
+        ],
+        [
+          -6.3,
+          11.9
+        ],
+        [
+          -6.76,
+          16.33
+        ]
+      ]
     }
   ]
 };
