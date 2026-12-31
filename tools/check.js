@@ -32,6 +32,8 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
   {
     const until = (cond, max = 20000) => page.evaluate(([c, m]) => { const f = new Function('return ' + c); act('speed', 0); G.wx.next = 1e6;
       for (let i = 0; i < m; i++) { if (f()) break; step(.025); } ui(); return f(); }, [cond, max]);
+    // freins (k, bascule) et moteurs (f) d'une zone par leur code : même essai avec les boutons FREIN / AVANCER (moteur 0.32) et AVANCER / STOPPER (0.33)
+    const zone = async c => { await page.evaluate(c => { act('zone', c); }, c); };
     const click = async id => { try { await page.click(id, { timeout: 3000 }); } catch (e) { throw new Error('click ' + id + ' after: ' + steps.join(' ') + (process.env.DBG ? ' ' + e.message : '')); } };
     const logHas = re => page.evaluate(r => new RegExp(r).test($('log').textContent), re);
     await page.evaluate(() => { G.wear.chain = 0; G.wear.brake = 0; G.liftBroken = false; G.brakeFault = false; }); // le scénario de manœuvre ne dépend pas des pannes aléatoires (usure)
@@ -80,7 +82,7 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
       await click('#bAuto'); await gates();
       await click('#bGo'); ok('depart0', await until("trains[0].st==='run'&&trains[0].s>S_ST+TLEN+3", 4000));
       await page.evaluate(() => act('zone', 'B1:k')); ok('refuseAuto', await logHas('en AUTO : passez'));
-      await click('#zB1_m'); await click('#zB1_k'); ok('blk1Held', await until('trains[0].blk&&trains[0].v===0&&Math.abs(trains[0].s-BLK[0])<.5', 8000) && await logHas('arrêté au frein (de bloc )?1'));
+      await click('#zB1_m'); await zone('B1:k'); ok('blk1Held', await until('trains[0].blk&&trains[0].v===0&&Math.abs(trains[0].s-BLK[0])<.5', 8000) && await logHas('arrêté au frein (de bloc )?1'));
       await shot('1-repos');
       // sortir le train de la voie k : chariot face à la voie, Dispatch de la voie (sur le rail B), rail A retiré, chariot sur G, Avancer (rail B) vers la gare
       await click('#y' + o.k); ok('dev' + o.k, await until(`devOn(${o.k - 1})`, 4000));
@@ -89,27 +91,27 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
       await click('#yA1'); ok('raOut', await until('raOut()', 4000));
       await click('#yG'); ok('carried' + o.i, await until(`devMoving()&&onCar(trains[${o.i}])`, 40));
       ok('onRailB' + o.i, await until(`trains[${o.i}].st==='run'&&G.dev.pos===PG&&tZone(trains[${o.i}])==='RB'`, 4000));
-      await click('#zRB_f'); ok('station' + o.i, await until(`trains[${o.i}].st==='station'`, 4000));
+      await zone('RB:f'); ok('station' + o.i, await until(`trains[${o.i}].st==='station'`, 4000));
       await click('#yA0'); ok('refuseRailB', await logHas('ne revient sur le circuit que si') && await page.evaluate(() => raOut()));
       await click('#y' + d0); ok('devRest', await until(`devOn(${d0 - 1})`, 4000));
       await click('#yA0'); ok('raIn', await until('raIn()', 4000));
       ok('stillHeld', await page.evaluate(() => trains[0].v === 0 && Math.abs(trains[0].s - BLK[0]) < .5));
-      await click('#zB1_k'); ok('blk1Waits', await until('false', 200) || await page.evaluate(() => trains[0].v === 0 && Math.abs(trains[0].s - BLK[0]) < .5)); // MANU, roues de propulsion : relâcher ne suffit pas
-      await click('#zB1_f'); ok('blk1Released', await until('trains[0].s>BLK[0]+5', 2000));
+      await zone('B1:k'); ok('blk1Waits', await until('false', 200) || await page.evaluate(() => trains[0].v === 0 && Math.abs(trains[0].s - BLK[0]) < .5)); // MANU, roues de propulsion : relâcher ne suffit pas
+      await zone('B1:f'); ok('blk1Released', await until('trains[0].s>BLK[0]+5', 2000));
       // garer le train 0 (vide) : dernier frein (ZF) en MANU serré (arrêt avant le pont), rail A retiré, chariot sur G, relâcher, Avancer (dernier frein (ZF)) sur le rail B,
       // chariot sur une voie libre (il l'emporte), Dispatch de la voie (il y entre), chariot au repos, rail A sur le circuit
-      await click('#z' + zf + '_m'); await click('#z' + zf + '_k');
+      await click('#z' + zf + '_m'); await zone(zf + ':k');
       ok('preHeld0', await until('trains[0].v===0&&Math.abs(trains[0].s-S_PRE)<.5', 20000) && await logHas('Frein \\d+ serré'));
-      await click('#z' + zf + '_f'); ok('refuseFinBrake', await logHas('freins serrés, relâchez'));
+      await zone(zf + ':f'); ok('refuseFinBrake', await logHas('freins serrés, relâchez'));
       await click('#yA1'); ok('raOut2', await until('raOut()', 4000)); await shot('2-railA-retire');
       await click('#yG'); ok('devG2', await until('!devMoving()&&G.dev.pos===PG', 4000));
-      await click('#z' + zf + '_k'); ok('stillPre0', await until('false', 200) || await page.evaluate(() => trains[0].v === 0 && Math.abs(trains[0].s - S_PRE) < .5));
-      await click('#z' + zf + '_f'); ok('onB0', await until('atAnchor(trains[0])&&G.dev.pos===PG', 4000)); await shot('3-chariot-en-ligne');
+      await zone(zf + ':k'); ok('stillPre0', await until('false', 200) || await page.evaluate(() => trains[0].v === 0 && Math.abs(trains[0].s - S_PRE) < .5));
+      await zone(zf + ':f'); ok('onB0', await until('atAnchor(trains[0])&&G.dev.pos===PG', 4000)); await shot('3-chariot-en-ligne');
       const f = await page.evaluate(() => LANES.findIndex((l, j) => !trains.some(t => t.st === 'garage' && t.lane === j)) + 1);
       await click('#y' + f); ok('carry0', await until("devMoving()&&trains[0].st==='garage'&&trains[0].lane<0", 40));
       await click('#yA0'); ok('refuseMovingA', await logHas('ne revient sur le circuit que si'));
       ok('dev' + f, await until(`devOn(${f - 1})`, 4000)); await carrierFull(0); await shot('4-chariot-voie');
-      await click('#zRB_f'); ok('refuseRBpush', await logHas('Envoyer le train'));
+      await zone('RB:f'); ok('refuseRBpush', await logHas('Envoyer le train'));
       await click(`#zL${f === 1 ? 2 : 1}_d`); ok('refuseNotOn', await logHas('n.est pas en place sur cette voie'));
       await click(`#zL${f}_d`); ok('in0', await until(`trains[0].lane===${f - 1}&&trains[0].g>G_B+2`, 400));
       await click('#y' + (f === 1 ? 2 : 1)); ok('refuseLocked', await logHas('verrouillé'));
@@ -131,8 +133,8 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
         ok('storeFin', await until(`trains[${c}].v===0&&tZone(trains[${c}])===ZF&&Math.abs(trains[${c}].s-S_PRE)<.6`, 3000));
         ok('heldStation', await page.evaluate(i => trains.some(t => t.st === 'station') && trains[i].st === 'run', a));
         // frein avant gare (ZP, « Frein k ») en MANU : serré, relâchement refusé tant que la gare est occupée ; retour en AUTO
-        await click('#z' + zp + '_m'); await click('#z' + zp + '_k'); ok('preManu', await page.evaluate(() => zK(ZP)));
-        await click('#z' + zp + '_k'); ok('refusePre', await logHas('Frein \\d+ : relâchement refusé'));
+        await click('#z' + zp + '_m'); await zone(zp + ':k'); ok('preManu', await page.evaluate(() => zK(ZP)));
+        await zone(zp + ':k'); ok('refusePre', await logHas('Frein \\d+ : relâchement refusé'));
         await click('#zAuto'); ok('preAuto', await page.evaluate(() => !G.zm[ZP]));
         await shot('6-stockage');
         if (shotDir) { await page.evaluate(() => { G.roofOff = true; const f = frameAt(L - 8, mkF()); cam.g = { x: f.p.x, z: f.p.z, s: 9 }; cam.follow = -1; for (let i = 0; i < 40; i++) render(.05); });
@@ -151,7 +153,7 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
         && !document.getElementById('zL1_f') && !document.getElementById('zL1_b') && !!document.getElementById('zL1_d')));
       await click('#bAuto'); await gates();
       // garer le train 0 (vide) : Rail du pont en MANU, freins serrés (le train s'y arrête), pont sur la voie 3 (il emporte le train), relâcher, Rail du pont AR (dans la voie), pont sur P
-      await click('#zRB_m'); await click('#zRB_k'); ok('rbManu', await page.evaluate(() => zK('RB')));
+      await click('#zRB_m'); await zone('RB:k'); ok('rbManu', await page.evaluate(() => zK('RB')));
       await click('#bGo'); ok('depart0', await until("trains[0].st==='run'&&trains[0].s>S_ST+TLEN+3", 4000));
       ok('rolling0', await until('onRail(trains[0])&&trains[0].v>0', 20000));
       await click('#y3'); ok('refuseRolling', await logHas('verrouillé') && await page.evaluate(() => !devMoving()));
@@ -161,7 +163,7 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
       ok('dev3', await until('devOn(2)', 4000)); await shot('3-face-voie-3');
       await carrierFull(0);
       await click('#zL3_d'); ok('refuseRBBrake', await logHas('Freins de Rail du pont serrés'));
-      await click('#zRB_k'); await click('#zRB_f'); ok('refuseRBpush', await logHas('Envoyer le train'));
+      await zone('RB:k'); await zone('RB:f'); ok('refuseRBpush', await logHas('Envoyer le train'));
       await click('#zL1_d'); ok('refuseNotOn', await logHas('n.est pas en place sur cette voie'));
       await click('#zL3_d'); ok('in0', await until('trains[0].lane===2&&trains[0].g>G_B+2', 400)); await shot('4-recul-dans-la-voie-3');
       await click('#yP'); ok('refuseLocked', await logHas('verrouillé'));
@@ -211,11 +213,11 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
       await click('#zL1_d'); ok('out1', await until("trains[1].st==='station'", 8000));
       await click('#yP'); ok('devP', await until('!devOff()', 800));
       // dernier frein (ZF) en MANU, serré : il retient le train 0 ; relâchement refusé tant que la gare est occupée (anti-collision)
-      await click('#z' + zf + '_m'); await click('#z' + zf + '_k');
+      await click('#z' + zf + '_m'); await zone(zf + ':k');
       ok('finHeld0', await until("trains[0].st==='run'&&trains[0].v===0&&Math.abs(trains[0].s-S_HOLD)<.4", 20000));
-      await click('#z' + zf + '_k'); ok('refuseAntiCollision', await logHas('relâchement refusé, section suivante occupée'));
+      await zone(zf + ':k'); ok('refuseAntiCollision', await logHas('relâchement refusé, section suivante occupée'));
       await click('#bGo'); ok('depart1', await until(`trains[1].st==='run'&&trains[1].s>${SB}+TLEN+3`, 4000));
-      await click('#z' + zf + '_k'); ok('arrive0', await until("trains[0].st==='station'&&trains[0].phase==='board'", 20000));
+      await zone(zf + ':k'); ok('arrive0', await until("trains[0].st==='station'&&trains[0].phase==='board'", 20000));
       await click(PUSH); ok('refuseNotOn', await logHas('n.est pas en place sur cette voie'));
       await click('#y1'); ok('dev1b', await until('devOn(0)', 800));
       await click('#bGate'); await click(PUSH); ok('refuseGates', await logHas('Portillons ouverts : fermez-les'));
@@ -226,9 +228,9 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
       ok('buffer0', await page.evaluate(() => LANES[trains[0].lane].end - trains[0].g > .5 && trains[0].g <= LANES[trains[0].lane].stop + .01)); // marge au butoir (issue #11)
       await click('#yP'); ok('devP2', await until('!devOff()', 800));
       // dernier frein (ZF) en MANU : serré, il retient le train 1 ; relâché, le train entre en gare
-      await click('#z' + zf + '_k');
+      await zone(zf + ':k');
       ok('finHeld1', await until("trains[1].st==='run'&&trains[1].v===0&&Math.abs(trains[1].s-S_HOLD)<.4", 20000) && await logHas('serré au pupitre'));
-      await click('#z' + zf + '_k'); ok('finRel1', await until("trains[1].st==='station'", 2000));
+      await zone(zf + ':k'); ok('finRel1', await until("trains[1].st==='station'", 2000));
       await click('#zAuto'); ok('allAuto', await page.evaluate(() => !G.zm[ZF]));
       await click('#bAuto');
     } else if (hasYard && !trav && brake) { // Goudurix : aiguillage au dernier frein (ZF) (le train s'arrête à l'aiguillage, la zone porteuse est le dernier frein (ZF))
@@ -241,13 +243,13 @@ const seeded = pg => pg.addInitScript(g => { let s = g; window.__graine = n => {
       await click('#yP'); ok('devP', await until('!devOff()', 800));
       ok('in1', await until("trains[1].st==='station'", 8000));
       // dernier frein (ZF) en MANU, serré : il retient le train 0 ; relâchement refusé tant que la gare est occupée (anti-collision)
-      await click('#z' + zf + '_m'); await click('#z' + zf + '_k');
+      await click('#z' + zf + '_m'); await zone(zf + ':k');
       ok('finHeld0', await until("trains[0].st==='run'&&trains[0].v===0&&Math.abs(trains[0].s-S_HOLD)<.4", 30000));
-      await click('#z' + zf + '_k'); ok('refuseAntiCollision', await logHas('relâchement refusé, section suivante occupée'));
+      await zone(zf + ':k'); ok('refuseAntiCollision', await logHas('relâchement refusé, section suivante occupée'));
       // le train 1 repart (gare libre), puis garer le train 0 (vide, arrêté à l'aiguillage) : aiguillage sur la voie (entrée en gare bloquée), freins relâchés, Dispatch de la voie le fait entrer
       await click('#bGo'); ok('depart1', await until("trains[1].st==='run'&&trains[1].s>S_ST+TLEN+3", 4000));
       await click('#y1'); ok('dev1b', await until('devOn(0)', 800));
-      await click('#z' + zf + '_k'); ok('finRel0', await until("!G.zk[ZF]", 400));
+      await zone(zf + ':k'); ok('finRel0', await until("!G.zk[ZF]", 400));
       await click('#zL1_d'); ok('in0', await until("trains[0].st==='garage'&&trains[0].g>4", 4000));
       await click('#yP'); ok('refuseLocked', await logHas('verrouillé'));
       ok('parked0', await until("trains[0].st==='garage'&&!trains[0].mv&&!nearDev(trains[0])", 12000));
