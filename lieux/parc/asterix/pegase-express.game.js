@@ -80,6 +80,20 @@ const GAME = {
           ]
         }
       ]
+    },
+    "zones": {
+      "B1": {
+        "drive": true
+      },
+      "B2": {
+        "drive": true
+      },
+      "B3": {
+        "drive": true
+      },
+      "B4": {
+        "drive": true
+      }
     }
   },
   "look": {

@@ -127,6 +127,36 @@ const GAME = {
         -60,
         170
       ]
+    },
+    "zones": {
+      "B1": {
+        "trim": {
+          "v": 8
+        },
+        "drive": true
+      },
+      "B2": {
+        "drive": true
+      }
+    },
+    "station": {
+      "drive": true
+    },
+    "catwalks": {
+      "side": {
+        "Lift": 1,
+        "B1": "left",
+        "B2": "right"
+      },
+      "stairs": {
+        "B1": [
+          {
+            "s": 743.04,
+            "type": "straight",
+            "side": "left"
+          }
+        ]
+      }
     }
   }
 };

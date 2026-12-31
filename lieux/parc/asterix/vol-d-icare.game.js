@@ -55,14 +55,38 @@ const GAME = {
     },
     "zones": {
       "B5": {
-        "stop": true
+        "stop": true,
+        "drive": true
+      },
+      "B1": {
+        "drive": true
+      },
+      "B2": {
+        "drive": true
+      },
+      "B3": {
+        "drive": true
+      },
+      "B4": {
+        "drive": true
+      },
+      "B6": {
+        "drive": true
       }
     },
     "catwalks": {
       "side": {
         "B1": "none",
-        "B4": "right",
+        "B4": "none",
         "B5": "left"
+      }
+    },
+    "station": {
+      "drive": true
+    },
+    "yard": {
+      "equip": {
+        "circuit": true
       }
     }
   },

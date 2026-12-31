@@ -169,6 +169,10 @@ const GAME = {
       "catwalks": {
         "circuit": "right",
         "garage": "right"
+      },
+      "equip": {
+        "circuit": true,
+        "garage": true
       }
     },
     "view": {
@@ -182,6 +186,52 @@ const GAME = {
         -150,
         110
       ]
+    },
+    "zones": {
+      "B1": {
+        "drive": true
+      },
+      "B2": {
+        "drive": true
+      },
+      "B3": {
+        "drive": true
+      },
+      "B4": {
+        "drive": true
+      },
+      "B5": {
+        "drive": true
+      }
+    },
+    "station": {
+      "drive": true
+    },
+    "catwalks": {
+      "side": {
+        "Lift": 1,
+        "B1": "auto",
+        "B2": "right",
+        "B3": "left",
+        "B4": "right",
+        "B5": "right"
+      },
+      "stairs": {
+        "B2": [
+          {
+            "s": 300.42,
+            "type": "straight",
+            "side": "right"
+          }
+        ],
+        "B3": [
+          {
+            "s": 506.36,
+            "type": "straight",
+            "side": "left"
+          }
+        ]
+      }
     }
   },
   "labels": {

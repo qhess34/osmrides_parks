@@ -165,6 +165,14 @@ const GAME = {
         -130,
         230
       ]
+    },
+    "zones": {
+      "B1": {
+        "drive": true
+      }
+    },
+    "station": {
+      "drive": true
     }
   }
 };

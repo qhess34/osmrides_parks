@@ -114,6 +114,9 @@ const GAME = {
             ]
           }
         ]
+      },
+      "equip": {
+        "circuit": true
       }
     },
     "view": {
@@ -127,6 +130,24 @@ const GAME = {
         -110,
         110
       ]
+    },
+    "zones": {
+      "B1": {
+        "drive": true
+      },
+      "B2": {
+        "drive": true
+      }
+    },
+    "station": {
+      "drive": true
+    },
+    "catwalks": {
+      "side": {
+        "Lift": 1,
+        "B1": "right",
+        "B2": "right"
+      }
     }
   },
   "labels": {

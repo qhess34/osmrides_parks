@@ -61,13 +61,13 @@
 
 <article id="freinage" class="lesson" aria-labelledby="h-fr">
 <div class="lhead"><span class="num" aria-hidden="true">2</span><h2 id="h-fr"><span class="sr">Leçon 2 : </span>Zones de freinage</h2><a class="btn green try" href="jeu.html?type=parc&amp;lieu=asterix&amp;el=hourra&amp;mode=sandbox">Essayer à la Trace du Hourra</a></div>
-<p>Sous les gros boutons, le pupitre est découpé en sections : <b>Gare</b>, <b>Lift</b>, <b>Zones de freinage</b> (« Frein 1…m », numérotés dans l'ordre du circuit, et rails du pont : ce sont tous des zones de freinage ordinaires) et <b>Garage</b>. Une zone de freinage a trois commandes : AUTO/MANU, FREIN et, si elle a des moteurs, AVANCER. La Gare n'a aucun bouton (le Départ suffit) et affiche seulement « Freins serrés » ou « Freins libres ». Vous commandez une zone, jamais un train.</p>
+<p>Sous les gros boutons, le pupitre est découpé en sections : <b>Gare</b>, <b>Lift</b>, <b>Zones de freinage</b> (« Frein 1…m », numérotés dans l'ordre du circuit, et rails du pont : ce sont tous des zones de freinage ordinaires) et <b>Garage</b>. Une zone de freinage a trois commandes : AUTO/MANU, AVANCER et STOPPER. La Gare n'a aucun bouton (le Départ suffit) et affiche seulement « Freins serrés » ou « Freins libres ». Vous commandez une zone, jamais un train.</p>
 <figure><img src="img/tutos/05b-zones-pupitre.jpg" width="321" height="500" loading="lazy" alt="Sections Gare, Lift et Zones de freinage de la Trace du Hourra, Bloc 1 en MANU"><figcaption>La Trace du Hourra : Bloc 1 est passé en MANU (bouton « MANU » allumé), les autres zones restent en AUTO.</figcaption></figure>
 <h3>AUTO et MANU</h3>
 <ul>
 <li>Chaque zone de freinage est en <b>AUTO</b> par défaut : le cantonnement serre et relâche seul ses freins. Un train ne franchit un frein de bloc que si le canton suivant est libre.</li>
-<li>Un clic sur « AUTO » passe la zone en <b>MANU</b> : le bouton « FREIN » serre ou relâche à votre main, et « AVANCER » fait avancer le train arrêté si la zone a des moteurs. Serrer les freins arrête aussi les moteurs de la zone ; il n'y a pas de marche arrière. Le journal note « Bloc 1 en MANU : freins commandés au pupitre. »</li>
-<li>Le relâchement d'un frein est <b>refusé</b> si la section suivante est occupée : « Canton suivant occupé : Train 1 reste au frein de bloc 1. »</li>
+<li>Un clic sur « AUTO » passe la zone en <b>MANU</b> : « STOPPER » arrête les moteurs et serre les freins de la zone, « AVANCER » desserre les freins et lance les moteurs ; un seul des deux est allumé, et il n'y a pas de marche arrière. Le journal note « Frein 1 en MANU : AVANCER et STOPPER au pupitre. »</li>
+<li>« AVANCER » est <b>refusé</b> si la section suivante est occupée : le train reste arrêté et le journal dit pourquoi.</li>
 <li>« TOUT AUTO » remet toutes les zones de freinage en AUTO d'un coup.</li>
 <li>Gare : pas de bouton ; les freins se serrent seuls tant qu'un train est à quai (« Freins serrés ») et ne se relâchent que par la séquence Départ, portillons fermés et lapbars validés (« Freins libres »).</li>
 </ul>
@@ -87,7 +87,7 @@
 <li>le train à garer est <b>vide</b>, portillons fermés ; un train avec passagers ne quitte jamais le circuit ;</li>
 <li>l'appareil de voie (aiguillage, pont, rail mobile) ne bouge pas si un train est dessus ou tout près ; attendez qu'il soit en place avant de faire rouler le train ;</li>
 <li>chaque voie de garage n'a qu'un bouton, « ENVOYER LE TRAIN » (freins de la voie automatiques) : l'appareil étant sur cette voie, il fait <b>entrer</b> le train prêt (vide à quai, sur une zone de freinage ou sur le pont) s'il y a de la place, sinon il fait <b>sortir</b> le train de tête ; le sens (avant ou arrière) est choisi seul, l'arrêt est automatique, avant le butoir. Si le pont ou la gare porte déjà un train et que la voie est pleine, rien ne sort : il n'y a la place que pour un train ;</li>
-<li>pour retenir un autre train pendant la manœuvre, passez une zone de freinage en MANU et serrez son « FREIN » ;</li>
+<li>pour retenir un autre train pendant la manœuvre, passez une zone de freinage en MANU et appuyez sur « STOPPER » ;</li>
 <li>en fin de manœuvre, remettez l'appareil sur <b>P</b> (circuit) et appuyez sur « TOUT AUTO ». Les refus s'affichent au journal.</li>
 </ul>
 <div class="site"><div class="lhead"><h3>Tonnerre 2 Zeus : aiguillage et gare</h3><a class="btn try" href="jeu.html?type=parc&amp;lieu=asterix&amp;el=zeus&amp;mode=sandbox">Essayer</a></div>

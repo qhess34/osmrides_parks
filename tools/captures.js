@@ -35,7 +35,7 @@ async function save(p,name,o={}){const f=OUT+'/'+name+'.jpg';await p.screenshot(
  await p.close();
  // 2 zones (Trace du Hourra)
  p=await open(b,'hourra',D,'','1');
- await p.click('#zB1_m');
+ await p.click('#zB1_m');await p.mouse.move(300,600);await p.waitForTimeout(400); // sans l'infobulle du bouton
  const z=await p.locator('#deskZones').boundingBox();console.log('zones',z);
  await save(p,'05b-zones-pupitre',{clip:{x:z.x,y:z.y,width:z.width,height:Math.min(z.height,500)}});
  await p.close();
