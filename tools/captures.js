@@ -14,7 +14,7 @@ async function open(b,site,vp,extra='',syn='0'){
 const run=(p,n)=>p.evaluate(n=>{act('speed',0);G.wx.next=1e6;for(let i=0;i<n;i++)step(.05);ui();},n);
 const cam=async(p,k,s)=>{await p.evaluate(([k,s])=>{G.roofOff=true;if(k==='yard'){cam.key='';cam.follow=-1;cam.g={x:SW0.x+SW0.tx*10-SW0.vx*10,z:SW0.z+SW0.tz*10-SW0.vz*10,s:s||10};}else setCam(k);if(s)cam.g.s=s;for(let i=0;i<40;i++)render(.05);},[k,s]);};
 const log=p=>p.evaluate(()=>$('log').textContent.slice(-300));
-async function save(p,name,o={}){const f=OUT+'/'+name+'.jpg';await p.screenshot({path:f,type:'jpeg',quality:o.q||Q,...(o.clip?{clip:o.clip}:{})});console.log(name,(fs.statSync(f).size/1024).toFixed(0)+' Ko');}
+async function save(p,name,o={}){const f=OUT+'/'+name+'.jpg';if(!name.includes('mobile')){await p.mouse.move(300,600);await p.waitForTimeout(400);} /* sans infobulle */ await p.screenshot({path:f,type:'jpeg',quality:o.q||Q,...(o.clip?{clip:o.clip}:{})});console.log(name,(fs.statSync(f).size/1024).toFixed(0)+' Ko');}
 (async()=>{const b=await chromium.launch();
  const D={viewport:{width:1100,height:690},deviceScaleFactor:1};
  // 1 premiers pas (Zeus)
@@ -35,7 +35,7 @@ async function save(p,name,o={}){const f=OUT+'/'+name+'.jpg';await p.screenshot(
  await p.close();
  // 2 zones (Trace du Hourra)
  p=await open(b,'hourra',D,'','1');
- await p.click('#zB1_m');await p.mouse.move(300,600);await p.waitForTimeout(400); // sans l'infobulle du bouton
+ await p.click('#zB1_m');
  const z=await p.locator('#deskZones').boundingBox();console.log('zones',z);
  await save(p,'05b-zones-pupitre',{clip:{x:z.x,y:z.y,width:z.width,height:Math.min(z.height,500)}});
  await p.close();
