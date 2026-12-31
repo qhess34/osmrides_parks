@@ -43,5 +43,17 @@ const GAME = {
       "len": 1.22,
       "oa": 86.6
     }
-  }
+  },
+  "decors": [
+    {
+      "id": "d1",
+      "src": "img/decors/menhir-portique.svg",
+      "x": 22.14,
+      "z": 13.3,
+      "w": 6.4,
+      "h": 6.4,
+      "angle": 90,
+      "haut": 8
+    }
+  ]
 };

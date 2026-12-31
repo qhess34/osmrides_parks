@@ -180,5 +180,27 @@ const GAME = {
       "x": 8,
       "z": 63
     }
-  }
+  },
+  "decors": [
+    {
+      "id": "d1",
+      "src": "img/decors/oziris-obelisque-socle.svg",
+      "x": 36.43,
+      "z": 10.83,
+      "w": 4.45,
+      "h": 4.45,
+      "angle": 117.1,
+      "haut": 5
+    },
+    {
+      "id": "d2",
+      "src": "img/decors/oziris-obelisque-aiguille.svg",
+      "x": 36.43,
+      "z": 10.83,
+      "w": 1.3,
+      "h": 1.3,
+      "angle": 117.1,
+      "haut": 10
+    }
+  ]
 };
