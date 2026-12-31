@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" width="220" height="64">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9571d"/><stop offset=".45" stop-color="#dd8a3c"/><stop offset="1" stop-color="#b9641f"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c4f1a"/><stop offset=".5" stop-color="#d27c30"/><stop offset="1" stop-color="#9c4f1a"/></linearGradient></defs>
+<circle cx="110" cy="17" r="9" fill="#c9c4b8" stroke="#8d887c" stroke-width="1.5"/>
+<path d="M60 17Q31.5 18.8 3 24Q31.5 33.2 60 35Z" fill="url(#r)" stroke="#8f4614" stroke-width="1"/>
+<path d="M160 17Q188.5 18.8 217 24Q188.5 33.2 160 35Z" fill="url(#r)" stroke="#8f4614" stroke-width="1"/>
+<path d="M62 16.5Q39.0 18.4 16 29Q39.0 33.6 62 35.5Z" fill="url(#r)" stroke="#8f4614" stroke-width="1"/>
+<path d="M158 16.5Q181.0 18.4 204 29Q181.0 33.6 158 35.5Z" fill="url(#r)" stroke="#8f4614" stroke-width="1"/>
+<path d="M66 16Q50.0 18.0 34 25Q50.0 34.0 66 36Z" fill="url(#r)" stroke="#8f4614" stroke-width="1"/>
+<path d="M154 16Q170.0 18.0 186 25Q170.0 34.0 154 36Z" fill="url(#r)" stroke="#8f4614" stroke-width="1"/>
+<path d="M48 26C50 17 72 14 110 14C148 14 170 17 172 26C170 36 150 44 126 47C120 48 118 50 115 55C113 59 107 59 105 55C102 50 100 48 94 47C70 44 50 36 48 26Z" fill="url(#g)" stroke="#8f4614" stroke-width="1.2"/>
+<path d="M99 25Q108 19.4 110 17Q112 19.4 121 25Q112 29.8 110 31.4Q108 29.8 99 25Z" fill="#e29a4d" stroke="#8f4614" stroke-width=".9"/><path d="M100 25L110 31.4L120 25Z" fill="#b4601f" opacity=".55"/>
+<path d="M74 25Q82 19.8 84 17.5Q86 19.8 94 25Q86 29.5 84 31.0Q82 29.5 74 25Z" fill="#e29a4d" stroke="#8f4614" stroke-width=".9"/><path d="M75 25L84 31.0L93 25Z" fill="#b4601f" opacity=".55"/>
+<path d="M126 25Q134 19.8 136 17.5Q138 19.8 146 25Q138 29.5 136 31.0Q134 29.5 126 25Z" fill="#e29a4d" stroke="#8f4614" stroke-width=".9"/><path d="M127 25L136 31.0L145 25Z" fill="#b4601f" opacity=".55"/>
+<path d="M54 25Q60 20.8 62 19Q64 20.8 70 25Q64 28.6 62 29.8Q60 28.6 54 25Z" fill="#e29a4d" stroke="#8f4614" stroke-width=".9"/><path d="M55 25L62 29.8L69 25Z" fill="#b4601f" opacity=".55"/>
+<path d="M150 25Q156 20.8 158 19Q160 20.8 166 25Q160 28.6 158 29.8Q156 28.6 150 25Z" fill="#e29a4d" stroke="#8f4614" stroke-width=".9"/><path d="M151 25L158 29.8L165 25Z" fill="#b4601f" opacity=".55"/>
+<path d="M70 37Q86 44 101 41M150 37Q134 44 119 41" fill="none" stroke="#8f4614" stroke-width="2" opacity=".7"/><path d="M110 38V55" stroke="#f0b870" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>

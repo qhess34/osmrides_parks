@@ -108,5 +108,17 @@ const GAME = {
   "queueEntry": {
     "len": 1.54,
     "ang": 122
-  }
+  },
+  "decors": [
+    {
+      "id": "d1",
+      "src": "img/decors/icare-soleil.svg",
+      "x": 17.18,
+      "z": 33.82,
+      "w": 2.2,
+      "h": 0.64,
+      "angle": 135,
+      "haut": 5
+    }
+  ]
 };
