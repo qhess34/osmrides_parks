@@ -81,6 +81,11 @@ const GAME = {
         }
       ]
     },
+    "yard": {
+      "equip": {
+        "circuit": true
+      }
+    },
     "zones": {
       "B1": {
         "drive": true
