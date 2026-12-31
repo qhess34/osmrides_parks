@@ -63,6 +63,7 @@ Après une session d'édition, il suffit de dire « OSM mis à jour » : le jeu 
 |---|---|---|---|
 | Zone piétonne | `highway=pedestrian` + `area=yes`, `area:highway=*`, `place=square` | Lu | Surface praticable partout ; elle prime sur les chemins qu'elle contient. |
 | Eau | `natural=water`, `water=*`, `waterway=*` | Lu | Bassins, lacs, tunnel sous l'eau. |
+| Fontaine | `amenity=fountain` (nœud ou contour du bassin), `fountain=*`, `diameter`, `height`, `material` | Lu | Bassin et jet ; dans un plan d'eau, le jet seul. Sans `diameter` ni `height` : estimés. |
 | Forêt, pelouse | `landuse=forest`, `natural=wood`, `landuse=grass`, `leisure=park` | Lu | Textures du sol. |
 | Arbres | nœud `natural=tree` | Lu | Arbres isolés. |
 | Rochers | `natural=rock` / `stone` / `bare_rock` (way fermé ou relation multipolygone, trous compris) | Lu | Massif en relief (`bare_rock` compris depuis le 19/11 : l'import l'écrit `natural=rock`), tunnels de voie et de file dessous. Un rocher en relation est assemblé à partir de ses tronçons. |
