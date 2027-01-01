@@ -14,6 +14,7 @@ const pret = p => p.waitForFunction(() => window.G && window.t2zSave && typeof L
 // avance de `s` secondes de jeu, relève les chevauchements de bateaux (1 pas sur 10 ; dans un bassin, deux bouées peuvent être côte à côte : distance réelle sur l'eau) ; par tranches, pour ne pas bloquer la page
 const avance = async (p, s) => { const r = { c: 0, max: 0 }; for (let t = 0; t < s; t += 300) { const q = await p.evaluate(n => { let c = 0, m = 0; const libre = o => !!BASSIN && BASSIN.libre(milieu(o)), ecart = (o, b) => { const u = poseBateau(o), v = poseBateau(b); return Math.hypot(u.x - v.x, u.z - v.z); };
   for (let i = 0; i < n * 20; i++) { step(.05); if (i % 10) continue;
+  if (typeof enPanne === 'function' && !G.job && enPanne().length) act('job', enPanne()[0].fix.type); // panne : l'équipe technique dépanne
   for (const o of bateaux) { m = Math.max(m, o.v); for (const b of bateaux) if (b !== o && aval(o.s, b.s) < EAU.len - .05 && !((libre(o) || libre(b)) && ecart(o, b) > EAU.len - .05)) c++; } } return [c, m]; }, Math.min(300, s - t)); r.c += q[0]; r.max = Math.max(r.max, q[1]); } return r; };
 // parties reprises identiques, positions à 2 cm près (arrondis de la sauvegarde)
 const pareil = (a, b) => { const A = JSON.parse(a), B = JSON.parse(b), P = x => x.b.map(q => q[0]); const ok = P(A).every((s, i) => Math.abs(s - P(B)[i]) < .021); for (const x of [A, B]) x.b = x.b.map(q => q[1]); return ok && JSON.stringify(A) === JSON.stringify(B); };
